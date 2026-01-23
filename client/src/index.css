@@ -34,7 +34,8 @@
   --color-ice-white: #ffffff;
 
   --font-sans: 'Inter', sans-serif;
-  --font-display: 'Space Grotesk', sans-serif;
+  --font-display: 'Montserrat', sans-serif;
+  --font-space: 'Space Grotesk', sans-serif;
 }
 
 /* CORPORATE PROFESSIONAL DARK THEME */
@@ -68,10 +69,10 @@
   --input: 220 10% 15%;
   --ring: 221 83% 53%;
 
-  --radius: 0.125rem; /* Shorter radius for corporate feel */
+  --radius: 0.125rem;
 
   --royal-blue: 221 83% 53%;
-  --platinum: 220 14% 91%; /* #e2e8f0ish */
+  --platinum: 220 14% 91%;
 }
 
 .dark {

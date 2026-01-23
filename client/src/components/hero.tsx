@@ -29,7 +29,7 @@ export default function Hero() {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="flex flex-col items-center"
         >
-          <h1 className="text-6xl md:text-8xl font-extrabold text-ice-white tracking-tight drop-shadow-sm mb-2">
+          <h1 className="text-6xl md:text-8xl font-[800] text-ice-white tracking-tight drop-shadow-lg mb-2 uppercase font-display">
             Echo Studios
           </h1>
           
@@ -37,7 +37,7 @@ export default function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 0.3 }}
-            className="text-sm md:text-base font-display font-medium tracking-[0.3em] text-platinum uppercase mb-8"
+            className="text-xs md:text-sm font-display font-semibold tracking-[0.5em] text-gray-300 uppercase mb-10"
           >
             FULL-SERVICE PODCAST & CONTENT STUDIO
           </motion.p>
@@ -46,10 +46,10 @@ export default function Hero() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.5, ease: "easeOut" }}
-            className="flex flex-col items-center gap-1 text-platinum/80 text-lg md:text-xl font-light mb-12"
+            className="flex flex-col items-center gap-1 text-platinum/80 text-lg md:text-xl font-light mb-12 font-sans"
           >
             <p>Filming • Editing • Publishing</p>
-            <p className="text-base md:text-lg">All content delivered ready to post.</p>
+            <p className="text-base md:text-lg opacity-60">All content delivered ready to post.</p>
           </motion.div>
 
           <motion.div
@@ -59,7 +59,7 @@ export default function Hero() {
           >
             <Button 
               size="lg" 
-              className="bg-blue-600 hover:bg-blue-700 text-white border-0 text-sm tracking-[0.1em] uppercase font-bold px-10 py-7 h-auto rounded-none transition-all duration-300 hover:scale-105 shadow-lg active:scale-95"
+              className="bg-blue-600 hover:bg-blue-700 text-white border-0 text-sm tracking-[0.15em] uppercase font-bold px-12 py-7 h-auto rounded-none transition-all duration-300 hover:scale-105 shadow-xl active:scale-95 font-display"
               onClick={() => {
                 const calculator = document.getElementById('calculator');
                 calculator?.scrollIntoView({ behavior: 'smooth' });
@@ -77,7 +77,7 @@ export default function Hero() {
         animate={{ y: [0, 8, 0] }}
         transition={{ repeat: Infinity, duration: 2.5, ease: "easeInOut" }}
       >
-        <div className="w-[1px] h-12 bg-gradient-to-b from-transparent via-platinum/40 to-transparent" />
+        <div className="w-[1px] h-16 bg-gradient-to-b from-transparent via-platinum/40 to-transparent" />
       </motion.div>
     </div>
   );
