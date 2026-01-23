@@ -29,16 +29,16 @@
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
   
-  --color-neon-purple: hsl(var(--neon-purple));
-  --color-electric-blue: hsl(var(--electric-blue));
+  --color-royal-blue: hsl(var(--royal-blue));
+  --color-platinum: hsl(var(--platinum));
+  --color-ice-white: #ffffff;
 
   --font-sans: 'Inter', sans-serif;
   --font-display: 'Space Grotesk', sans-serif;
 }
 
-/* CYBER-INDUSTRIAL THEME */
+/* CORPORATE PROFESSIONAL DARK THEME */
 :root {
-  /* Dark Mode #050505 */
   --background: 0 0% 2%; 
   --foreground: 210 20% 98%;
 
@@ -48,12 +48,11 @@
   --popover: 0 0% 5%;
   --popover-foreground: 210 20% 98%;
 
-  /* Neon Purple #a855f7 */
-  --primary: 271 91% 65%;
+  /* Royal Electric Blue */
+  --primary: 221 83% 53%;
   --primary-foreground: 210 20% 98%;
 
-  /* Electric Blue #3b82f6 */
-  --secondary: 217 91% 60%;
+  --secondary: 221 83% 53%;
   --secondary-foreground: 210 20% 98%;
 
   --muted: 220 10% 15%;
@@ -67,21 +66,18 @@
 
   --border: 220 10% 15%;
   --input: 220 10% 15%;
-  --ring: 271 91% 65%;
+  --ring: 221 83% 53%;
 
-  --radius: 0.25rem;
+  --radius: 0.125rem; /* Shorter radius for corporate feel */
 
-  --neon-purple: 271 91% 65%;
-  --electric-blue: 217 91% 60%;
+  --royal-blue: 221 83% 53%;
+  --platinum: 220 14% 91%; /* #e2e8f0ish */
 }
 
 .dark {
-  /* Same as root for now as this is a dark-first design */
   --background: 0 0% 2%; 
   --foreground: 210 20% 98%;
-  
-  --primary: 271 91% 65%;
-  --secondary: 217 91% 60%;
+  --primary: 221 83% 53%;
 }
 
 @layer base {
