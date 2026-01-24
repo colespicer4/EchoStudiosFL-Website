@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { Calendar } from "lucide-react";
 import videoBg from "@assets/Colson_Echo_Website_4K_1769143360178.mp4";
 
 export default function Hero() {
@@ -38,7 +38,7 @@ export default function Hero() {
           >
             <h1 className="text-6xl md:text-8xl font-[800] text-ice-white tracking-tight drop-shadow-lg mb-2 uppercase font-display">
               Echo Studios
-            </h1>
+          </h1>
             
             <motion.p
               initial={{ opacity: 0 }}
@@ -83,13 +83,28 @@ export default function Hero() {
         }}
         className="fixed bottom-6 right-6 z-50 md:bottom-10 md:right-10"
       >
-        <Button
-          onClick={scrollToCalculator}
-          className="bg-blue-600 hover:bg-blue-700 text-white rounded-full px-8 py-7 h-auto font-display font-bold tracking-widest shadow-2xl backdrop-blur-sm group transition-all duration-300 hover:scale-105 active:scale-95 flex items-center gap-3 border border-white/10"
+        <motion.div
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          animate={{
+            boxShadow: ["0px 0px 0px rgba(59, 130, 246, 0)", "0px 0px 20px rgba(59, 130, 246, 0.4)", "0px 0px 0px rgba(59, 130, 246, 0)"]
+          }}
+          transition={{
+            boxShadow: {
+              duration: 2,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }
+          }}
         >
-          <span>START PROJECT</span>
-          <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-        </Button>
+          <Button
+            onClick={scrollToCalculator}
+            className="bg-blue-600 hover:bg-blue-700 text-white rounded-full px-8 py-7 h-auto font-display font-bold tracking-widest shadow-2xl backdrop-blur-sm group transition-all duration-300 flex items-center gap-3 border border-white/10"
+          >
+            <span>BOOK A SESSION</span>
+            <Calendar className="w-5 h-5 group-hover:rotate-12 transition-transform" />
+          </Button>
+        </motion.div>
       </motion.div>
     </>
   );
