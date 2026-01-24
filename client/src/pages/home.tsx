@@ -12,14 +12,16 @@ import reel3 from "@assets/web_3_1769230874083.mp4";
 import reel4 from "@assets/web_4_1769230874083.mp4";
 import reel5 from "@assets/web5_1769230874084.mp4";
 import reel6 from "@assets/web_6_1769230874084.mp4";
+import reel7 from "@assets/web_7_1769281003708.mp4";
 
 const reels = [
-  { id: 1, src: reel1, badge: "Lead Gen" },
-  { id: 2, src: reel2, badge: "Viral" },
-  { id: 3, src: reel3, badge: "Lead Gen" },
-  { id: 4, src: reel4, badge: "Viral" },
-  { id: 5, src: reel5, badge: "Lead Gen" },
-  { id: 6, src: reel6, badge: "Viral" },
+  { id: 7, src: reel7, badge: "LEAD GEN", badgeColor: "bg-green-600" },
+  { id: 1, src: reel1, badge: "VIRAL", badgeColor: "bg-blue-600" },
+  { id: 2, src: reel2, badge: "TRENDING", badgeColor: "bg-blue-600" },
+  { id: 3, src: reel3, badge: "VIRAL", badgeColor: "bg-blue-600" },
+  { id: 4, src: reel4, badge: "TRENDING", badgeColor: "bg-blue-600" },
+  { id: 5, src: reel5, badge: "VIRAL", badgeColor: "bg-blue-600" },
+  { id: 6, src: reel6, badge: "TRENDING", badgeColor: "bg-blue-600" },
 ];
 
 const specs = [
@@ -75,7 +77,7 @@ export default function Home() {
                   <source src={reel.src} type="video/mp4" />
                 </video>
                 <div className="absolute top-4 left-4">
-                  <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest bg-blue-600 text-white shadow-lg`}>
+                  <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest ${reel.badgeColor} text-white shadow-lg`}>
                     {reel.badge}
                   </span>
                 </div>
