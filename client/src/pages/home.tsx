@@ -53,9 +53,9 @@ export default function Home() {
       <Hero />
       
       {/* Viral Vault Section */}
-      <section className="py-24 bg-background">
+      <section className="py-24 bg-background" aria-labelledby="recent-wins-heading">
         <div className="container mx-auto px-4">
-          <h2 className="text-4xl md:text-5xl font-extrabold text-white text-center mb-16 font-display tracking-tight">
+          <h2 id="recent-wins-heading" className="text-4xl md:text-5xl font-extrabold text-white text-center mb-16 font-display tracking-tight">
             RECENT WINS
           </h2>
           
@@ -86,9 +86,9 @@ export default function Home() {
       </section>
 
       {/* Studio Specs Section */}
-      <section className="py-24 bg-[#111] border-y border-white/5">
+      <section className="py-24 bg-[#111] border-y border-white/5" aria-labelledby="studio-specs-heading">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-xs font-display font-semibold tracking-[0.5em] text-blue-500 uppercase mb-12">
+          <h2 id="studio-specs-heading" className="text-xs font-display font-semibold tracking-[0.5em] text-blue-500 uppercase mb-12">
             STUDIO SPECS
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">

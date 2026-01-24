@@ -20,6 +20,8 @@ export default function Hero() {
             muted
             playsInline
             className="w-full h-full object-cover"
+            aria-label="Echo Studios podcast recording studio in Boca Raton FL"
+            title="Professional Podcast Studio Equipment in Boca Raton"
           >
             <source src={videoBg} type="video/mp4" />
             Your browser does not support the video tag.
@@ -29,7 +31,7 @@ export default function Hero() {
         </div>
 
         {/* Content */}
-        <div className="relative z-20 container mx-auto px-4 text-center">
+        <main className="relative z-20 container mx-auto px-4 text-center" role="main">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -38,16 +40,16 @@ export default function Hero() {
           >
             <h1 className="text-6xl md:text-8xl font-[800] text-ice-white tracking-tight drop-shadow-lg mb-2 uppercase font-display">
               Echo Studios
-          </h1>
+            </h1>
             
-            <motion.p
+            <motion.h2
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1, delay: 0.3 }}
               className="text-xs md:text-sm font-display font-semibold tracking-[0.5em] text-gray-300 uppercase mb-10"
             >
-              FULL-SERVICE PODCAST & CONTENT STUDIO
-            </motion.p>
+              Full-Service Podcast & Content Studio in Boca Raton, FL
+            </motion.h2>
 
             <motion.div 
               initial={{ opacity: 0, y: 10 }}
@@ -59,7 +61,7 @@ export default function Hero() {
               <p className="text-base md:text-lg opacity-60">All content delivered ready to post.</p>
             </motion.div>
           </motion.div>
-        </div>
+        </main>
 
         {/* Scroll Indicator */}
         <motion.div 
