@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Camera, Mic, Zap, Monitor } from "lucide-react";
 import Hero from "@/components/hero";
-import { Progress } from "@/components/ui/progress";
+import Calculator from "@/components/calculator";
+import BookingForm from "@/components/booking-form";
 
 // Importing videos from attached_assets
 import reel1 from "@assets/web_1_1769230874082.mp4";
@@ -28,6 +30,24 @@ const specs = [
 ];
 
 export default function Home() {
+  const [showBookingForm, setShowBookingForm] = useState(false);
+  const [bookingConfig, setBookingConfig] = useState<{
+    packageType: string;
+    sessionCount: number;
+    addOns: string[];
+    totalPrice: number;
+  } | null>(null);
+
+  const handleBookNow = (config: {
+    packageType: string;
+    sessionCount: number;
+    addOns: string[];
+    totalPrice: number;
+  }) => {
+    setBookingConfig(config);
+    setShowBookingForm(true);
+  };
+
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-blue-600/30">
       <Hero />
@@ -95,41 +115,27 @@ export default function Home() {
 
       {/* Calculator Section */}
       <div id="calculator" className="min-h-screen flex flex-col items-center justify-center bg-background border-t border-white/5 px-4 py-24">
-        <div className="max-w-4xl w-full text-center space-y-12">
-          <div className="space-y-4">
+        <div className="max-w-5xl w-full">
+          <div className="text-center space-y-4 mb-16">
             <h2 className="text-4xl md:text-5xl font-extrabold text-ice-white tracking-tight">
-              Package Calculator
+              {showBookingForm ? "Complete Your Booking" : "Package Calculator"}
             </h2>
             <p className="text-platinum/60 text-lg tracking-wide uppercase">
-              Configure your production workflow
+              {showBookingForm ? "Just a few details to get started" : "Configure your production workflow"}
             </p>
           </div>
 
-          <div className="bg-card p-8 border border-white/5 space-y-8 shadow-2xl relative overflow-hidden group">
+          <div className="bg-card p-8 md:p-12 border border-white/5 shadow-2xl relative overflow-hidden">
             <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-blue-600 to-transparent opacity-50" />
             
-            <div className="space-y-4">
-              <div className="flex justify-between text-sm font-medium text-platinum">
-                <span>Configuration Progress</span>
-                <span className="text-blue-500">45%</span>
-              </div>
-              <Progress value={45} className="h-1 bg-white/5" />
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
-              <div className="p-6 border border-white/5 bg-white/[0.02] space-y-2">
-                <h3 className="text-blue-500 font-bold uppercase text-xs tracking-widest">Selected Tier</h3>
-                <p className="text-ice-white text-xl font-medium">Professional Studio</p>
-              </div>
-              <div className="p-6 border border-white/5 bg-white/[0.02] space-y-2">
-                <h3 className="text-blue-500 font-bold uppercase text-xs tracking-widest">Monthly Credits</h3>
-                <p className="text-ice-white text-xl font-medium">4 Sessions / Month</p>
-              </div>
-            </div>
-
-            <div className="pt-8 text-center">
-              <p className="text-platinum/40 italic">Calculator logic and inputs coming in the next iteration.</p>
-            </div>
+            {showBookingForm && bookingConfig ? (
+              <BookingForm 
+                config={bookingConfig} 
+                onBack={() => setShowBookingForm(false)} 
+              />
+            ) : (
+              <Calculator onBookNow={handleBookNow} />
+            )}
           </div>
         </div>
       </div>
