@@ -2,7 +2,6 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Calendar, Menu, X } from "lucide-react";
-import logo from "@assets/Gemini_Generated_Image_o7nbipo7nbipo7nb_1769380010446.png";
 
 const navLinks = [
   { label: "The Studio", target: "studio-specs-heading" },
@@ -33,13 +32,14 @@ export default function Navbar() {
           <a 
             href="#" 
             onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-            className="flex items-center"
+            className="flex flex-col items-start justify-center hover:opacity-80 transition-opacity"
           >
-            <img 
-              src={logo} 
-              alt="Echo Studios Logo" 
-              className="h-8 md:h-12 w-auto object-contain"
-            />
+            <span className="font-black text-xl md:text-2xl uppercase tracking-tighter leading-none text-white">
+              ECHO STUDIOS
+            </span>
+            <span className="text-[10px] md:text-xs font-medium text-gray-400 uppercase tracking-[0.2em] leading-none mt-1">
+              BOCA RATON, FL
+            </span>
           </a>
 
           <div className="hidden md:flex items-center gap-8">
