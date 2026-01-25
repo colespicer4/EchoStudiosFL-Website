@@ -88,8 +88,8 @@ export default function BookingForm({ config, onBack }: BookingFormProps) {
         animate={{ opacity: 1, scale: 1 }}
         className="text-center py-16 space-y-6"
       >
-        <div className="w-20 h-20 rounded-full bg-red-600/20 flex items-center justify-center mx-auto">
-          <CheckCircle2 className="w-10 h-10 text-red-500" />
+        <div className="w-20 h-20 rounded-full bg-emerald-600/20 flex items-center justify-center mx-auto">
+          <CheckCircle2 className="w-10 h-10 text-emerald-500" />
         </div>
         <h3 className="text-3xl font-bold text-ice-white">Booking Confirmed!</h3>
         <p className="text-platinum/60 max-w-md mx-auto">
@@ -113,7 +113,7 @@ export default function BookingForm({ config, onBack }: BookingFormProps) {
         <div className="flex justify-between items-center text-sm">
           <span className="text-platinum/60">Package: <span className="text-ice-white font-medium capitalize">{config.packageType}</span></span>
           <span className="text-platinum/60">Sessions: <span className="text-ice-white font-medium">{config.sessionCount}/month</span></span>
-          <span className="text-2xl font-bold text-red-500">${config.totalPrice.toLocaleString()}</span>
+          <span className="text-2xl font-bold text-emerald-500">${config.totalPrice.toLocaleString()}</span>
         </div>
       </div>
 
@@ -189,7 +189,7 @@ export default function BookingForm({ config, onBack }: BookingFormProps) {
           </Button>
           <Button
             type="submit"
-            className="flex-1 bg-red-600 hover:bg-red-700"
+            className="flex-1 bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600"
             disabled={createBooking.isPending}
           >
             {createBooking.isPending ? (

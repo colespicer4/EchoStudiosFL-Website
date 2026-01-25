@@ -49,11 +49,11 @@
   --popover: 0 0% 5%;
   --popover-foreground: 210 20% 98%;
 
-  /* Cinema Red */
-  --primary: 0 84% 50%;
+  /* Deep Forest Emerald */
+  --primary: 160 84% 39%;
   --primary-foreground: 210 20% 98%;
 
-  --secondary: 0 84% 50%;
+  --secondary: 160 84% 39%;
   --secondary-foreground: 210 20% 98%;
 
   --muted: 220 10% 15%;
@@ -67,18 +67,18 @@
 
   --border: 220 10% 15%;
   --input: 220 10% 15%;
-  --ring: 0 84% 50%;
+  --ring: 160 84% 39%;
 
   --radius: 0.125rem;
 
-  --cinema-red: 0 84% 50%;
+  --emerald: 160 84% 39%;
   --platinum: 220 14% 91%;
 }
 
 .dark {
   --background: 0 0% 2%; 
   --foreground: 210 20% 98%;
-  --primary: 0 84% 50%;
+  --primary: 160 84% 39%;
 }
 
 @layer base {

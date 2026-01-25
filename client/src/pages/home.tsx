@@ -23,13 +23,13 @@ import reel6 from "@assets/web_6_1769230874084.mp4";
 import reel7 from "@assets/web_7_1769281003708.mp4";
 
 const reels = [
-  { id: 7, src: reel7, badge: "LEAD GEN", badgeColor: "bg-green-600" },
-  { id: 1, src: reel1, badge: "VIRAL", badgeColor: "bg-red-600" },
-  { id: 2, src: reel2, badge: "TRENDING", badgeColor: "bg-red-600" },
-  { id: 3, src: reel3, badge: "VIRAL", badgeColor: "bg-red-600" },
-  { id: 4, src: reel4, badge: "TRENDING", badgeColor: "bg-red-600" },
-  { id: 5, src: reel5, badge: "VIRAL", badgeColor: "bg-red-600" },
-  { id: 6, src: reel6, badge: "TRENDING", badgeColor: "bg-red-600" },
+  { id: 7, src: reel7, badge: "LEAD GEN", badgeColor: "bg-emerald-600" },
+  { id: 1, src: reel1, badge: "VIRAL", badgeColor: "bg-emerald-600" },
+  { id: 2, src: reel2, badge: "TRENDING", badgeColor: "bg-emerald-600" },
+  { id: 3, src: reel3, badge: "VIRAL", badgeColor: "bg-emerald-600" },
+  { id: 4, src: reel4, badge: "TRENDING", badgeColor: "bg-emerald-600" },
+  { id: 5, src: reel5, badge: "VIRAL", badgeColor: "bg-emerald-600" },
+  { id: 6, src: reel6, badge: "TRENDING", badgeColor: "bg-emerald-600" },
 ];
 
 const specs = [
@@ -69,7 +69,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground selection:bg-red-600/30">
+    <div className="min-h-screen bg-background text-foreground selection:bg-emerald-600/30">
       <Hero />
       
       {/* Viral Vault Section */}
@@ -83,7 +83,7 @@ export default function Home() {
             {reels.map((reel) => (
               <div 
                 key={reel.id} 
-                className="flex-none w-[280px] md:w-[320px] aspect-[9/16] relative snap-center group"
+                className="flex-none w-[280px] md:w-[320px] aspect-[9/16] relative snap-center group shadow-[0_0_20px_rgba(16,185,129,0.1)] hover:shadow-[0_0_30px_rgba(16,185,129,0.2)] transition-shadow duration-300"
               >
                 <video
                   autoPlay
@@ -108,7 +108,7 @@ export default function Home() {
       {/* Studio Specs Section - Visual Tour */}
       <section className="py-24 bg-[#111] border-y border-white/5" aria-labelledby="studio-specs-heading">
         <div className="container mx-auto px-4">
-          <h2 id="studio-specs-heading" className="text-xs font-display font-semibold tracking-[0.5em] text-red-500 uppercase mb-12 text-center">
+          <h2 id="studio-specs-heading" className="text-xs font-display font-semibold tracking-[0.5em] text-emerald-500 uppercase mb-12 text-center">
             THE STUDIO
           </h2>
           
@@ -123,7 +123,7 @@ export default function Home() {
                 transition={{ delay: index * 0.1 }}
                 className="flex flex-col items-center gap-3"
               >
-                <div className="w-14 h-14 rounded-full bg-white/5 flex items-center justify-center border border-white/10 text-red-500 shadow-[0_0_15px_rgba(220,38,38,0.1)]">
+                <div className="w-14 h-14 rounded-full bg-white/5 flex items-center justify-center border border-emerald-500/20 text-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.15)]">
                   <spec.icon className="w-5 h-5" />
                 </div>
                 <h3 className="text-ice-white font-medium text-xs md:text-sm tracking-wide text-center max-w-[100px]">
@@ -181,7 +181,7 @@ export default function Home() {
           </div>
 
           <div className="bg-card p-8 md:p-12 border border-white/5 shadow-2xl relative overflow-hidden">
-            <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-red-600 to-transparent opacity-50" />
+            <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-emerald-600 to-transparent opacity-50" />
             
             {showBookingForm && bookingConfig ? (
               <BookingForm 

@@ -68,7 +68,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
     <div className="space-y-12">
       {/* Package Selection */}
       <div className="space-y-6">
-        <h3 className="text-xs font-display font-semibold tracking-[0.3em] text-red-500 uppercase text-center">
+        <h3 className="text-xs font-display font-semibold tracking-[0.3em] text-emerald-500 uppercase text-center">
           Select Your Package
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -81,17 +81,17 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
               onClick={() => setSelectedPackage(pkg.id)}
               className={`p-6 border rounded-sm text-left transition-all group ${
                 selectedPackage === pkg.id
-                  ? "border-red-600 bg-red-600/10"
+                  ? "border-emerald-600 bg-emerald-600/10"
                   : "border-white/10 bg-white/[0.02] hover:border-white/20"
               }`}
             >
               <div className="flex items-start justify-between mb-4">
                 <div>
                   <h4 className="text-lg font-bold text-ice-white mb-1">{pkg.name}</h4>
-                  <p className="text-2xl font-bold text-red-500">${pkg.price}<span className="text-sm text-platinum/40">/session</span></p>
+                  <p className="text-2xl font-bold text-emerald-500">${pkg.price}<span className="text-sm text-platinum/40">/session</span></p>
                 </div>
                 {selectedPackage === pkg.id && (
-                  <div className="w-6 h-6 rounded-full bg-red-600 flex items-center justify-center">
+                  <div className="w-6 h-6 rounded-full bg-emerald-600 flex items-center justify-center">
                     <Check className="w-4 h-4 text-white" />
                   </div>
                 )}
@@ -99,7 +99,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
               <ul className="space-y-2">
                 {pkg.features.map((feature, idx) => (
                   <li key={idx} className="text-sm text-platinum/60 flex items-start gap-2">
-                    <span className="text-red-500 mt-0.5">•</span>
+                    <span className="text-emerald-500 mt-0.5">•</span>
                     {feature}
                   </li>
                 ))}
@@ -128,7 +128,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
 
       {/* Add-Ons */}
       <div className="space-y-4">
-        <h3 className="text-xs font-display font-semibold tracking-[0.3em] text-red-500 uppercase text-center">
+        <h3 className="text-xs font-display font-semibold tracking-[0.3em] text-emerald-500 uppercase text-center">
           Add-Ons
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -138,7 +138,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
               onClick={() => toggleAddOn(addOn.id)}
               className={`p-4 border rounded-sm text-left transition-all flex items-start gap-3 cursor-pointer ${
                 selectedAddOns.includes(addOn.id)
-                  ? "border-red-600 bg-red-600/5"
+                  ? "border-emerald-600 bg-emerald-600/5"
                   : "border-white/10 bg-white/[0.02] hover:border-white/20"
               }`}
             >
@@ -148,7 +148,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
               />
               <div className="flex-1">
                 <h4 className="text-sm font-medium text-ice-white mb-1">{addOn.name}</h4>
-                <p className="text-lg font-bold text-red-500">+${addOn.price}</p>
+                <p className="text-lg font-bold text-emerald-500">+${addOn.price}</p>
               </div>
             </div>
           ))}
@@ -165,7 +165,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
           <Button
             onClick={handleBookNow}
             size="lg"
-            className="bg-red-600 hover:bg-red-700 text-white px-10 py-6 text-base font-bold tracking-widest uppercase rounded-none"
+            className="bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white px-10 py-6 text-base font-bold tracking-widest uppercase rounded-none"
           >
             Book Now
           </Button>
