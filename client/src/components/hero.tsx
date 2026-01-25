@@ -50,28 +50,28 @@ export default function Hero() {
           </video>
         </div>
 
-        {/* Dark Overlay - 70% opacity for better text readability */}
-        <div className="absolute inset-0 bg-black/70 z-10" />
+        {/* Dark Overlay - 60% opacity for better text readability */}
+        <div className="absolute inset-0 bg-black/60 z-10" />
 
-        {/* Content */}
-        <main className="relative z-20 container mx-auto px-4 text-center" role="main">
+        {/* Content - Absolute Center with Navbar Padding */}
+        <main className="absolute inset-0 z-20 flex flex-col justify-center items-center h-full text-center px-4 pt-20" role="main">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="flex flex-col items-center"
           >
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-[800] text-ice-white tracking-tight drop-shadow-lg mb-2 uppercase font-display">
-              Echo Studios <span className="text-3xl md:text-5xl lg:text-6xl font-semibold text-gray-300">| Boca Raton</span>
+            <h1 className="text-5xl md:text-7xl font-[800] text-white tracking-tight drop-shadow-lg mb-6 uppercase font-display leading-tight">
+              ECHO STUDIOS <span className="block md:inline text-4xl md:text-5xl font-semibold text-gray-300">| BOCA RATON</span>
             </h1>
             
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1, delay: 0.3 }}
-              className="text-base md:text-lg lg:text-xl text-gray-300 max-w-2xl mx-auto mb-10 font-sans"
+              className="text-xl md:text-2xl text-gray-300 max-w-[600px] mx-auto mb-10 font-sans leading-relaxed"
             >
-              We don't just press record. We film, edit, and deliver viral social clips ready to post.
+              We don't just press record. We film, edit, and deliver viral social clips.
             </motion.p>
 
             <motion.div 
