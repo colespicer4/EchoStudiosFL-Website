@@ -107,7 +107,7 @@ export default function Hero() {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           animate={{
-            boxShadow: ["0px 0px 0px rgba(59, 130, 246, 0)", "0px 0px 20px rgba(59, 130, 246, 0.4)", "0px 0px 0px rgba(59, 130, 246, 0)"]
+            boxShadow: ["0px 0px 0px rgba(220, 38, 38, 0)", "0px 0px 20px rgba(220, 38, 38, 0.4)", "0px 0px 0px rgba(220, 38, 38, 0)"]
           }}
           transition={{
             boxShadow: {
@@ -119,7 +119,7 @@ export default function Hero() {
         >
           <Button
             onClick={scrollToCalculator}
-            className="bg-blue-600 hover:bg-blue-700 text-white rounded-full px-8 py-7 h-auto font-display font-bold tracking-widest shadow-2xl backdrop-blur-sm group transition-all duration-300 flex items-center gap-3 border border-white/10"
+            className="bg-red-600 hover:bg-red-700 text-white rounded-full px-8 py-7 h-auto font-display font-bold tracking-widest shadow-2xl backdrop-blur-sm group transition-all duration-300 flex items-center gap-3 border border-white/10"
           >
             <span>BOOK A SESSION</span>
             <Calendar className="w-5 h-5 group-hover:rotate-12 transition-transform" />
