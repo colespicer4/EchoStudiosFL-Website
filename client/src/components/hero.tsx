@@ -69,33 +69,10 @@ export default function Hero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1, delay: 0.3 }}
-              className="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto mb-10 font-sans leading-relaxed"
+              className="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto font-sans leading-relaxed"
             >
               Filming and editing just like you see it online.
             </motion.p>
-
-            <motion.div 
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.5, ease: "easeOut" }}
-              className="flex flex-col sm:flex-row items-center justify-center gap-4"
-            >
-              <Button
-                onClick={scrollToCalculator}
-                className="bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white px-8 py-6 h-auto font-display font-bold tracking-widest shadow-2xl group transition-all duration-300 flex items-center gap-3 border border-emerald-400/20"
-              >
-                <span>BOOK A SESSION</span>
-                <Calendar className="w-5 h-5 group-hover:rotate-12 transition-transform" />
-              </Button>
-              <Button
-                onClick={scrollToViralVault}
-                variant="outline"
-                className="bg-transparent border-white/30 hover:bg-white/10 hover:border-white/50 text-white px-8 py-6 h-auto font-display font-bold tracking-widest group transition-all duration-300 flex items-center gap-3"
-              >
-                <span>SEE OUR EDITING</span>
-                <Play className="w-5 h-5 group-hover:scale-110 transition-transform" />
-              </Button>
-            </motion.div>
           </motion.div>
         </main>
 
@@ -147,17 +124,18 @@ export default function Hero() {
 
       {/* Sticky Mobile Action Bar */}
       <div className="fixed bottom-0 left-0 w-full z-50 block md:hidden">
-        <div className="bg-black/90 backdrop-blur-md border-t border-white/10 px-4 py-4">
-          <div className="flex flex-col items-center gap-2">
+        <div className="bg-black/90 backdrop-blur-md border-t border-white/10 p-4">
+          <div className="flex flex-col gap-3">
             <a
               href="tel:5616742771"
-              className="text-sm font-semibold text-gray-200 hover:text-white transition-colors"
+              className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-white text-emerald-700 font-display font-bold tracking-wider text-sm transition-colors hover:bg-gray-100"
             >
-              Call Studio: 561-674-2771
+              <Phone className="w-4 h-4" />
+              <span>Contact Studio</span>
             </a>
             <button
               onClick={scrollToCalculator}
-              className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-display font-bold tracking-wider text-sm transition-colors"
+              className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-emerald-700 hover:bg-emerald-600 text-white font-display font-bold tracking-wider text-sm transition-colors"
             >
               <Calendar className="w-4 h-4" />
               <span>Book A Session</span>
