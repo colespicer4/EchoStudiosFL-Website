@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "lucide-react";
-import videoBg from "@assets/Colson_Echo_Website_4K_1769143360178.mp4";
+import videoBgDesktop from "@assets/Colson_Echo_Website_4K_1769143360178.mp4";
+import videoBgMobile from "@assets/Colson_Echo_Website_Vertical_4K_(1)_(1)_1769317458432.mp4";
 
 export default function Hero() {
   const scrollToCalculator = () => {
@@ -12,8 +13,8 @@ export default function Hero() {
   return (
     <>
       <div className="relative w-full h-screen overflow-hidden flex items-center justify-center">
-        {/* Background Video */}
-        <div className="absolute inset-0 z-0">
+        {/* Background Video - Desktop */}
+        <div className="absolute inset-0 z-0 hidden md:block">
           <video
             autoPlay
             loop
@@ -23,12 +24,29 @@ export default function Hero() {
             aria-label="Echo Studios podcast recording studio in Boca Raton FL"
             title="Professional Podcast Studio Equipment in Boca Raton"
           >
-            <source src={videoBg} type="video/mp4" />
+            <source src={videoBgDesktop} type="video/mp4" />
             Your browser does not support the video tag.
           </video>
-          {/* Dark Overlay - 60% opacity */}
-          <div className="absolute inset-0 bg-black/60 z-10" />
         </div>
+
+        {/* Background Video - Mobile */}
+        <div className="absolute inset-0 z-0 block md:hidden">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-screen object-cover"
+            aria-label="Echo Studios podcast recording studio in Boca Raton FL - Mobile View"
+            title="Professional Podcast Studio Equipment in Boca Raton"
+          >
+            <source src={videoBgMobile} type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+        {/* Dark Overlay - 65% opacity for better text readability */}
+        <div className="absolute inset-0 bg-black/65 z-10" />
 
         {/* Content */}
         <main className="relative z-20 container mx-auto px-4 text-center" role="main">
