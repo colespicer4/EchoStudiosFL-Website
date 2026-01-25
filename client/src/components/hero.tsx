@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Calendar } from "lucide-react";
+import { Calendar, Play } from "lucide-react";
 import videoBgDesktop from "@assets/Colson_Echo_Website_4K_1769143360178.mp4";
 import videoBgMobile from "@assets/Colson_Echo_Website_Vertical_4K_(1)_(1)_1769317458432.mp4";
 
@@ -8,6 +8,11 @@ export default function Hero() {
   const scrollToCalculator = () => {
     const calculator = document.getElementById('calculator');
     calculator?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const scrollToViralVault = () => {
+    const viralVault = document.getElementById('recent-wins-heading');
+    viralVault?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
@@ -45,8 +50,8 @@ export default function Hero() {
           </video>
         </div>
 
-        {/* Dark Overlay - 65% opacity for better text readability */}
-        <div className="absolute inset-0 bg-black/65 z-10" />
+        {/* Dark Overlay - 70% opacity for better text readability */}
+        <div className="absolute inset-0 bg-black/70 z-10" />
 
         {/* Content */}
         <main className="relative z-20 container mx-auto px-4 text-center" role="main">
@@ -56,27 +61,40 @@ export default function Hero() {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="flex flex-col items-center"
           >
-            <h1 className="text-6xl md:text-8xl font-[800] text-ice-white tracking-tight drop-shadow-lg mb-2 uppercase font-display">
-              Echo Studios
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-[800] text-ice-white tracking-tight drop-shadow-lg mb-2 uppercase font-display">
+              Echo Studios <span className="text-3xl md:text-5xl lg:text-6xl font-semibold text-gray-300">| Boca Raton</span>
             </h1>
             
-            <motion.h2
+            <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1, delay: 0.3 }}
-              className="text-xs md:text-sm font-display font-semibold tracking-[0.5em] text-gray-300 uppercase mb-10"
+              className="text-base md:text-lg lg:text-xl text-gray-300 max-w-2xl mx-auto mb-10 font-sans"
             >
-              Full-Service Podcast & Content Studio in Boca Raton, FL
-            </motion.h2>
+              We don't just press record. We film, edit, and deliver viral social clips ready to post.
+            </motion.p>
 
             <motion.div 
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.5, ease: "easeOut" }}
-              className="flex flex-col items-center gap-1 text-platinum/80 text-lg md:text-xl font-light font-sans"
+              className="flex flex-col sm:flex-row items-center gap-4"
             >
-              <p>Filming • Editing • Publishing</p>
-              <p className="text-base md:text-lg opacity-60">All content delivered ready to post.</p>
+              <Button
+                onClick={scrollToCalculator}
+                className="bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white px-8 py-6 h-auto font-display font-bold tracking-widest shadow-2xl group transition-all duration-300 flex items-center gap-3 border border-emerald-400/20"
+              >
+                <span>BOOK A SESSION</span>
+                <Calendar className="w-5 h-5 group-hover:rotate-12 transition-transform" />
+              </Button>
+              <Button
+                onClick={scrollToViralVault}
+                variant="outline"
+                className="bg-transparent border-white/30 hover:bg-white/10 hover:border-white/50 text-white px-8 py-6 h-auto font-display font-bold tracking-widest group transition-all duration-300 flex items-center gap-3"
+              >
+                <span>SEE OUR EDITING</span>
+                <Play className="w-5 h-5 group-hover:scale-110 transition-transform" />
+              </Button>
             </motion.div>
           </motion.div>
         </main>
