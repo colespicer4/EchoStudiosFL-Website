@@ -122,23 +122,21 @@ export default function Hero() {
         </motion.div>
       </motion.div>
 
-      {/* Sticky Mobile Action Bar */}
+      {/* Sticky Mobile Action Bar - Double Decker */}
       <div className="fixed bottom-0 left-0 w-full z-50 block md:hidden">
-        <div className="bg-black/90 backdrop-blur-md border-t border-white/10 p-4">
+        <div className="bg-black/95 backdrop-blur-md p-4 pb-6">
           <div className="flex flex-col gap-3">
             <a
               href="tel:5616742771"
-              className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-white text-emerald-700 font-display font-bold tracking-wider text-sm transition-colors hover:bg-gray-100"
+              className="w-full py-3 rounded-full bg-white text-green-800 font-bold uppercase text-center text-sm tracking-wide hover:bg-gray-100 transition-colors"
             >
-              <Phone className="w-4 h-4" />
-              <span>Contact Studio</span>
+              Call Studio (561-674-2771)
             </a>
             <button
               onClick={scrollToCalculator}
-              className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-emerald-700 hover:bg-emerald-600 text-white font-display font-bold tracking-wider text-sm transition-colors"
+              className="w-full py-3 rounded-full bg-gradient-to-r from-green-600 to-green-800 text-white font-bold uppercase text-center text-sm tracking-wide hover:from-green-500 hover:to-green-700 transition-all"
             >
-              <Calendar className="w-4 h-4" />
-              <span>Book A Session</span>
+              Book A Session
             </button>
           </div>
         </div>
