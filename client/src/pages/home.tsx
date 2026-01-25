@@ -1,6 +1,43 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Camera, Mic, Users, Monitor, Globe, Car } from "lucide-react";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+
+const faqs = [
+  {
+    question: "Can you edit the videos to look like the viral clips I see online?",
+    answer: "Yes. We are a Full-Service Agency specializing in high-retention Reels and Shorts. We can replicate any editing style you see online—just provide us with 'style links' (examples of what you like), and we will match that exact style for your brand."
+  },
+  {
+    question: "How do I get my files?",
+    answer: "We deliver everything digitally via Google Drive. You will receive a secure link to your raw files immediately after the session. We recommend downloading them to your local drive within 30 days."
+  },
+  {
+    question: "Is there parking at the studio?",
+    answer: "Yes! We have dedicated, free storefront parking right in front of our door. No parking garages or long walks with equipment."
+  },
+  {
+    question: "How many people fit in the studio?",
+    answer: "The set is designed to comfortably seat up to 4 people on camera. We can also accommodate virtual guests via video call."
+  },
+  {
+    question: "Do I need to pay a deposit?",
+    answer: "Yes, we require a $100 deposit to lock in your date and time. The remaining balance is due on the day of recording."
+  },
+  {
+    question: "What is the turnaround time for edits?",
+    answer: "For most sessions, raw files are sent immediately. Edited social clips and full episodes are typically delivered within 3-5 business days."
+  },
+  {
+    question: "Do you offer teleprompters?",
+    answer: "Yes, we have a teleprompter available. If you have a script, please email it to us beforehand or bring it on a USB drive."
+  }
+];
 
 // Studio tour media
 import studio1 from "@assets/Studio1_1769317163656.png";
@@ -195,6 +232,35 @@ export default function Home() {
           </div>
         </div>
       </div>
+
+      {/* FAQ Section */}
+      <section className="py-24 bg-background border-t border-white/5" aria-labelledby="faq-heading">
+        <div className="container mx-auto px-4 max-w-3xl">
+          <h2 id="faq-heading" className="text-xs font-display font-semibold tracking-[0.5em] text-emerald-500 uppercase mb-4 text-center">
+            FAQ
+          </h2>
+          <p className="text-3xl md:text-4xl font-display font-bold text-ice-white text-center mb-12">
+            Frequently Asked Questions
+          </p>
+          
+          <Accordion type="single" collapsible className="space-y-2">
+            {faqs.map((faq, index) => (
+              <AccordionItem 
+                key={index} 
+                value={`item-${index}`}
+                className="border border-white/10 rounded-sm bg-white/[0.02] px-6 data-[state=open]:border-emerald-600/30"
+              >
+                <AccordionTrigger className="text-ice-white text-base md:text-lg font-medium hover:no-underline hover:text-emerald-400 transition-colors">
+                  {faq.question}
+                </AccordionTrigger>
+                <AccordionContent className="text-platinum/70 text-base leading-relaxed">
+                  {faq.answer}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </section>
     </div>
   );
 }

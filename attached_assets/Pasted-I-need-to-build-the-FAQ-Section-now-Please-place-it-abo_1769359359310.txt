@@ -1,0 +1,32 @@
+I need to build the FAQ Section now. Please place it above the Footer but below the Calculator.
+
+**1. Design & Interaction:**
+- **Layout:** "Accordion" style (Expandable lists).
+- **Behavior:** Only the questions show by default. Clicking a question slides down the answer.
+- **Style:** Dark background, White text, **Forest Green** icons (`+` / `-`).
+- **SEO:** Wrap the questions in Schema.org `FAQPage` structure if possible.
+
+**2. The Specific Content (7 Questions):**
+
+1.  **"Can you edit the videos to look like the viral clips I see online?"**
+    *Answer:* "Yes. We are a **Full-Service Agency** specializing in high-retention Reels and Shorts. We can replicate any editing style you see online—just provide us with 'style links' (examples of what you like), and we will match that exact style for your brand."
+
+2.  **"How do I get my files?"**
+    *Answer:* "We deliver everything digitally via **Google Drive**. You will receive a secure link to your raw files immediately after the session. We recommend downloading them to your local drive within 30 days."
+
+3.  **"Is there parking at the studio?"**
+    *Answer:* "Yes! We have dedicated, free storefront parking right in front of our door. No parking garages or long walks with equipment."
+
+4.  **"How many people fit in the studio?"**
+    *Answer:* "The set is designed to comfortably seat up to 4 people on camera. We can also accommodate virtual guests via video call."
+
+5.  **"Do I need to pay a deposit?"**
+    *Answer:* "Yes, we require a $100 deposit to lock in your date and time. The remaining balance is due on the day of recording."
+
+6.  **"What is the turnaround time for edits?"**
+    *Answer:* "For most sessions, raw files are sent immediately. Edited social clips and full episodes are typically delivered within 3-5 business days."
+
+7.  **"Do you offer teleprompters?"**
+    *Answer:* "Yes, we have a teleprompter available. If you have a script, please email it to us beforehand or bring it on a USB drive."
+
+**Goal:** A clean, high-end FAQ section that handles all client objections upfront.
