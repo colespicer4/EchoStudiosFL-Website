@@ -1,5 +1,5 @@
-import { Instagram, Linkedin, Facebook } from "lucide-react";
-import studio1 from "@assets/Studio1_1769317163656.png";
+import { Instagram, Linkedin } from "lucide-react";
+import storefront from "@assets/new-storefront_1769375793174.png";
 
 function TikTokIcon({ className }: { className?: string }) {
   return (
@@ -65,13 +65,6 @@ export default function Footer() {
               >
                 <TikTokIcon className="w-6 h-6" />
               </a>
-              <a 
-                href="#" 
-                className="text-white hover:text-emerald-500 transition-colors duration-200"
-                aria-label="Facebook"
-              >
-                <Facebook className="w-6 h-6" />
-              </a>
             </div>
           </div>
 
@@ -92,7 +85,7 @@ export default function Footer() {
 
             <div className="relative rounded-lg overflow-hidden border border-white/10">
               <img
-                src={studio1}
+                src={storefront}
                 alt="Echo Studios storefront in Boca Raton"
                 className="w-full h-[200px] object-cover"
               />
