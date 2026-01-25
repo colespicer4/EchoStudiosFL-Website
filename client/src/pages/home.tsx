@@ -113,9 +113,12 @@ export default function Home() {
       {/* Viral Vault Section */}
       <section className="py-24 bg-background" aria-labelledby="recent-wins-heading">
         <div className="container mx-auto px-4">
-          <h2 id="recent-wins-heading" className="text-4xl md:text-5xl font-extrabold text-white text-center mb-16 font-display tracking-tight">
-            RECENT WINS
+          <h2 id="recent-wins-heading" className="text-4xl md:text-5xl font-extrabold text-white text-center mb-4 font-display tracking-tight">
+            Your Content, Edited Like You See Online
           </h2>
+          <p className="text-gray-400 text-base md:text-lg text-center max-w-2xl mx-auto mb-16">
+            Stop guessing. We turn your raw recording into high-retention Reels and Shorts using the same viral editing styles used by top creators.
+          </p>
           
           <div className="flex gap-4 overflow-x-auto pb-8 no-scrollbar snap-x snap-mandatory">
             {reels.map((reel) => (
