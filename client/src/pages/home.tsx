@@ -47,6 +47,7 @@ import tour1 from "@assets/tour1_1769317163656.MOV";
 import tour2 from "@assets/tour2_1769317163657.MOV";
 import tour3 from "@assets/tour3_1769317163657.MOV";
 import Hero from "@/components/hero";
+import Navbar from "@/components/navbar";
 import Calculator from "@/components/calculator";
 import BookingForm from "@/components/booking-form";
 
@@ -108,6 +109,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-emerald-600/30">
+      <Navbar />
       <Hero />
       
       {/* Viral Vault Section */}
