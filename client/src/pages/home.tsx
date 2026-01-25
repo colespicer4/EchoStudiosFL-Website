@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Camera, Mic, Users, Monitor, Globe } from "lucide-react";
+import { Camera, Mic, Users, Monitor, Globe, Car } from "lucide-react";
 
 // Studio tour media
 import studio1 from "@assets/Studio1_1769317163656.png";
@@ -38,6 +38,7 @@ const specs = [
   { icon: Users, title: "4-Person Capacity" },
   { icon: Monitor, title: "Teleprompter Available" },
   { icon: Globe, title: "Virtual Video Guests" },
+  { icon: Car, title: "Storefront Parking" },
 ];
 
 const studioMedia = [
@@ -113,7 +114,7 @@ export default function Home() {
           </h2>
           
           {/* Specs Icon Bar */}
-          <div className="flex flex-wrap justify-center gap-6 md:gap-12 mb-16">
+          <div className="grid grid-cols-3 md:grid-cols-6 gap-6 md:gap-8 mb-16 max-w-4xl mx-auto">
             {specs.map((spec, index) => (
               <motion.div
                 key={index}
