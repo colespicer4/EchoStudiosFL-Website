@@ -61,8 +61,8 @@ export default function Hero() {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="flex flex-col items-center"
           >
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-[800] text-white tracking-tight drop-shadow-lg mb-6 font-display leading-tight">
-              We Film & Edit It Just Like You See Online.
+            <h1 className="text-4xl md:text-6xl font-black text-white tracking-wide drop-shadow-lg mb-6 font-display leading-tight uppercase">
+              FULL-SERVICE PODCAST & CONTENT STUDIO
             </h1>
             
             <motion.p
@@ -71,7 +71,7 @@ export default function Hero() {
               transition={{ duration: 1, delay: 0.3 }}
               className="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto mb-10 font-sans leading-relaxed"
             >
-              The one-stop shop for business professionals and creators. We handle everything from recording to viral clips.
+              Filming and editing just like you see it online.
             </motion.p>
 
             <motion.div 
@@ -147,21 +147,20 @@ export default function Hero() {
 
       {/* Sticky Mobile Action Bar */}
       <div className="fixed bottom-0 left-0 w-full z-50 block md:hidden">
-        <div className="bg-black/90 backdrop-blur-md border-t border-white/10 px-4 py-3">
-          <div className="flex items-center gap-3">
+        <div className="bg-black/90 backdrop-blur-md border-t border-white/10 px-4 py-4">
+          <div className="flex flex-col items-center gap-2">
             <a
               href="tel:5616742771"
-              className="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-full border border-white/20 text-white font-display font-bold tracking-wider text-sm hover:bg-white/10 transition-colors"
+              className="text-sm font-semibold text-gray-200 hover:text-white transition-colors"
             >
-              <Phone className="w-4 h-4" />
-              <span>Call Studio</span>
+              Call Studio: 561-674-2771
             </a>
             <button
               onClick={scrollToCalculator}
-              className="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-gradient-to-r from-emerald-600 to-emerald-700 text-white font-display font-bold tracking-wider text-sm"
+              className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-display font-bold tracking-wider text-sm transition-colors"
             >
               <Calendar className="w-4 h-4" />
-              <span>Book Now</span>
+              <span>Book A Session</span>
             </button>
           </div>
         </div>
