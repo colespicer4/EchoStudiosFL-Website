@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Calendar, Play } from "lucide-react";
+import { Calendar, Play, Phone } from "lucide-react";
 import videoBgDesktop from "@assets/Colson_Echo_Website_4K_1769143360178.mp4";
 import videoBgMobile from "@assets/Colson_Echo_Website_Vertical_4K_(1)_(1)_1769317458432.mp4";
 
@@ -61,17 +61,17 @@ export default function Hero() {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="flex flex-col items-center"
           >
-            <h1 className="text-5xl md:text-7xl font-[800] text-white tracking-tight drop-shadow-lg mb-6 uppercase font-display leading-tight">
-              ECHO STUDIOS <span className="block md:inline text-4xl md:text-5xl font-semibold text-gray-300">| BOCA RATON</span>
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-[800] text-white tracking-tight drop-shadow-lg mb-6 font-display leading-tight">
+              We Film & Edit It Just Like You See Online.
             </h1>
             
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1, delay: 0.3 }}
-              className="text-xl md:text-2xl text-gray-300 max-w-2xl mx-auto mb-10 font-sans leading-relaxed"
+              className="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto mb-10 font-sans leading-relaxed"
             >
-              We don't just press record. We film, edit, and deliver viral social clips.
+              The one-stop shop for business professionals and creators. We handle everything from recording to viral clips.
             </motion.p>
 
             <motion.div 
@@ -144,6 +144,28 @@ export default function Hero() {
           </Button>
         </motion.div>
       </motion.div>
+
+      {/* Sticky Mobile Action Bar */}
+      <div className="fixed bottom-0 left-0 w-full z-50 block md:hidden">
+        <div className="bg-black/90 backdrop-blur-md border-t border-white/10 px-4 py-3">
+          <div className="flex items-center gap-3">
+            <a
+              href="tel:5616742771"
+              className="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-full border border-white/20 text-white font-display font-bold tracking-wider text-sm hover:bg-white/10 transition-colors"
+            >
+              <Phone className="w-4 h-4" />
+              <span>Call Studio</span>
+            </a>
+            <button
+              onClick={scrollToCalculator}
+              className="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-gradient-to-r from-emerald-600 to-emerald-700 text-white font-display font-bold tracking-wider text-sm"
+            >
+              <Calendar className="w-4 h-4" />
+              <span>Book Now</span>
+            </button>
+          </div>
+        </div>
+      </div>
     </>
   );
 }
