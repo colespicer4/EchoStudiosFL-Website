@@ -355,6 +355,23 @@ export default function Home() {
       </section>
 
       <Footer />
+
+      {/* MASTER MOBILE STICKY BAR - ROOT LEVEL */}
+      <div className="fixed bottom-0 left-0 w-full z-[9999] p-4 bg-black/95 backdrop-blur-xl border-t border-white/10 flex flex-col gap-3 md:hidden">
+        
+        {/* BUTTON 1: CALL (White) */}
+        <a href="tel:5616742771" className="w-full bg-white text-green-900 font-black uppercase tracking-wider py-3 rounded-full text-center shadow-lg active:scale-95 transition-transform">
+          Call Studio
+        </a>
+
+        {/* BUTTON 2: BOOK (Green) */}
+        <button 
+          onClick={() => document.getElementById('calculator')?.scrollIntoView({ behavior: 'smooth' })}
+          className="w-full bg-green-600 text-white font-black uppercase tracking-wider py-3 rounded-full text-center shadow-lg active:scale-95 transition-transform"
+        >
+          Book A Session
+        </button>
+      </div>
     </div>
   );
 }

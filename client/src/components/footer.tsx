@@ -102,27 +102,6 @@ export default function Footer() {
           </p>
         </div>
       </div>
-
-      {/* FIXED MOBILE ACTION BAR - STACKED */}
-      <div className="fixed bottom-0 left-0 w-full z-[100] px-4 pb-6 pt-4 bg-black/95 backdrop-blur-xl border-t border-white/10 flex flex-col gap-3 md:hidden shadow-2xl">
-        
-        {/* TOP BUTTON: CALL STUDIO (INVERTED) */}
-        <a 
-          href="tel:5616742771"
-          className="w-full py-3 bg-white text-green-900 font-bold text-center rounded-full uppercase tracking-wider shadow-md active:scale-95 transition-transform flex items-center justify-center gap-2"
-        >
-          <span>📞</span> Call Studio
-        </a>
-
-        {/* BOTTOM BUTTON: BOOK SESSION (GREEN) */}
-        <button 
-          onClick={() => document.getElementById('calculator')?.scrollIntoView({ behavior: 'smooth' })}
-          className="w-full py-3 bg-green-600 text-white font-bold text-center rounded-full uppercase tracking-wider shadow-lg shadow-green-900/50 active:scale-95 transition-transform flex items-center justify-center gap-2"
-        >
-          <span>📅</span> Book A Session
-        </button>
-
-      </div>
     </footer>
   );
 }
