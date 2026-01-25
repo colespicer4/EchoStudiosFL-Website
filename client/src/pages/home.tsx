@@ -48,6 +48,7 @@ import tour2 from "@assets/tour2_1769317163657.MOV";
 import tour3 from "@assets/tour3_1769317163657.MOV";
 import Hero from "@/components/hero";
 import Navbar from "@/components/navbar";
+import Footer from "@/components/footer";
 import Calculator from "@/components/calculator";
 import BookingForm from "@/components/booking-form";
 
@@ -266,6 +267,8 @@ export default function Home() {
           </Accordion>
         </div>
       </section>
+
+      <Footer />
     </div>
   );
 }
