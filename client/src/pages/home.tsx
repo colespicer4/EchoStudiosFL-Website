@@ -1,6 +1,14 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Camera, Mic, Zap, Monitor } from "lucide-react";
+import { Camera, Mic, Users, Monitor, Globe } from "lucide-react";
+
+// Studio tour media
+import studio1 from "@assets/Studio1_1769317163656.png";
+import studio2 from "@assets/Studio_2_1769317163656.png";
+import studio3 from "@assets/Studio3_1769317163656.jpg";
+import tour1 from "@assets/tour1_1769317163656.MOV";
+import tour2 from "@assets/tour2_1769317163657.MOV";
+import tour3 from "@assets/tour3_1769317163657.MOV";
 import Hero from "@/components/hero";
 import Calculator from "@/components/calculator";
 import BookingForm from "@/components/booking-form";
@@ -25,10 +33,20 @@ const reels = [
 ];
 
 const specs = [
-  { icon: Camera, title: "5-Angle 4K Setup" },
-  { icon: Mic, title: "Broadcast Audio" },
-  { icon: Zap, title: "Live Switching" },
+  { icon: Camera, title: "Five 4K Camera Angles" },
+  { icon: Mic, title: "Pro Audio" },
+  { icon: Users, title: "4-Person Capacity" },
   { icon: Monitor, title: "Teleprompter Available" },
+  { icon: Globe, title: "Virtual Video Guests" },
+];
+
+const studioMedia = [
+  { id: 1, type: "image", src: studio1, alt: "Echo Studios podcast recording space with premium seating" },
+  { id: 2, type: "video", src: tour1, alt: "Studio tour video" },
+  { id: 3, type: "image", src: studio2, alt: "Echo Studios lounge area with professional microphones" },
+  { id: 4, type: "video", src: tour2, alt: "Studio equipment tour" },
+  { id: 5, type: "image", src: studio3, alt: "Echo Studios control room with 4K camera setup" },
+  { id: 6, type: "video", src: tour3, alt: "Behind the scenes studio tour" },
 ];
 
 export default function Home() {
@@ -87,13 +105,15 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Studio Specs Section */}
+      {/* Studio Specs Section - Visual Tour */}
       <section className="py-24 bg-[#111] border-y border-white/5" aria-labelledby="studio-specs-heading">
-        <div className="container mx-auto px-4 text-center">
-          <h2 id="studio-specs-heading" className="text-xs font-display font-semibold tracking-[0.5em] text-blue-500 uppercase mb-12">
-            STUDIO SPECS
+        <div className="container mx-auto px-4">
+          <h2 id="studio-specs-heading" className="text-xs font-display font-semibold tracking-[0.5em] text-blue-500 uppercase mb-12 text-center">
+            THE STUDIO
           </h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
+          
+          {/* Specs Icon Bar */}
+          <div className="flex flex-wrap justify-center gap-6 md:gap-12 mb-16">
             {specs.map((spec, index) => (
               <motion.div
                 key={index}
@@ -101,14 +121,47 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="flex flex-col items-center gap-4"
+                className="flex flex-col items-center gap-3"
               >
-                <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center border border-white/10 text-blue-500 shadow-[0_0_15px_rgba(59,130,246,0.1)]">
-                  <spec.icon className="w-6 h-6" />
+                <div className="w-14 h-14 rounded-full bg-white/5 flex items-center justify-center border border-white/10 text-blue-500 shadow-[0_0_15px_rgba(59,130,246,0.1)]">
+                  <spec.icon className="w-5 h-5" />
                 </div>
-                <h3 className="text-ice-white font-medium text-sm md:text-base tracking-wide">
+                <h3 className="text-ice-white font-medium text-xs md:text-sm tracking-wide text-center max-w-[100px]">
                   {spec.title}
                 </h3>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Media Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+            {studioMedia.map((media, index) => (
+              <motion.div
+                key={media.id}
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                className="aspect-[4/3] overflow-hidden rounded-2xl border border-gray-800 group"
+              >
+                {media.type === "image" ? (
+                  <img
+                    src={media.src}
+                    alt={media.alt}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                ) : (
+                  <video
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="w-full h-full object-cover"
+                    aria-label={media.alt}
+                  >
+                    <source src={media.src} type="video/mp4" />
+                  </video>
+                )}
               </motion.div>
             ))}
           </div>
