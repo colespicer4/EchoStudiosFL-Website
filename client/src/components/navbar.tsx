@@ -51,6 +51,15 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center gap-3">
+            {/* CALL STUDIO BUTTON (Desktop & Mobile Optimized) */}
+            <a 
+              href="tel:5616742771" 
+              className="mr-3 flex items-center justify-center px-4 py-2 rounded-full border border-white/30 text-white hover:bg-white hover:text-black transition-all text-sm font-bold uppercase tracking-wide"
+            >
+              <span className="md:hidden text-lg">📞</span>
+              <span className="hidden md:inline">Call Studio</span>
+            </a>
+
             <Button
               onClick={scrollToCalculator}
               className="bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white px-4 md:px-6 py-2 h-auto text-sm font-display font-bold tracking-wider rounded-full border border-emerald-400/20 flex items-center gap-2"
