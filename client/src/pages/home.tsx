@@ -243,78 +243,78 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Recorded at Echo Section */}
+      {/* Recorded at Echo Section - Infinite Marquee */}
       <section className="py-24 bg-background border-t border-white/5" aria-labelledby="recorded-at-echo-heading">
-        <div className="container mx-auto px-4">
+        <div className="container mx-auto px-4 mb-12">
           <h2 id="recorded-at-echo-heading" className="text-xs font-display font-semibold tracking-[0.5em] text-emerald-500 uppercase mb-4 text-center">
             RECORDED AT ECHO
           </h2>
           <p className="text-3xl md:text-4xl font-display font-bold text-ice-white text-center mb-4">
             Real Client Productions
           </p>
-          <p className="text-gray-400 text-base md:text-lg text-center max-w-2xl mx-auto mb-16">
+          <p className="text-gray-400 text-base md:text-lg text-center max-w-2xl mx-auto">
             Full episodes and viral shorts—all filmed and edited at Echo Studios.
           </p>
+        </div>
 
-          <div className="space-y-12">
-            <div>
-              <h3 className="text-sm font-display font-semibold tracking-widest text-gray-500 uppercase mb-6">Full Episodes</h3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {clientVideos.filter(v => v.type === "video").map((video, index) => (
-                  <motion.div
-                    key={video.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    className="group"
-                  >
-                    <div className="aspect-video rounded-lg overflow-hidden border border-white/10 shadow-[0_0_20px_rgba(16,185,129,0.05)] group-hover:shadow-[0_0_30px_rgba(16,185,129,0.1)] transition-shadow duration-300">
-                      <iframe
-                        src={`https://www.youtube.com/embed/${video.id}`}
-                        title={video.title}
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                        className="w-full h-full"
-                      />
-                    </div>
-                    <div className="mt-3">
-                      <h4 className="text-ice-white font-medium text-sm">{video.title}</h4>
-                      <p className="text-gray-500 text-xs">{video.guest}</p>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
+        {/* Full Episodes Marquee */}
+        <div className="mb-12">
+          <div className="container mx-auto px-4 mb-6">
+            <h3 className="text-sm font-display font-semibold tracking-widest text-gray-500 uppercase">Full Episodes</h3>
+          </div>
+          <div className="overflow-hidden group">
+            <div className="flex gap-8 animate-marquee group-hover:[animation-play-state:paused]">
+              {[...clientVideos.filter(v => v.type === "video"), ...clientVideos.filter(v => v.type === "video")].map((video, index) => (
+                <div
+                  key={`${video.id}-${index}`}
+                  className="flex-none w-[400px]"
+                >
+                  <div className="aspect-video rounded-lg overflow-hidden border border-white/10 shadow-[0_0_20px_rgba(16,185,129,0.05)] hover:shadow-[0_0_30px_rgba(16,185,129,0.1)] transition-shadow duration-300">
+                    <iframe
+                      src={`https://www.youtube.com/embed/${video.id}`}
+                      title={video.title}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="w-full h-full"
+                    />
+                  </div>
+                  <div className="mt-3">
+                    <h4 className="text-ice-white font-medium text-sm">{video.title}</h4>
+                    <p className="text-gray-500 text-xs">{video.guest}</p>
+                  </div>
+                </div>
+              ))}
             </div>
+          </div>
+        </div>
 
-            <div>
-              <h3 className="text-sm font-display font-semibold tracking-widest text-gray-500 uppercase mb-6">Viral Shorts</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                {clientVideos.filter(v => v.type === "short").map((video, index) => (
-                  <motion.div
-                    key={video.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    className="group"
-                  >
-                    <div className="aspect-[9/16] max-w-[280px] mx-auto rounded-lg overflow-hidden border border-white/10 shadow-[0_0_20px_rgba(16,185,129,0.05)] group-hover:shadow-[0_0_30px_rgba(16,185,129,0.1)] transition-shadow duration-300">
-                      <iframe
-                        src={`https://www.youtube.com/embed/${video.id}`}
-                        title={video.title}
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                        className="w-full h-full"
-                      />
-                    </div>
-                    <div className="mt-3 text-center">
-                      <h4 className="text-ice-white font-medium text-sm">{video.title}</h4>
-                      <p className="text-gray-500 text-xs">{video.guest}</p>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
+        {/* Viral Shorts Marquee */}
+        <div>
+          <div className="container mx-auto px-4 mb-6">
+            <h3 className="text-sm font-display font-semibold tracking-widest text-gray-500 uppercase">Viral Shorts</h3>
+          </div>
+          <div className="overflow-hidden group">
+            <div className="flex gap-6 animate-marquee-reverse group-hover:[animation-play-state:paused]">
+              {[...clientVideos.filter(v => v.type === "short"), ...clientVideos.filter(v => v.type === "short")].map((video, index) => (
+                <div
+                  key={`${video.id}-${index}`}
+                  className="flex-none w-[250px]"
+                >
+                  <div className="aspect-[9/16] rounded-lg overflow-hidden border border-white/10 shadow-[0_0_20px_rgba(16,185,129,0.05)] hover:shadow-[0_0_30px_rgba(16,185,129,0.1)] transition-shadow duration-300">
+                    <iframe
+                      src={`https://www.youtube.com/embed/${video.id}`}
+                      title={video.title}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="w-full h-full"
+                    />
+                  </div>
+                  <div className="mt-3 text-center">
+                    <h4 className="text-ice-white font-medium text-sm">{video.title}</h4>
+                    <p className="text-gray-500 text-xs">{video.guest}</p>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
