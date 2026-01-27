@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Check, Mic, Film, Plus, Minus, X, Calendar, Phone, Mail, User } from "lucide-react";
@@ -27,14 +27,18 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
   const [sessionType, setSessionType] = useState<"podcast" | "content">("podcast");
   const [studioHours, setStudioHours] = useState(1);
   
-  // Add-ons
+  // Add-ons (Podcast mode)
   const [syncedAudio, setSyncedAudio] = useState(false);
   const [teleprompter, setTeleprompter] = useState(false);
   const [episodeCount, setEpisodeCount] = useState(0);
   
-  // Reels
-  const [selectedReelTier, setSelectedReelTier] = useState<string | null>(null);
-  const [reelCount, setReelCount] = useState(0);
+  // Add-ons (Content Batching mode)
+  const [fullRecordingDelivery, setFullRecordingDelivery] = useState(false);
+  
+  // Reels - Mix and Match (independent counters for each tier)
+  const [basicReelCount, setBasicReelCount] = useState(0);
+  const [proReelCount, setProReelCount] = useState(0);
+  const [premiumReelCount, setPremiumReelCount] = useState(0);
   
   // Booking form
   const [formData, setFormData] = useState({ name: "", email: "", phone: "" });
@@ -54,16 +58,21 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
   const calculateTotal = (): number => {
     let total = calculateHourlyCost(studioHours);
     
-    // Add-ons
-    if (syncedAudio) total += 25;
-    if (teleprompter) total += 25;
-    total += episodeCount * 50;
-    
-    // Reels
-    if (selectedReelTier && reelCount > 0) {
-      const tier = REEL_TIERS.find(t => t.id === selectedReelTier);
-      if (tier) total += tier.price * reelCount;
+    // Add-ons based on session type
+    if (sessionType === "podcast") {
+      if (syncedAudio) total += 25;
+      if (teleprompter) total += 25;
+      total += episodeCount * 50;
+    } else {
+      // Content Batching mode
+      if (fullRecordingDelivery) total += 25;
+      if (teleprompter) total += 25;
     }
+    
+    // Reels - Mix and Match
+    total += basicReelCount * 15;
+    total += proReelCount * 25;
+    total += premiumReelCount * 40;
     
     return total;
   };
@@ -78,16 +87,24 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
   const handleSubmitBooking = (e: React.FormEvent) => {
     e.preventDefault();
     
-    // Pass booking config to parent
+    // Build add-ons list
+    const addOns: string[] = [];
+    if (sessionType === "podcast") {
+      if (syncedAudio) addOns.push('synced-audio');
+      if (teleprompter) addOns.push('teleprompter');
+      if (episodeCount > 0) addOns.push(`editing-${episodeCount}-episodes`);
+    } else {
+      if (fullRecordingDelivery) addOns.push('full-recording-delivery');
+      if (teleprompter) addOns.push('teleprompter');
+    }
+    if (basicReelCount > 0) addOns.push(`basic-reels-${basicReelCount}`);
+    if (proReelCount > 0) addOns.push(`pro-reels-${proReelCount}`);
+    if (premiumReelCount > 0) addOns.push(`premium-reels-${premiumReelCount}`);
+    
     onBookNow({
       packageType: sessionType,
       sessionCount: studioHours,
-      addOns: [
-        ...(syncedAudio ? ['synced-audio'] : []),
-        ...(teleprompter ? ['teleprompter'] : []),
-        ...(episodeCount > 0 ? [`editing-${episodeCount}-episodes`] : []),
-        ...(selectedReelTier && reelCount > 0 ? [`${selectedReelTier}-reels-${reelCount}`] : []),
-      ],
+      addOns,
       totalPrice,
     });
     
@@ -243,27 +260,91 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                 <span className="text-emerald-500 font-bold">Included</span>
               </div>
 
-              {/* Synced Audio */}
-              <button
-                onClick={() => setSyncedAudio(!syncedAudio)}
-                className={`w-full p-4 border rounded-lg flex items-center justify-between transition-all ${
-                  syncedAudio
-                    ? "border-emerald-600 bg-emerald-600/10"
-                    : "border-white/10 bg-white/[0.02] hover:border-white/20"
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <div className={`w-6 h-6 rounded-full flex items-center justify-center ${
-                    syncedAudio ? "bg-emerald-600" : "border border-white/30"
-                  }`}>
-                    {syncedAudio && <Check className="w-4 h-4 text-white" />}
-                  </div>
-                  <span className="text-white font-medium">Synced Audio & Video</span>
-                </div>
-                <span className={syncedAudio ? "text-emerald-500 font-bold" : "text-gray-400"}>+$25</span>
-              </button>
+              {/* Podcast Mode Options */}
+              {sessionType === "podcast" && (
+                <>
+                  {/* Synced Audio */}
+                  <button
+                    onClick={() => setSyncedAudio(!syncedAudio)}
+                    className={`w-full p-4 border rounded-lg flex items-center justify-between transition-all ${
+                      syncedAudio
+                        ? "border-emerald-600 bg-emerald-600/10"
+                        : "border-white/10 bg-white/[0.02] hover:border-white/20"
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className={`w-6 h-6 rounded-full flex items-center justify-center ${
+                        syncedAudio ? "bg-emerald-600" : "border border-white/30"
+                      }`}>
+                        {syncedAudio && <Check className="w-4 h-4 text-white" />}
+                      </div>
+                      <span className="text-white font-medium">Synced Audio & Video</span>
+                    </div>
+                    <span className={syncedAudio ? "text-emerald-500 font-bold" : "text-gray-400"}>+$25</span>
+                  </button>
 
-              {/* Teleprompter */}
+                  {/* Full Podcast Editing */}
+                  <div className={`p-4 border rounded-lg transition-all ${
+                    episodeCount > 0
+                      ? "border-emerald-600 bg-emerald-600/10"
+                      : "border-white/10 bg-white/[0.02]"
+                  }`}>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <span className="text-white font-medium">Full Podcast Editing</span>
+                        <p className="text-sm text-gray-400 mt-1">$50 per episode</p>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <button
+                          onClick={() => setEpisodeCount(Math.max(0, episodeCount - 1))}
+                          className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white/10 transition-colors"
+                        >
+                          <Minus className="w-3 h-3" />
+                        </button>
+                        <span className="text-xl font-bold text-white w-8 text-center">{episodeCount}</span>
+                        <button
+                          onClick={() => setEpisodeCount(episodeCount + 1)}
+                          className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white/10 transition-colors"
+                        >
+                          <Plus className="w-3 h-3" />
+                        </button>
+                      </div>
+                    </div>
+                    {episodeCount > 0 && (
+                      <div className="flex justify-end mt-3 pt-3 border-t border-white/10">
+                        <span className="text-emerald-500 font-bold">+${episodeCount * 50}</span>
+                      </div>
+                    )}
+                  </div>
+                </>
+              )}
+
+              {/* Content Batching Mode Options */}
+              {sessionType === "content" && (
+                <button
+                  onClick={() => setFullRecordingDelivery(!fullRecordingDelivery)}
+                  className={`w-full p-4 border rounded-lg flex items-center justify-between transition-all ${
+                    fullRecordingDelivery
+                      ? "border-emerald-600 bg-emerald-600/10"
+                      : "border-white/10 bg-white/[0.02] hover:border-white/20"
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <div className={`w-6 h-6 rounded-full flex items-center justify-center ${
+                      fullRecordingDelivery ? "bg-emerald-600" : "border border-white/30"
+                    }`}>
+                      {fullRecordingDelivery && <Check className="w-4 h-4 text-white" />}
+                    </div>
+                    <div className="text-left">
+                      <span className="text-white font-medium">Delivery of Full Recording</span>
+                      <p className="text-xs text-gray-400">All footage + synced audio</p>
+                    </div>
+                  </div>
+                  <span className={fullRecordingDelivery ? "text-emerald-500 font-bold" : "text-gray-400"}>+$25</span>
+                </button>
+              )}
+
+              {/* Teleprompter - Available in both modes */}
               <button
                 onClick={() => setTeleprompter(!teleprompter)}
                 className={`w-full p-4 border rounded-lg flex items-center justify-between transition-all ${
@@ -282,117 +363,144 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                 </div>
                 <span className={teleprompter ? "text-emerald-500 font-bold" : "text-gray-400"}>+$25</span>
               </button>
-
-              {/* Full Podcast Editing */}
-              <div className={`p-4 border rounded-lg transition-all ${
-                episodeCount > 0
-                  ? "border-emerald-600 bg-emerald-600/10"
-                  : "border-white/10 bg-white/[0.02]"
-              }`}>
-                <div className="flex items-center justify-between">
-                  <div>
-                    <span className="text-white font-medium">Full Podcast Editing</span>
-                    <p className="text-sm text-gray-400 mt-1">$50 per episode</p>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <button
-                      onClick={() => setEpisodeCount(Math.max(0, episodeCount - 1))}
-                      className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white/10 transition-colors"
-                    >
-                      <Minus className="w-3 h-3" />
-                    </button>
-                    <span className="text-xl font-bold text-white w-8 text-center">{episodeCount}</span>
-                    <button
-                      onClick={() => setEpisodeCount(episodeCount + 1)}
-                      className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white/10 transition-colors"
-                    >
-                      <Plus className="w-3 h-3" />
-                    </button>
-                  </div>
-                </div>
-                {episodeCount > 0 && (
-                  <div className="flex justify-end mt-3 pt-3 border-t border-white/10">
-                    <span className="text-emerald-500 font-bold">+${episodeCount * 50}</span>
-                  </div>
-                )}
-              </div>
             </div>
           </div>
 
-          {/* Step 4: Reels */}
+          {/* Step 4: Reels - Mix and Match */}
           <div className="space-y-4">
             <h4 className="text-xs font-display font-semibold tracking-[0.2em] text-gray-400 uppercase">
-              Step 4: Add Viral Reels (Up to 60s)
+              Step 4: Add Viral Reels (Up to 60s) - Mix & Match
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {REEL_TIERS.map((tier) => (
-                <button
-                  key={tier.id}
-                  onClick={() => {
-                    if (selectedReelTier === tier.id) {
-                      setSelectedReelTier(null);
-                      setReelCount(0);
-                    } else {
-                      setSelectedReelTier(tier.id);
-                      if (reelCount === 0) setReelCount(1);
-                    }
-                  }}
-                  className={`relative p-6 border rounded-lg text-left transition-all ${
-                    selectedReelTier === tier.id
-                      ? "border-emerald-600 bg-emerald-600/10"
-                      : "border-white/10 bg-white/[0.02] hover:border-white/20"
-                  }`}
-                >
-                  {selectedReelTier === tier.id && (
-                    <div className="absolute top-3 right-3">
-                      <div className="w-6 h-6 rounded-full bg-emerald-600 flex items-center justify-center">
-                        <Check className="w-4 h-4 text-white" />
-                      </div>
+              {/* Basic Tier */}
+              <div className={`relative p-6 border rounded-lg transition-all ${
+                basicReelCount > 0
+                  ? "border-emerald-600 bg-emerald-600/10"
+                  : "border-white/10 bg-white/[0.02]"
+              }`}>
+                {basicReelCount > 0 && (
+                  <div className="absolute top-3 right-3">
+                    <div className="w-6 h-6 rounded-full bg-emerald-600 flex items-center justify-center">
+                      <Check className="w-4 h-4 text-white" />
                     </div>
-                  )}
-                  {/* Video Placeholder */}
-                  <div className="aspect-[9/16] bg-black/50 rounded-lg mb-4 flex items-center justify-center border border-white/10">
-                    <Film className="w-8 h-8 text-gray-600" />
                   </div>
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <h5 className="text-lg font-bold text-white">{tier.name}</h5>
-                      <p className="text-sm text-gray-400">{tier.description}</p>
-                    </div>
-                    <span className="text-xl font-bold text-emerald-500">${tier.price}</span>
-                  </div>
-                </button>
-              ))}
-            </div>
-            
-            {selectedReelTier && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: "auto" }}
-                className="p-4 border border-white/10 rounded-lg bg-white/[0.02] flex items-center justify-between"
-              >
-                <span className="text-white font-medium">How many reels?</span>
-                <div className="flex items-center gap-4">
+                )}
+                <div className="aspect-[9/16] bg-black/50 rounded-lg mb-4 flex items-center justify-center border border-white/10">
+                  <Film className="w-8 h-8 text-gray-600" />
+                </div>
+                <div className="mb-4">
+                  <h5 className="text-lg font-bold text-white">Basic</h5>
+                  <p className="text-sm text-gray-400">Simple cuts & captions</p>
+                  <span className="text-xl font-bold text-emerald-500">$15/reel</span>
+                </div>
+                <div className="flex items-center justify-center gap-4 pt-4 border-t border-white/10">
                   <button
-                    onClick={() => {
-                      const newCount = Math.max(0, reelCount - 1);
-                      setReelCount(newCount);
-                      if (newCount === 0) setSelectedReelTier(null);
-                    }}
+                    onClick={() => setBasicReelCount(Math.max(0, basicReelCount - 1))}
                     className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white/10 transition-colors"
                   >
                     <Minus className="w-4 h-4" />
                   </button>
-                  <span className="text-2xl font-bold text-white w-12 text-center">{reelCount}</span>
+                  <span className="text-2xl font-bold text-white w-8 text-center">{basicReelCount}</span>
                   <button
-                    onClick={() => setReelCount(reelCount + 1)}
+                    onClick={() => setBasicReelCount(basicReelCount + 1)}
                     className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white/10 transition-colors"
                   >
                     <Plus className="w-4 h-4" />
                   </button>
                 </div>
-              </motion.div>
-            )}
+                {basicReelCount > 0 && (
+                  <div className="text-center mt-3">
+                    <span className="text-emerald-500 font-bold">+${basicReelCount * 15}</span>
+                  </div>
+                )}
+              </div>
+
+              {/* Pro Tier */}
+              <div className={`relative p-6 border rounded-lg transition-all ${
+                proReelCount > 0
+                  ? "border-emerald-600 bg-emerald-600/10"
+                  : "border-white/10 bg-white/[0.02]"
+              }`}>
+                {proReelCount > 0 && (
+                  <div className="absolute top-3 right-3">
+                    <div className="w-6 h-6 rounded-full bg-emerald-600 flex items-center justify-center">
+                      <Check className="w-4 h-4 text-white" />
+                    </div>
+                  </div>
+                )}
+                <div className="aspect-[9/16] bg-black/50 rounded-lg mb-4 flex items-center justify-center border border-white/10">
+                  <Film className="w-8 h-8 text-gray-600" />
+                </div>
+                <div className="mb-4">
+                  <h5 className="text-lg font-bold text-white">Pro</h5>
+                  <p className="text-sm text-gray-400">Transitions & effects</p>
+                  <span className="text-xl font-bold text-emerald-500">$25/reel</span>
+                </div>
+                <div className="flex items-center justify-center gap-4 pt-4 border-t border-white/10">
+                  <button
+                    onClick={() => setProReelCount(Math.max(0, proReelCount - 1))}
+                    className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white/10 transition-colors"
+                  >
+                    <Minus className="w-4 h-4" />
+                  </button>
+                  <span className="text-2xl font-bold text-white w-8 text-center">{proReelCount}</span>
+                  <button
+                    onClick={() => setProReelCount(proReelCount + 1)}
+                    className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white/10 transition-colors"
+                  >
+                    <Plus className="w-4 h-4" />
+                  </button>
+                </div>
+                {proReelCount > 0 && (
+                  <div className="text-center mt-3">
+                    <span className="text-emerald-500 font-bold">+${proReelCount * 25}</span>
+                  </div>
+                )}
+              </div>
+
+              {/* Premium Tier */}
+              <div className={`relative p-6 border rounded-lg transition-all ${
+                premiumReelCount > 0
+                  ? "border-emerald-600 bg-emerald-600/10"
+                  : "border-white/10 bg-white/[0.02]"
+              }`}>
+                {premiumReelCount > 0 && (
+                  <div className="absolute top-3 right-3">
+                    <div className="w-6 h-6 rounded-full bg-emerald-600 flex items-center justify-center">
+                      <Check className="w-4 h-4 text-white" />
+                    </div>
+                  </div>
+                )}
+                <div className="aspect-[9/16] bg-black/50 rounded-lg mb-4 flex items-center justify-center border border-white/10">
+                  <Film className="w-8 h-8 text-gray-600" />
+                </div>
+                <div className="mb-4">
+                  <h5 className="text-lg font-bold text-white">Premium</h5>
+                  <p className="text-sm text-gray-400">Full viral treatment</p>
+                  <span className="text-xl font-bold text-emerald-500">$40/reel</span>
+                </div>
+                <div className="flex items-center justify-center gap-4 pt-4 border-t border-white/10">
+                  <button
+                    onClick={() => setPremiumReelCount(Math.max(0, premiumReelCount - 1))}
+                    className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white/10 transition-colors"
+                  >
+                    <Minus className="w-4 h-4" />
+                  </button>
+                  <span className="text-2xl font-bold text-white w-8 text-center">{premiumReelCount}</span>
+                  <button
+                    onClick={() => setPremiumReelCount(premiumReelCount + 1)}
+                    className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white/10 transition-colors"
+                  >
+                    <Plus className="w-4 h-4" />
+                  </button>
+                </div>
+                {premiumReelCount > 0 && (
+                  <div className="text-center mt-3">
+                    <span className="text-emerald-500 font-bold">+${premiumReelCount * 40}</span>
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
 
           {/* Sticky Footer - Totals */}
