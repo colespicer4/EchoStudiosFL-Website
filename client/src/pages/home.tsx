@@ -121,6 +121,28 @@ export default function Home() {
     <div className="min-h-screen bg-background text-foreground selection:bg-emerald-600/30">
       <Navbar />
       <Hero />
+
+      {/* Tech Specs Ticker */}
+      <div className="bg-[#050505] h-20 overflow-hidden border-y border-white/5 flex items-center">
+        <div className="ticker-track flex items-center gap-16 animate-ticker whitespace-nowrap">
+          {[...Array(2)].map((_, i) => (
+            <div key={i} className="flex items-center gap-16">
+              <span className="text-gray-400 font-bold text-sm uppercase tracking-widest">SONY 4K MULTI-CAM SYSTEMS</span>
+              <span className="text-emerald-600">•</span>
+              <span className="text-gray-400 font-bold text-sm uppercase tracking-widest">BROADCAST DYNAMIC AUDIO</span>
+              <span className="text-emerald-600">•</span>
+              <span className="text-gray-400 font-bold text-sm uppercase tracking-widest">PROFESSIONAL ACOUSTIC TREATMENT</span>
+              <span className="text-emerald-600">•</span>
+              <span className="text-gray-400 font-bold text-sm uppercase tracking-widest">CINEMA-GRADE SOFT LIGHTING</span>
+              <span className="text-emerald-600">•</span>
+              <span className="text-gray-400 font-bold text-sm uppercase tracking-widest">LIVE SWITCHING CAPABILITY</span>
+              <span className="text-emerald-600">•</span>
+              <span className="text-gray-400 font-bold text-sm uppercase tracking-widest">4K POST-PRODUCTION WORKFLOW</span>
+              <span className="text-emerald-600">•</span>
+            </div>
+          ))}
+        </div>
+      </div>
       
       {/* Viral Vault Section */}
       <section className="py-24 bg-background" aria-labelledby="recent-wins-heading">
