@@ -137,3 +137,11 @@
 .animate-marquee-reverse {
   animation: marquee-reverse 35s linear infinite;
 }
+
+.animate-studio-marquee {
+  animation: marquee 60s linear infinite;
+}
+
+.animate-reels-marquee {
+  animation: marquee 45s linear infinite;
+}

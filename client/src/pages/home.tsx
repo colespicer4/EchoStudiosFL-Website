@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Camera, Mic, Users, Monitor, Globe, Car } from "lucide-react";
+import { Camera, Mic, Users, Monitor, Globe, Car, Layers } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -46,6 +46,8 @@ import studio3 from "@assets/Studio3_1769317163656.jpg";
 import tour1 from "@assets/tour1_1769317163656.MOV";
 import tour2 from "@assets/tour2_1769317163657.MOV";
 import tour3 from "@assets/tour3_1769317163657.MOV";
+import teleprompter from "@assets/teleprompter_1769488346524.jpg";
+import greenscreenDemo from "@assets/greenscreen_demo_1769488430081.mp4";
 import Hero from "@/components/hero";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
@@ -78,6 +80,7 @@ const specs = [
   { icon: Monitor, title: "Teleprompter Available" },
   { icon: Globe, title: "Virtual Video Guests" },
   { icon: Car, title: "Storefront Parking" },
+  { icon: Layers, title: "Green Screen Capabilities" },
 ];
 
 const studioMedia = [
@@ -87,6 +90,8 @@ const studioMedia = [
   { id: 4, type: "video", src: tour2, alt: "Studio equipment tour" },
   { id: 5, type: "image", src: studio3, alt: "Echo Studios control room with 4K camera setup" },
   { id: 6, type: "video", src: tour3, alt: "Behind the scenes studio tour" },
+  { id: 7, type: "image", src: teleprompter, alt: "Professional Teleprompter" },
+  { id: 8, type: "video", src: greenscreenDemo, alt: "Green Screen Demo" },
 ];
 
 const clientVideos = [
@@ -144,28 +149,30 @@ export default function Home() {
         </div>
       </div>
       
-      {/* Viral Vault Section */}
+      {/* Viral Vault Section - Infinite Marquee */}
       <section className="py-24 bg-background" aria-labelledby="recent-wins-heading">
-        <div className="container mx-auto px-4">
+        <div className="container mx-auto px-4 mb-12">
           <h2 id="recent-wins-heading" className="text-4xl md:text-5xl font-extrabold text-white text-center mb-4 font-display tracking-tight">
             Your Content, Edited Like You See Online
           </h2>
-          <p className="text-gray-400 text-base md:text-lg text-center max-w-2xl mx-auto mb-16">
+          <p className="text-gray-400 text-base md:text-lg text-center max-w-2xl mx-auto">
             Stop guessing. We turn your raw recording into high-retention Reels and Shorts using the same viral editing styles used by top creators.
           </p>
-          
-          <div className="flex gap-4 overflow-x-auto pb-8 no-scrollbar snap-x snap-mandatory">
-            {reels.map((reel) => (
+        </div>
+        
+        <div className="overflow-hidden group">
+          <div className="flex gap-6 animate-reels-marquee group-hover:[animation-play-state:paused]">
+            {[...reels, ...reels].map((reel, index) => (
               <div 
-                key={reel.id} 
-                className="flex-none w-[280px] md:w-[320px] aspect-[9/16] relative snap-center group shadow-[0_0_20px_rgba(16,185,129,0.1)] hover:shadow-[0_0_30px_rgba(16,185,129,0.2)] transition-shadow duration-300"
+                key={`${reel.id}-${index}`} 
+                className="flex-none w-[280px] md:w-[320px] aspect-[9/16] relative shadow-[0_0_20px_rgba(16,185,129,0.1)] hover:shadow-[0_0_30px_rgba(16,185,129,0.2)] transition-shadow duration-300"
               >
                 <video
                   autoPlay
                   loop
                   muted
                   playsInline
-                  className="w-full h-full object-cover rounded-xl border border-gray-800 transition-transform duration-500 group-hover:scale-[1.02]"
+                  className="w-full h-full object-cover rounded-xl border border-gray-800"
                 >
                   <source src={reel.src} type="video/mp4" />
                 </video>
@@ -182,13 +189,13 @@ export default function Home() {
 
       {/* Studio Specs Section - Visual Tour */}
       <section className="py-24 bg-[#111] border-y border-white/5" aria-labelledby="studio-specs-heading">
-        <div className="container mx-auto px-4">
+        <div className="container mx-auto px-4 mb-12">
           <h2 id="studio-specs-heading" className="text-xs font-display font-semibold tracking-[0.5em] text-emerald-500 uppercase mb-12 text-center">
             THE STUDIO
           </h2>
           
           {/* Specs Icon Bar */}
-          <div className="grid grid-cols-3 md:grid-cols-6 gap-6 md:gap-8 mb-16 max-w-4xl mx-auto">
+          <div className="grid grid-cols-4 md:grid-cols-7 gap-4 md:gap-6 max-w-5xl mx-auto">
             {specs.map((spec, index) => (
               <motion.div
                 key={index}
@@ -198,32 +205,30 @@ export default function Home() {
                 transition={{ delay: index * 0.1 }}
                 className="flex flex-col items-center gap-3"
               >
-                <div className="w-14 h-14 rounded-full bg-white/5 flex items-center justify-center border border-emerald-500/20 text-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.15)]">
+                <div className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-white/5 flex items-center justify-center border border-emerald-500/20 text-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.15)]">
                   <spec.icon className="w-5 h-5" />
                 </div>
-                <h3 className="text-ice-white font-medium text-xs md:text-sm tracking-wide text-center max-w-[100px]">
+                <h3 className="text-ice-white font-medium text-[10px] md:text-xs tracking-wide text-center max-w-[80px] md:max-w-[100px]">
                   {spec.title}
                 </h3>
               </motion.div>
             ))}
           </div>
+        </div>
 
-          {/* Media Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-            {studioMedia.map((media, index) => (
-              <motion.div
-                key={media.id}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="aspect-[4/3] overflow-hidden rounded-2xl border border-gray-800 group"
+        {/* Studio Tour Marquee */}
+        <div className="overflow-hidden group">
+          <div className="flex gap-6 animate-studio-marquee group-hover:[animation-play-state:paused]">
+            {[...studioMedia, ...studioMedia].map((media, index) => (
+              <div
+                key={`${media.id}-${index}`}
+                className="flex-none w-[350px] md:w-[450px] aspect-[4/3] overflow-hidden rounded-2xl border border-gray-800"
               >
                 {media.type === "image" ? (
                   <img
                     src={media.src}
                     alt={media.alt}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    className="w-full h-full object-cover"
                   />
                 ) : (
                   <video
@@ -237,7 +242,7 @@ export default function Home() {
                     <source src={media.src} type="video/mp4" />
                   </video>
                 )}
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
