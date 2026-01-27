@@ -27,7 +27,7 @@ const faqs = [
   },
   {
     question: "Do I need to pay a deposit?",
-    answer: "Yes, we require a $100 deposit to lock in your date and time. The remaining balance is due on the day of recording."
+    answer: "Yes. A $100 deposit is required to lock in your date and time. This deposit is non-refundable for cancellations made within 24 hours of your scheduled session. The remaining balance is due immediately upon completion of your recording."
   },
   {
     question: "What is the turnaround time for edits?",
