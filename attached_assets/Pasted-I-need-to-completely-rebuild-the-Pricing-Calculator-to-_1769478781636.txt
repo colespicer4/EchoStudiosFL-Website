@@ -1,0 +1,50 @@
+I need to completely rebuild the Pricing Calculator to match my specific business logic.
+
+**1. The "Split Path" Top Section:**
+- **Headline:** "BUILD YOUR SESSION"
+- **Two Big Options (Tabs):**
+  - **Left Tab (Active):** "One-Time Session"
+  - **Right Tab:** "Packages & Retainers" (This button does NOT switch views. It opens a Modal/Popup that says "Save Money on Retainer" and offers two buttons: "Book 15-Min Strategy Call" and "Book Studio Tour").
+
+**2. The "One-Time Session" Logic (The Calculator):**
+- **Step 1: Choose Session Type**
+  - Button A: **"Podcast Session"** (Focuses on Episodes).
+  - Button B: **"Content Batching"** (Focuses on Reels).
+
+- **Step 2: Studio Hours (Progressive Discount):**
+  - Default: 1 Hour.
+  - **Math:**
+    - Hour 1: $200
+    - Hour 2: $180 (10% off)
+    - Hour 3+: $160 (20% off)
+  - *Example: 2 Hours = $380 Total.*
+
+- **Step 3: The Add-ons (Toggles & Counters):**
+  - **"Raw Files Only":** Included (Free).
+  - **"Synced Audio & Video":** +$25 (Flat Fee).
+  - **"Teleprompter":** +$25 (Flat Fee).
+  - **"Full Podcast Editing":** $50 per *Episode* (Add a counter: "How many episodes are we recording?").
+
+- **Step 4: The Reels (Clip Batching):**
+  - **Headline:** "Add Viral Reels (Up to 60s)"
+  - **Visual Selection:** Show 3 "Cards" for the Tiers. Each card needs a **Video Placeholder** so I can show examples later.
+  - **Tier 1 (Basic):** $15/reel.
+  - **Tier 2 (Pro):** $25/reel.
+  - **Tier 3 (Premium):** $40/reel.
+  - *User selects a Tier, then uses a Counter to choose quantity (e.g., "5 Reels").*
+
+**3. The Totals & Booking (The "Soft Gate"):**
+- **Sticky Footer:** Show the "Estimated Total" live at the bottom.
+- **Deposit Line:** "Due Today: $100.00" (The rest is due at the session).
+- **Cancellation Policy:** Small text: "Must cancel 24hrs in advance or deposit is non-refundable."
+- **Main Button:** "BOOK SESSION"
+  - **Action:** Opens a Modal.
+  - **Modal Form:** Ask for Name, Email, Phone.
+  - **Submit:** "Continue to Payment" (This is where you would link Stripe, for now just `alert('Redirecting to Stripe...')`).
+
+**4. Visual Polish:**
+- Use the **Forest Green** accent for selected states.
+- Dark theme (Black/Gray).
+- Make it look like a high-end "Configurator" (like building a Tesla).
+
+**Goal:** A powerful quote engine that handles variable hourly rates, editing costs, and reel tiers perfectly.
