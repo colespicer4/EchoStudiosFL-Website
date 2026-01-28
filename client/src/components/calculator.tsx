@@ -74,6 +74,17 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
     return total;
   };
 
+  // Calculate episode editing cost with progressive discount
+  const calculateEditingCost = (episodes: number): number => {
+    let total = 0;
+    for (let i = 1; i <= episodes; i++) {
+      if (i === 1) total += 50;
+      else if (i === 2) total += 42.50;
+      else total += 35;
+    }
+    return total;
+  };
+
   // Calculate total
   const calculateTotal = (): number => {
     let total = calculateHourlyCost(studioHours);
@@ -81,7 +92,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
     // Add-ons based on session type
     if (sessionType === "podcast") {
       if (teleprompter) total += 25;
-      total += episodeCount * 50;
+      total += calculateEditingCost(episodeCount);
       if (cinematicTrailer) total += 50;
     } else {
       // Content Batching mode
@@ -292,10 +303,10 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                       ? "border-emerald-600 bg-emerald-600/10"
                       : "border-white/10 bg-white/[0.02]"
                   }`}>
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between mb-2">
                       <div>
                         <span className="text-white font-medium">Full Podcast Editing</span>
-                        <p className="text-sm text-gray-400 mt-1">$50 per episode</p>
+                        <p className="text-xs text-gray-500 mt-1">Ep 1: $50 • Ep 2: $42.50 • Ep 3+: $35</p>
                       </div>
                       <div className="flex items-center gap-3">
                         <button
@@ -315,7 +326,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                     </div>
                     {episodeCount > 0 && (
                       <div className="flex justify-end mt-3 pt-3 border-t border-white/10">
-                        <span className="text-emerald-500 font-bold">+${episodeCount * 50}</span>
+                        <span className="text-emerald-500 font-bold">+${calculateEditingCost(episodeCount).toFixed(2)}</span>
                       </div>
                     )}
                   </div>
