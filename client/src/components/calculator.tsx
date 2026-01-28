@@ -47,7 +47,6 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
   const [studioHours, setStudioHours] = useState(1);
   
   // Add-ons (Podcast mode)
-  const [syncedAudio, setSyncedAudio] = useState(false);
   const [teleprompter, setTeleprompter] = useState(false);
   const [episodeCount, setEpisodeCount] = useState(0);
   const [cinematicTrailer, setCinematicTrailer] = useState(false);
@@ -81,7 +80,6 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
     
     // Add-ons based on session type
     if (sessionType === "podcast") {
-      if (syncedAudio) total += 25;
       if (teleprompter) total += 25;
       total += episodeCount * 50;
       if (cinematicTrailer) total += 50;
@@ -112,7 +110,6 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
     // Build add-ons list
     const addOns: string[] = [];
     if (sessionType === "podcast") {
-      if (syncedAudio) addOns.push('synced-audio');
       if (teleprompter) addOns.push('teleprompter');
       if (episodeCount > 0) addOns.push(`editing-${episodeCount}-episodes`);
       if (cinematicTrailer) addOns.push('cinematic-trailer');
@@ -289,26 +286,6 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
               {/* Podcast Mode Options */}
               {sessionType === "podcast" && (
                 <>
-                  {/* Synced Audio */}
-                  <button
-                    onClick={() => setSyncedAudio(!syncedAudio)}
-                    className={`w-full p-4 border rounded-lg flex items-center justify-between transition-all ${
-                      syncedAudio
-                        ? "border-emerald-600 bg-emerald-600/10"
-                        : "border-white/10 bg-white/[0.02] hover:border-white/20"
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className={`w-6 h-6 rounded-full flex items-center justify-center ${
-                        syncedAudio ? "bg-emerald-600" : "border border-white/30"
-                      }`}>
-                        {syncedAudio && <Check className="w-4 h-4 text-white" />}
-                      </div>
-                      <span className="text-white font-medium">Synced Audio & Video</span>
-                    </div>
-                    <span className={syncedAudio ? "text-emerald-500 font-bold" : "text-gray-400"}>+$25</span>
-                  </button>
-
                   {/* Full Podcast Editing */}
                   <div className={`p-4 border rounded-lg transition-all ${
                     episodeCount > 0
