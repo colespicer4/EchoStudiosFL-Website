@@ -1,7 +1,26 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Check, Mic, Film, Plus, Minus, X, Calendar, Phone, Mail, User } from "lucide-react";
+import { Check, Mic, Film, Plus, Minus, X, Calendar, Phone, Mail, User, Play } from "lucide-react";
+
+// Simple SVG icons for distribution platforms
+const SpotifyIcon = () => (
+  <svg viewBox="0 0 24 24" className="w-6 h-6" fill="currentColor">
+    <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+  </svg>
+);
+
+const ApplePodcastIcon = () => (
+  <svg viewBox="0 0 24 24" className="w-6 h-6" fill="currentColor">
+    <path d="M5.34 0A5.328 5.328 0 000 5.34v13.32A5.328 5.328 0 005.34 24h13.32A5.328 5.328 0 0024 18.66V5.34A5.328 5.328 0 0018.66 0H5.34zm6.525 2.568c4.992 0 9.058 4.066 9.058 9.058 0 1.986-.65 3.902-1.85 5.476-.198.263-.587.342-.857.143-.27-.198-.348-.587-.143-.857a7.463 7.463 0 001.55-4.588c0-4.166-3.392-7.558-7.558-7.558S4.466 7.46 4.466 11.626c0 1.644.533 3.197 1.54 4.492.197.27.143.66-.12.858-.27.198-.66.143-.858-.127a9.036 9.036 0 01-1.862-5.223c0-4.992 4.066-9.058 9.058-9.058zm-.014 3.875a5.163 5.163 0 015.156 5.156 5.163 5.163 0 01-2.098 4.161.607.607 0 01-.84-.143.607.607 0 01.143-.84 3.937 3.937 0 001.595-3.178 3.959 3.959 0 00-3.956-3.956 3.959 3.959 0 00-3.956 3.956c0 1.217.56 2.37 1.517 3.123.27.198.326.587.127.857a.62.62 0 01-.857.127 5.163 5.163 0 01-1.987-4.107 5.163 5.163 0 015.156-5.156zm.014 3.837c.723 0 1.3.577 1.3 1.3 0 .722-.577 1.3-1.3 1.3-.723 0-1.3-.578-1.3-1.3 0-.723.577-1.3 1.3-1.3zm-1.495 3.272c.12-.306.467-.468.78-.348.312.127.468.467.348.78l-1.646 4.548c-.278.77-1.376.77-1.654 0-.278-.77.397-1.63 1.203-1.415l.97-3.565zm2.99 0l.97 3.565c.806-.215 1.48.645 1.203 1.415-.278.77-1.376.77-1.654 0l-1.646-4.548a.602.602 0 01.348-.78.602.602 0 01.78.348z"/>
+  </svg>
+);
+
+const YouTubeIcon = () => (
+  <svg viewBox="0 0 24 24" className="w-6 h-6" fill="currentColor">
+    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+  </svg>
+);
 
 const REEL_TIERS = [
   { id: "basic", name: "Basic", price: 15, description: "Simple cuts & captions" },
@@ -31,6 +50,8 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
   const [syncedAudio, setSyncedAudio] = useState(false);
   const [teleprompter, setTeleprompter] = useState(false);
   const [episodeCount, setEpisodeCount] = useState(0);
+  const [cinematicTrailer, setCinematicTrailer] = useState(false);
+  const [showTrailerModal, setShowTrailerModal] = useState(false);
   
   // Add-ons (Content Batching mode)
   const [fullRecordingDelivery, setFullRecordingDelivery] = useState(false);
@@ -63,6 +84,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
       if (syncedAudio) total += 25;
       if (teleprompter) total += 25;
       total += episodeCount * 50;
+      if (cinematicTrailer) total += 75;
     } else {
       // Content Batching mode
       if (fullRecordingDelivery) total += 25;
@@ -93,6 +115,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
       if (syncedAudio) addOns.push('synced-audio');
       if (teleprompter) addOns.push('teleprompter');
       if (episodeCount > 0) addOns.push(`editing-${episodeCount}-episodes`);
+      if (cinematicTrailer) addOns.push('cinematic-trailer');
     } else {
       if (fullRecordingDelivery) addOns.push('full-recording-delivery');
       if (teleprompter) addOns.push('teleprompter');
@@ -316,6 +339,37 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                       </div>
                     )}
                   </div>
+
+                  {/* Cinematic Trailer */}
+                  <button
+                    onClick={() => setCinematicTrailer(!cinematicTrailer)}
+                    className={`w-full p-4 border rounded-lg flex items-center justify-between transition-all ${
+                      cinematicTrailer
+                        ? "border-emerald-600 bg-emerald-600/10"
+                        : "border-white/10 bg-white/[0.02] hover:border-white/20"
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className={`w-6 h-6 rounded-full flex items-center justify-center ${
+                        cinematicTrailer ? "bg-emerald-600" : "border border-white/30"
+                      }`}>
+                        {cinematicTrailer && <Check className="w-4 h-4 text-white" />}
+                      </div>
+                      <div className="text-left">
+                        <span className="text-white font-medium">Add Cinematic Trailer / Intro</span>
+                        <span
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setShowTrailerModal(true);
+                          }}
+                          className="ml-2 text-emerald-500 text-sm underline hover:text-emerald-400 cursor-pointer"
+                        >
+                          (See Example)
+                        </span>
+                      </div>
+                    </div>
+                    <span className={cinematicTrailer ? "text-emerald-500 font-bold" : "text-gray-400"}>+$75</span>
+                  </button>
                 </>
               )}
 
@@ -561,6 +615,27 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                 </button>
               </div>
               
+              {/* Distribution Badge */}
+              <div className="mb-6 p-4 border border-white/10 rounded-lg bg-white/[0.02]">
+                <p className="text-xs font-semibold tracking-[0.15em] text-gray-400 uppercase text-center mb-4">
+                  INCLUDES FULL DISTRIBUTION TO:
+                </p>
+                <div className="flex items-center justify-center gap-6">
+                  <div className="text-gray-400 hover:text-[#1DB954] transition-colors" title="Spotify">
+                    <SpotifyIcon />
+                  </div>
+                  <div className="text-gray-400 hover:text-[#872EC4] transition-colors" title="Apple Podcasts">
+                    <ApplePodcastIcon />
+                  </div>
+                  <div className="text-gray-400 hover:text-[#FF0000] transition-colors" title="YouTube">
+                    <YouTubeIcon />
+                  </div>
+                </div>
+                <p className="text-xs text-gray-500 text-center mt-3">
+                  We handle the RSS feed & uploads. You just record.
+                </p>
+              </div>
+
               <div className="space-y-4">
                 <a
                   href="https://calendly.com"
@@ -656,6 +731,41 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                   Continue to Payment
                 </Button>
               </form>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Trailer Example Modal */}
+      <AnimatePresence>
+        {showTrailerModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[300] flex items-center justify-center p-4 bg-black/90"
+            onClick={() => setShowTrailerModal(false)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-4xl aspect-video"
+            >
+              <button
+                onClick={() => setShowTrailerModal(false)}
+                className="absolute -top-12 right-0 p-2 text-white/70 hover:text-white transition-colors z-10"
+              >
+                <X className="w-8 h-8" />
+              </button>
+              <iframe
+                src="https://www.youtube.com/embed/iMRkWi7aWpY?autoplay=1&rel=0"
+                title="Cinematic Trailer Example"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="w-full h-full rounded-xl"
+              />
             </motion.div>
           </motion.div>
         )}
