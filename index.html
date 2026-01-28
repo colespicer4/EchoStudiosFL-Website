@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Echo Studios | Professional Podcast Production</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="ambient-glow"></div>
+
+  <div class="container">
+    <header class="header">
+      <div class="logo-area">
+        <i class="fa-solid fa-microphone-lines logo-icon"></i>
+        <h1>ECHO <span class="highlight">STUDIOS</span></h1>
+      </div>
+      <p class="subtitle">Professional Audio & Video Production in Boca Raton</p>
+    </header>
+
+    <nav class="main-nav">
+      <button class="nav-btn active" onclick="switchTab('session')">
+        <i class="fa-regular fa-clock"></i> One-Time Session
+      </button>
+      <button class="nav-btn" onclick="switchTab('packages')">
+        <i class="fa-solid fa-layer-group"></i> Monthly Packages
+      </button>
+      <button class="nav-btn" onclick="switchTab('consult')">
+        <i class="fa-regular fa-calendar-check"></i> Visit / Consult
+      </button>
+    </nav>
+
+    <section id="tab-session" class="tab-content active">
+      <div class="calculator-card">
+
+        <div class="calc-section">
+          <h3><i class="fa-solid fa-stopwatch"></i> Studio Recording Time</h3>
+          <p class="section-desc">Includes engineer, 3-camera 4K setup, and professional lighting.</p>
+
+          <div class="counter-wrapper">
+            <div class="price-display">
+              <span id="studio-hourly-price">$195</span>
+              <small>for the 1st hour</small>
+            </div>
+            <div class="counter-controls">
+              <button onclick="updateCounter('hours', -1)">-</button>
+              <span id="count-hours" class="count-display">1</span>
+              <button onclick="updateCounter('hours', 1)">+</button>
+            </div>
+          </div>
+          <p class="discount-badge" id="studio-discount-text">Next hour is only $175!</p>
+        </div>
+
+        <hr class="divider">
+
+        <div class="calc-section">
+          <h3><i class="fa-solid fa-box-open"></i> Deliverables</h3>
+
+          <div class="checkbox-item locked">
+            <div class="check-icon"><i class="fa-solid fa-check"></i></div>
+            <div class="item-details">
+              <h4>Delivery of Raw Files</h4>
+              <p>Includes on-site technical staff to set up recording and monitor video and audio.</p>
+            </div>
+            <div class="item-price">INCLUDED</div>
+          </div>
+
+          <div class="counter-row">
+            <div class="item-details">
+              <h4>Full Podcast Editing</h4>
+              <p>Professional switching, color grade, and audio mix. ($50/hr recorded)</p>
+            </div>
+            <div class="counter-controls small">
+              <button onclick="updateCounter('editing', -1)">-</button>
+              <span id="count-editing" class="count-display">0</span>
+              <button onclick="updateCounter('editing', 1)">+</button>
+            </div>
+          </div>
+          <p class="discount-badge small" id="editing-discount-text" style="display:none;">Batch discount active!</p>
+
+          <div class="checkbox-item" onclick="toggleAddon('trailer')">
+            <div class="checkbox-box" id="check-trailer"></div>
+            <div class="item-details">
+              <h4>Cinematic Trailer / Intro</h4>
+              <p>High-energy 30s teaser. Great for social ads or episode intros.</p>
+
+              <div class="trailer-examples">
+                <small>View Examples: 
+                  <a href="https://www.youtube.com/watch?v=iMRkWi7aWpY" target="_blank">Intro Style</a> | 
+                  <a href="https://www.youtube.com/shorts/sNzDXRGkW3s" target="_blank">Social Ad Style</a>
+                </small>
+              </div>
+            </div>
+            <div class="item-price">+$50</div>
+          </div>
+        </div>
+
+        <div class="total-bar">
+          <div class="total-text">
+            <span>Estimated Total</span>
+            <h2 id="session-total">$195</h2>
+          </div>
+          <button class="cta-btn" onclick="openBookingModal('session')">BOOK SESSION</button>
+        </div>
+        <p class="fine-print">A $100 deposit is required to secure your slot on the calendar.</p>
+      </div>
+    </section>
+
+    <section id="tab-packages" class="tab-content">
+      <div class="calculator-card highlight-border">
+        <div class="badge-included">
+          <i class="fa-brands fa-spotify"></i> FULL DISTRIBUTION INCLUDED
+        </div>
+
+        <h3>Build Your Monthly Retainer</h3>
+        <p class="section-desc">Consistent content at a preferred rate.</p>
+
+        <div class="package-step">
+          <label>How many episodes per month?</label>
+          <div class="range-slider">
+            <input type="range" min="1" max="8" value="4" id="pkg-episodes" oninput="updatePackage()">
+            <span id="pkg-ep-display">4 Episodes</span>
+          </div>
+        </div>
+
+        <div class="package-step">
+          <label>Social Clips (Reels/TikToks) <strong>per episode</strong>?</label>
+          <div class="range-slider">
+            <input type="range" min="0" max="5" value="2" id="pkg-reels" oninput="updatePackage()">
+            <span id="pkg-reels-display">2 Clips per Ep</span>
+          </div>
+        </div>
+
+        <div class="package-step">
+          <label>Clip Editing Tier</label>
+          <select id="pkg-tier" onchange="updatePackage()">
+            <option value="15">Tier 1: Simple Captions ($15)</option>
+            <option value="25" selected>Tier 2: Dynamic Edits ($25)</option>
+            <option value="45">Tier 3: Hormozi Style ($45)</option>
+          </select>
+        </div>
+
+        <div class="total-bar package-bar">
+          <div class="savings-area">
+            <small>Standard Price: <span id="pkg-strike">$1200</span></small>
+            <span class="save-tag">YOU SAVE <span id="pkg-savings">$180</span>/mo</span>
+          </div>
+          <div class="total-text">
+            <span>Monthly Total</span>
+            <h2 id="package-total">$1,020</h2>
+          </div>
+          <button class="cta-btn" onclick="openBookingModal('package')">UNLOCK PRICE</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-consult" class="tab-content">
+      <div class="consult-grid">
+        <div class="consult-card">
+          <i class="fa-solid fa-phone-volume"></i>
+          <h3>Discovery Call</h3>
+          <p>15-minute chat to discuss your show idea and get questions answered.</p>
+          <button class="secondary-btn" onclick="openLink(LINKS.consult)">Book Call (Free)</button>
+        </div>
+        <div class="consult-card">
+          <i class="fa-solid fa-location-dot"></i>
+          <h3>Studio Tour</h3>
+          <p>Come see the gear, the sets, and meet the team in Boca Raton.</p>
+          <button class="secondary-btn" onclick="openLink(LINKS.tour)">Book Tour (Free)</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase">
+      <h3>Real Client Productions</h3>
+      <div class="video-grid" id="video-grid">
+        </div>
+    </section>
+
+  </div>
+
+  <div id="booking-modal" class="modal-overlay">
+    <div class="modal-box">
+      <button class="close-modal" onclick="closeModal()">×</button>
+      <h3 id="modal-title">Final Step</h3>
+      <p>Where should we send your booking details?</p>
+
+      <form id="booking-form" onsubmit="handleFormSubmit(event)">
+        <input type="text" id="user-name" placeholder="Full Name" required>
+        <input type="email" id="user-email" placeholder="Email Address" required>
+        <input type="tel" id="user-phone" placeholder="Phone Number" required>
+        <input type="text" id="user-social" placeholder="Instagram or Website Link" required>
+        <small class="form-note">We use your link to prep your brand colors.</small>
+
+        <button type="submit" class="cta-btn full-width" id="submit-btn">
+          <span id="btn-text">CONFIRM & BOOK</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
