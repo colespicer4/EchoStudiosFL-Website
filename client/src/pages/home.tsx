@@ -194,69 +194,56 @@ export default function Home() {
             THE STUDIO
           </h2>
           
-          {/* Bento Grid Layout */}
-          <div className="grid grid-cols-2 md:grid-cols-4 grid-rows-3 gap-4 h-[500px] md:h-[600px] max-w-6xl mx-auto">
-            
-            {/* Cell A - Main Studio Hero (Large) */}
-            <div className="col-span-2 row-span-2 relative rounded-3xl overflow-hidden border border-white/10 group">
-              <img
-                src={studio1}
-                alt="Echo Studios main recording room"
-                className="w-full h-full object-cover transition-all duration-500 group-hover:brightness-110"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-              <div className="absolute bottom-6 left-6 right-6">
-                <h3 className="text-white font-bold text-lg md:text-xl mb-1">The Main Room</h3>
-                <p className="text-gray-300 text-sm">Acoustic Treatment & Cinema Lighting</p>
-              </div>
-            </div>
-
-            {/* Cell B - Teleprompter (Tall) */}
-            <div className="row-span-2 relative rounded-3xl overflow-hidden border border-white/10 group">
-              <img
-                src={teleprompter}
-                alt="Professional teleprompter setup"
-                className="w-full h-full object-cover transition-all duration-500 group-hover:brightness-110"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4">
-                <h3 className="text-white font-bold text-sm md:text-base mb-1">Pro Teleprompter</h3>
-                <p className="text-gray-300 text-xs">Never memorize a line again</p>
-              </div>
-            </div>
-
-            {/* Cell D - Tech Spec: Sony 4K */}
-            <div className="relative rounded-3xl overflow-hidden border border-white/10 bg-[#1a1a1a] flex flex-col items-center justify-center p-4 group hover:bg-[#222] transition-colors">
-              <Camera className="w-8 h-8 md:w-10 md:h-10 text-emerald-500 mb-3" />
-              <h3 className="text-white font-bold text-sm md:text-base text-center">Sony 4K Systems</h3>
-              <p className="text-gray-400 text-xs text-center mt-1">5 Camera Angles</p>
-            </div>
-
-            {/* Cell C - Green Screen Video (Wide) */}
-            <div className="col-span-2 relative rounded-3xl overflow-hidden border border-white/10 group">
-              <video
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="w-full h-full object-cover transition-all duration-500 group-hover:brightness-110"
+          {/* Specs Icon Bar */}
+          <div className="grid grid-cols-4 md:grid-cols-7 gap-4 md:gap-6 max-w-5xl mx-auto">
+            {specs.map((spec, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                className="flex flex-col items-center gap-3"
               >
-                <source src={greenscreenDemo} type="video/mp4" />
-              </video>
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4">
-                <h3 className="text-white font-bold text-sm md:text-base mb-1">Green Screen</h3>
-                <p className="text-gray-300 text-xs">Chroma Key Ready</p>
+                <div className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-white/5 flex items-center justify-center border border-emerald-500/20 text-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.15)]">
+                  <spec.icon className="w-5 h-5" />
+                </div>
+                <h3 className="text-ice-white font-medium text-[10px] md:text-xs tracking-wide text-center max-w-[80px] md:max-w-[100px]">
+                  {spec.title}
+                </h3>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* Studio Tour Marquee */}
+        <div className="overflow-hidden group mt-12">
+          <div className="flex gap-6 animate-studio-marquee group-hover:[animation-play-state:paused]">
+            {[...studioMedia, ...studioMedia].map((media, index) => (
+              <div
+                key={`${media.id}-${index}`}
+                className="flex-none w-[350px] md:w-[450px] aspect-[4/3] overflow-hidden rounded-2xl border border-gray-800"
+              >
+                {media.type === "image" ? (
+                  <img
+                    src={media.src}
+                    alt={media.alt}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <video
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="w-full h-full object-cover"
+                    aria-label={media.alt}
+                  >
+                    <source src={media.src} type="video/mp4" />
+                  </video>
+                )}
               </div>
-            </div>
-
-            {/* Cell E - Tech Spec: Broadcast Audio */}
-            <div className="relative rounded-3xl overflow-hidden border border-white/10 bg-[#1a1a1a] flex flex-col items-center justify-center p-4 group hover:bg-[#222] transition-colors">
-              <Mic className="w-8 h-8 md:w-10 md:h-10 text-emerald-500 mb-3" />
-              <h3 className="text-white font-bold text-sm md:text-base text-center">Broadcast Audio</h3>
-              <p className="text-gray-400 text-xs text-center mt-1">Pro Microphones</p>
-            </div>
-
+            ))}
           </div>
         </div>
       </section>
