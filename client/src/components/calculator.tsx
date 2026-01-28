@@ -68,7 +68,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
   const calculateHourlyCost = (hours: number): number => {
     let total = 0;
     for (let i = 1; i <= hours; i++) {
-      if (i === 1) total += 200;
+      if (i === 1) total += 195;
       else if (i === 2) total += 180;
       else total += 160;
     }
@@ -84,7 +84,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
       if (syncedAudio) total += 25;
       if (teleprompter) total += 25;
       total += episodeCount * 50;
-      if (cinematicTrailer) total += 75;
+      if (cinematicTrailer) total += 50;
     } else {
       // Content Batching mode
       if (fullRecordingDelivery) total += 25;
@@ -241,7 +241,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <p className="text-sm text-gray-400">Progressive Discount Applied</p>
-                  <p className="text-xs text-gray-500 mt-1">Hour 1: $200 • Hour 2: $180 • Hour 3+: $160</p>
+                  <p className="text-xs text-gray-500 mt-1">Hour 1: $195 • Hour 2: $180 • Hour 3+: $160</p>
                 </div>
                 <div className="flex items-center gap-4">
                   <button
@@ -278,9 +278,12 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                   <div className="w-6 h-6 rounded-full bg-emerald-600 flex items-center justify-center">
                     <Check className="w-4 h-4 text-white" />
                   </div>
-                  <span className="text-white font-medium">Raw Files Only</span>
+                  <div>
+                    <span className="text-white font-medium">Delivery of Raw Files</span>
+                    <p className="text-xs text-gray-400">All footage delivered via Google Drive</p>
+                  </div>
                 </div>
-                <span className="text-emerald-500 font-bold">Included</span>
+                <span className="text-emerald-500 font-bold uppercase text-sm tracking-wider">Included</span>
               </div>
 
               {/* Podcast Mode Options */}
@@ -341,35 +344,40 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                   </div>
 
                   {/* Cinematic Trailer */}
-                  <button
-                    onClick={() => setCinematicTrailer(!cinematicTrailer)}
-                    className={`w-full p-4 border rounded-lg flex items-center justify-between transition-all ${
-                      cinematicTrailer
-                        ? "border-emerald-600 bg-emerald-600/10"
-                        : "border-white/10 bg-white/[0.02] hover:border-white/20"
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className={`w-6 h-6 rounded-full flex items-center justify-center ${
-                        cinematicTrailer ? "bg-emerald-600" : "border border-white/30"
-                      }`}>
-                        {cinematicTrailer && <Check className="w-4 h-4 text-white" />}
+                  <div className={`p-4 border rounded-lg transition-all ${
+                    cinematicTrailer
+                      ? "border-emerald-600 bg-emerald-600/10"
+                      : "border-white/10 bg-white/[0.02]"
+                  }`}>
+                    <button
+                      onClick={() => setCinematicTrailer(!cinematicTrailer)}
+                      className="w-full flex items-center justify-between"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className={`w-6 h-6 rounded-full flex items-center justify-center ${
+                          cinematicTrailer ? "bg-emerald-600" : "border border-white/30"
+                        }`}>
+                          {cinematicTrailer && <Check className="w-4 h-4 text-white" />}
+                        </div>
+                        <div className="text-left">
+                          <span className="text-white font-medium">Add Cinematic Trailer / Intro</span>
+                          <span
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setShowTrailerModal(true);
+                            }}
+                            className="ml-2 text-emerald-500 text-sm underline hover:text-emerald-400 cursor-pointer"
+                          >
+                            (See Example)
+                          </span>
+                        </div>
                       </div>
-                      <div className="text-left">
-                        <span className="text-white font-medium">Add Cinematic Trailer / Intro</span>
-                        <span
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setShowTrailerModal(true);
-                          }}
-                          className="ml-2 text-emerald-500 text-sm underline hover:text-emerald-400 cursor-pointer"
-                        >
-                          (See Example)
-                        </span>
-                      </div>
-                    </div>
-                    <span className={cinematicTrailer ? "text-emerald-500 font-bold" : "text-gray-400"}>+$75</span>
-                  </button>
+                      <span className={cinematicTrailer ? "text-emerald-500 font-bold" : "text-gray-400"}>+$50</span>
+                    </button>
+                    <p className="text-xs text-gray-400 mt-3 ml-9">
+                      Perfect for engaging your audience immediately. Use this as your professional episode intro, or post it separately as a high-energy teaser to announce your drop on social media.
+                    </p>
+                  </div>
                 </>
               )}
 
