@@ -307,6 +307,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                       <div>
                         <span className="text-white font-medium">Full Podcast Editing</span>
                         <p className="text-xs text-gray-500 mt-1">Ep 1: $50 • Ep 2: $42.50 • Ep 3+: $35</p>
+                        <p className="text-xs text-gray-500 mt-1 italic">*Includes 1 round of revisions. (Revisions for typos or studio errors are always free).</p>
                       </div>
                       <div className="flex items-center gap-3">
                         <button
