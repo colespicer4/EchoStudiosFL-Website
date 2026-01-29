@@ -1,7 +1,14 @@
 run = "npm run dev"
-entrypoint = "client/src/main.tsx"
+entrypoint = "server/index.ts"
+
+[nix]
+channel = "stable-24_05"
 
 [deployment]
 build = ["npm", "run", "build"]
 run = ["npm", "run", "start"]
-port = 5000
+deploymentTarget = "cloudrun"
+
+[[ports]]
+localPort = 5000
+externalPort = 80
