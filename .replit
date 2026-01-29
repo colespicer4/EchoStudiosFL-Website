@@ -1,6 +1,6 @@
-run = "python3 -m http.server 8000"
+run = "npx http-server . -p 8000"
 entrypoint = "index.html"
 
 [deployment]
-run = ["python3", "-m", "http.server", "8000"]
+run = ["npx", "http-server", ".", "-p", "8000"]
 port = 8000
