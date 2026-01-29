@@ -1,13 +1,11 @@
-run = "npm run dev"
-entrypoint = "server/index.ts"
-modules = ["nodejs-20"]
+run = "npx serve . -l 5000"
+entrypoint = "index.html"
 
 [nix]
 channel = "stable-24_05"
 
 [deployment]
-build = ["npm", "run", "build"]
-run = ["npm", "run", "start"]
+run = ["npx", "serve", ".", "-l", "5000"]
 deploymentTarget = "cloudrun"
 
 [[ports]]
