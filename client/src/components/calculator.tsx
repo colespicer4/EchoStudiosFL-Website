@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Check, Mic, Film, Plus, Minus, X, Calendar, Phone, Mail, User, Play } from "lucide-react";
+import { Check, Mic, Film, Plus, Minus, X, Calendar, Phone, Mail, User, Play, Video, Rss, Scissors } from "lucide-react";
 
 // Simple SVG icons for distribution platforms
 const SpotifyIcon = () => (
@@ -662,10 +662,31 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                 </button>
               </div>
               
-              {/* Distribution Badge */}
+              {/* Package Features */}
+              <div className="mb-6 p-4 border border-white/10 rounded-lg bg-white/[0.02]">
+                <ul className="space-y-4">
+                  <li className="flex items-start gap-3">
+                    <Video className="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-white font-medium">Professional 4K Video & Audio</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <Rss className="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" />
+                    <div>
+                      <span className="text-white font-medium">Full Podcast Distribution (Audio & Video)</span>
+                      <p className="text-xs text-gray-500 mt-1">*We handle uploads to Spotify, Apple & YouTube.</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <Scissors className="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-white font-medium">Short-Form Clips (Vertical)</span>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Distribution Platforms */}
               <div className="mb-6 p-4 border border-white/10 rounded-lg bg-white/[0.02]">
                 <p className="text-xs font-semibold tracking-[0.15em] text-gray-400 uppercase text-center mb-4">
-                  INCLUDES FULL PODCAST DISTRIBUTION (AUDIO & VIDEO):
+                  DISTRIBUTED TO:
                 </p>
                 <div className="flex items-center justify-center gap-6">
                   <div className="text-gray-400 hover:text-[#1DB954] transition-colors" title="Spotify">
@@ -678,9 +699,6 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                     <YouTubeIcon />
                   </div>
                 </div>
-                <p className="text-xs text-gray-500 text-center mt-3">
-                  We handle the RSS feed & uploads. You just record.
-                </p>
               </div>
 
               <div className="space-y-4">
