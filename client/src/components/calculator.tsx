@@ -307,7 +307,6 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                       <div>
                         <span className="text-white font-medium">Full Podcast Editing</span>
                         <p className="text-xs text-gray-500 mt-1">Ep 1: $50 • Ep 2: $42.50 • Ep 3+: $35</p>
-                        <p className="text-xs text-gray-500 mt-1 italic">*Includes 1 round of revisions. (Revisions for typos or studio errors are always free).</p>
                       </div>
                       <div className="flex items-center gap-3">
                         <button
@@ -566,7 +565,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
               <Button
                 onClick={handleBookSession}
                 size="lg"
-                className="bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white px-10 py-6 text-base font-bold tracking-widest uppercase rounded-full transition-all duration-300 hover:shadow-[0_0_30px_rgba(16,185,129,0.6)] hover:scale-105"
+                className="bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white px-10 py-6 text-base font-bold tracking-widest uppercase rounded-full"
               >
                 <Calendar className="w-5 h-5 mr-2" />
                 Book Session

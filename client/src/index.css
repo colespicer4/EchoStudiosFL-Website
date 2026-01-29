@@ -40,13 +40,13 @@
 
 /* CORPORATE PROFESSIONAL DARK THEME */
 :root {
-  --background: 0 0% 0%; 
+  --background: 0 0% 2%; 
   --foreground: 210 20% 98%;
 
-  --card: 0 0% 3%;
+  --card: 0 0% 5%;
   --card-foreground: 210 20% 98%;
 
-  --popover: 0 0% 3%;
+  --popover: 0 0% 5%;
   --popover-foreground: 210 20% 98%;
 
   /* Deep Forest Emerald */
