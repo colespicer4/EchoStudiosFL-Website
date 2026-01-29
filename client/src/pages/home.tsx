@@ -249,7 +249,63 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Recorded at Echo Section - Static Grid Gallery */}
+      {/* Calculator Section */}
+      <div id="calculator" className="min-h-screen flex flex-col items-center justify-center bg-background border-t border-white/5 px-4 py-24">
+        <div className="max-w-5xl w-full">
+          <div className="text-center space-y-4 mb-16">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-ice-white tracking-tight">
+              {showBookingForm ? "Complete Your Booking" : "Package Calculator"}
+            </h2>
+            <p className="text-platinum/60 text-lg tracking-wide uppercase">
+              {showBookingForm ? "Just a few details to get started" : "Configure your production workflow"}
+            </p>
+          </div>
+
+          <div className="bg-card p-8 md:p-12 border border-white/5 shadow-2xl relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-emerald-600 to-transparent opacity-50" />
+            
+            {showBookingForm && bookingConfig ? (
+              <BookingForm 
+                config={bookingConfig} 
+                onBack={() => setShowBookingForm(false)} 
+              />
+            ) : (
+              <Calculator onBookNow={handleBookNow} />
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* FAQ Section */}
+      <section className="py-24 bg-background border-t border-white/5" aria-labelledby="faq-heading">
+        <div className="container mx-auto px-4 max-w-3xl">
+          <h2 id="faq-heading" className="text-xs font-display font-semibold tracking-[0.5em] text-emerald-500 uppercase mb-4 text-center">
+            FAQ
+          </h2>
+          <p className="text-3xl md:text-4xl font-display font-bold text-ice-white text-center mb-12">
+            Frequently Asked Questions
+          </p>
+          
+          <Accordion type="single" collapsible className="space-y-2">
+            {faqs.map((faq, index) => (
+              <AccordionItem 
+                key={index} 
+                value={`item-${index}`}
+                className="border border-white/10 rounded-sm bg-white/[0.02] px-6 data-[state=open]:border-emerald-600/30"
+              >
+                <AccordionTrigger className="text-ice-white text-base md:text-lg font-medium hover:no-underline hover:text-emerald-400 transition-colors">
+                  {faq.question}
+                </AccordionTrigger>
+                <AccordionContent className="text-platinum/70 text-base leading-relaxed">
+                  {faq.answer}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </section>
+
+      {/* Recorded at Echo Section - Static Grid Gallery (Moved below Calculator) */}
       <section className="py-24 bg-background border-t border-white/5" aria-labelledby="recorded-at-echo-heading">
         <div className="container mx-auto px-4">
           <h2 id="recorded-at-echo-heading" className="text-xs font-display font-semibold tracking-[0.5em] text-emerald-500 uppercase mb-4 text-center">
@@ -309,62 +365,6 @@ export default function Home() {
               ))}
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Calculator Section */}
-      <div id="calculator" className="min-h-screen flex flex-col items-center justify-center bg-background border-t border-white/5 px-4 py-24">
-        <div className="max-w-5xl w-full">
-          <div className="text-center space-y-4 mb-16">
-            <h2 className="text-4xl md:text-5xl font-extrabold text-ice-white tracking-tight">
-              {showBookingForm ? "Complete Your Booking" : "Package Calculator"}
-            </h2>
-            <p className="text-platinum/60 text-lg tracking-wide uppercase">
-              {showBookingForm ? "Just a few details to get started" : "Configure your production workflow"}
-            </p>
-          </div>
-
-          <div className="bg-card p-8 md:p-12 border border-white/5 shadow-2xl relative overflow-hidden">
-            <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-emerald-600 to-transparent opacity-50" />
-            
-            {showBookingForm && bookingConfig ? (
-              <BookingForm 
-                config={bookingConfig} 
-                onBack={() => setShowBookingForm(false)} 
-              />
-            ) : (
-              <Calculator onBookNow={handleBookNow} />
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* FAQ Section */}
-      <section className="py-24 bg-background border-t border-white/5" aria-labelledby="faq-heading">
-        <div className="container mx-auto px-4 max-w-3xl">
-          <h2 id="faq-heading" className="text-xs font-display font-semibold tracking-[0.5em] text-emerald-500 uppercase mb-4 text-center">
-            FAQ
-          </h2>
-          <p className="text-3xl md:text-4xl font-display font-bold text-ice-white text-center mb-12">
-            Frequently Asked Questions
-          </p>
-          
-          <Accordion type="single" collapsible className="space-y-2">
-            {faqs.map((faq, index) => (
-              <AccordionItem 
-                key={index} 
-                value={`item-${index}`}
-                className="border border-white/10 rounded-sm bg-white/[0.02] px-6 data-[state=open]:border-emerald-600/30"
-              >
-                <AccordionTrigger className="text-ice-white text-base md:text-lg font-medium hover:no-underline hover:text-emerald-400 transition-colors">
-                  {faq.question}
-                </AccordionTrigger>
-                <AccordionContent className="text-platinum/70 text-base leading-relaxed">
-                  {faq.answer}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
         </div>
       </section>
 

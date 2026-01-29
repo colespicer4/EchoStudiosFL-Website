@@ -26,6 +26,7 @@ const REEL_TIERS = [
   { id: "basic", name: "Basic", price: 15, description: "Simple cuts & captions" },
   { id: "pro", name: "Pro", price: 25, description: "Transitions & effects" },
   { id: "premium", name: "Premium", price: 40, description: "Full viral treatment" },
+  { id: "custom", name: "Custom Style", price: 0, description: "Match any viral format" },
 ];
 
 interface CalculatorProps {
@@ -59,6 +60,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
   const [basicReelCount, setBasicReelCount] = useState(0);
   const [proReelCount, setProReelCount] = useState(0);
   const [premiumReelCount, setPremiumReelCount] = useState(0);
+  const [customReelSelected, setCustomReelSelected] = useState(false);
   
   // Booking form
   const [formData, setFormData] = useState({ name: "", email: "", phone: "" });
@@ -175,6 +177,9 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
             Packages & Retainers
           </button>
         </div>
+        <p className="text-xs text-gray-500 mt-4 text-center">
+          *Need a 6-month contract or specific retainer? Select "Custom Style" below or book a call.
+        </p>
       </div>
 
       {/* One-Time Session Calculator */}
@@ -550,6 +555,31 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                   </div>
                 )}
               </div>
+
+              {/* Custom Style Tier */}
+              <div className={`relative p-6 border rounded-lg transition-all col-span-1 md:col-span-3 ${
+                customReelSelected
+                  ? "border-emerald-600 bg-emerald-600/10"
+                  : "border-white/10 bg-white/[0.02]"
+              }`}>
+                <button
+                  onClick={() => setCustomReelSelected(!customReelSelected)}
+                  className="w-full flex items-center justify-between"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className={`w-6 h-6 rounded-full flex items-center justify-center ${
+                      customReelSelected ? "bg-emerald-600" : "border border-white/30"
+                    }`}>
+                      {customReelSelected && <Check className="w-4 h-4 text-white" />}
+                    </div>
+                    <div className="text-left">
+                      <h5 className="text-lg font-bold text-white">Custom Style (Inquire)</h5>
+                      <p className="text-sm text-gray-400">Match any viral format you've seen online</p>
+                    </div>
+                  </div>
+                  <span className="text-emerald-500 font-bold">Custom Quote</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -558,18 +588,39 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
               <div>
                 <p className="text-xs text-gray-500 uppercase tracking-widest mb-1">Estimated Total</p>
-                <p className="text-4xl md:text-5xl font-bold text-white">${totalPrice.toLocaleString()}</p>
-                <p className="text-sm text-emerald-500 font-medium mt-2">Due Today: ${depositAmount}.00</p>
-                <p className="text-xs text-gray-500 mt-1">Must cancel 24hrs in advance or deposit is non-refundable.</p>
+                {customReelSelected ? (
+                  <>
+                    <p className="text-4xl md:text-5xl font-bold text-white">Custom Quote</p>
+                    <p className="text-sm text-gray-400 mt-2">We'll discuss your specific needs on the call</p>
+                  </>
+                ) : (
+                  <>
+                    <p className="text-4xl md:text-5xl font-bold text-white">${totalPrice.toLocaleString()}</p>
+                    <p className="text-sm text-emerald-500 font-medium mt-2">Due Today: ${depositAmount}.00</p>
+                    <p className="text-xs text-gray-500 mt-1">Must cancel 24hrs in advance or deposit is non-refundable.</p>
+                  </>
+                )}
               </div>
-              <Button
-                onClick={handleBookSession}
-                size="lg"
-                className="bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white px-10 py-6 text-base font-bold tracking-widest uppercase rounded-full"
-              >
-                <Calendar className="w-5 h-5 mr-2" />
-                Book Session
-              </Button>
+              {customReelSelected ? (
+                <a
+                  href="https://calendly.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white px-10 py-6 text-base font-bold tracking-widest uppercase rounded-full"
+                >
+                  <Phone className="w-5 h-5 mr-2" />
+                  Book Discovery Call
+                </a>
+              ) : (
+                <Button
+                  onClick={handleBookSession}
+                  size="lg"
+                  className="bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white px-10 py-6 text-base font-bold tracking-widest uppercase rounded-full"
+                >
+                  <Calendar className="w-5 h-5 mr-2" />
+                  Book Session
+                </Button>
+              )}
             </div>
           </div>
         </motion.div>
@@ -614,7 +665,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
               {/* Distribution Badge */}
               <div className="mb-6 p-4 border border-white/10 rounded-lg bg-white/[0.02]">
                 <p className="text-xs font-semibold tracking-[0.15em] text-gray-400 uppercase text-center mb-4">
-                  INCLUDES FULL DISTRIBUTION TO:
+                  INCLUDES FULL PODCAST DISTRIBUTION (AUDIO & VIDEO):
                 </p>
                 <div className="flex items-center justify-center gap-6">
                   <div className="text-gray-400 hover:text-[#1DB954] transition-colors" title="Spotify">
