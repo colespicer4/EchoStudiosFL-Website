@@ -1,5 +1,6 @@
 run = "npx serve . -l 5000"
 entrypoint = "index.html"
+modules = ["nodejs-20"]
 
 [nix]
 channel = "stable-24_05"
