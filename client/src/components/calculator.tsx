@@ -672,8 +672,11 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                   <li className="flex items-start gap-3">
                     <Rss className="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" />
                     <div>
-                      <span className="text-white font-medium">Full Podcast Distribution (Audio & Video)</span>
-                      <p className="text-xs text-gray-500 mt-1">*We handle uploads to Spotify, Apple & YouTube.</p>
+                      <span className="text-white font-medium">Full Management & Distribution</span>
+                      <p className="text-xs text-gray-400 mt-1 leading-relaxed">
+                        *We handle Video & Audio uploads to Spotify, Apple, YouTube, and all major platforms.
+                        <br /><span className="text-emerald-500">+ Includes Custom Thumbnails for every episode.</span>
+                      </p>
                     </div>
                   </li>
                   <li className="flex items-start gap-3">

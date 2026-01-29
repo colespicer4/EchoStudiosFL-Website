@@ -36,6 +36,18 @@ const faqs = [
   {
     question: "Do you offer teleprompters?",
     answer: "Yes, we have a teleprompter available. If you have a script, please email it to us beforehand or bring it on a USB drive."
+  },
+  {
+    question: "Do you offer packages with BOTH Podcast Episodes and Clips?",
+    answer: "Yes! Most of our clients do both. You can build a 'Hybrid' retainer that includes full episode editing plus 10-20 clips per month. Select 'Custom Style' in the calculator above to inquire about a hybrid setup."
+  },
+  {
+    question: "Is the retainer customizable?",
+    answer: "100%. If you need 2 episodes a month but 30 clips, or 8 episodes and zero clips, we can build it. Use the 'Custom' option to tell us exactly what you need."
+  },
+  {
+    question: "Do you make the thumbnails?",
+    answer: "Yes. For monthly clients, we design high-CTR thumbnails for every YouTube episode and cover art for audio platforms."
   }
 ];
 
