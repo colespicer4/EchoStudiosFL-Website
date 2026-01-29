@@ -117,6 +117,10 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
     setShowBookingModal(true);
   };
 
+  const handleCustomRequest = () => {
+    setShowBookingModal(true);
+  };
+
   const handleSubmitBooking = (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -134,14 +138,22 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
     if (proReelCount > 0) addOns.push(`pro-reels-${proReelCount}`);
     if (premiumReelCount > 0) addOns.push(`premium-reels-${premiumReelCount}`);
     
+    if (customReelSelected) {
+      addOns.push('custom-production-package');
+    }
+    
     onBookNow({
-      packageType: sessionType,
+      packageType: customReelSelected ? 'custom' : sessionType,
       sessionCount: studioHours,
       addOns,
-      totalPrice,
+      totalPrice: customReelSelected ? 0 : totalPrice,
     });
     
-    alert('Redirecting to Stripe...');
+    if (customReelSelected) {
+      alert('Request Received! We\'ll be in touch shortly to discuss your style.');
+    } else {
+      alert('Redirecting to Stripe...');
+    }
     setShowBookingModal(false);
   };
 
@@ -593,43 +605,35 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
           <div className="sticky bottom-0 bg-[#0a0a0a] border-t border-white/10 -mx-8 md:-mx-12 px-8 md:px-12 py-6 mt-12">
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
               <div>
-                <p className="text-xs text-gray-500 uppercase tracking-widest mb-1">Estimated Total</p>
                 {customReelSelected ? (
-                  <>
-                    <p className="text-4xl md:text-5xl font-bold text-white">Custom Quote</p>
-                    <p className="text-sm text-gray-400 mt-2">We'll discuss your specific needs on the call</p>
-                  </>
+                  <div className="text-center md:text-left">
+                    <p className="text-xl md:text-2xl font-semibold text-white mb-2">Custom Production Package</p>
+                    <p className="text-sm text-gray-400 leading-relaxed max-w-md">
+                      Submit your volume requirements below. We will reach out briefly to align on your specific editing style and finalize the creative direction.
+                    </p>
+                  </div>
                 ) : (
                   <>
+                    <p className="text-xs text-gray-500 uppercase tracking-widest mb-1">Estimated Total</p>
                     <p className="text-4xl md:text-5xl font-bold text-white">${totalPrice.toLocaleString()}</p>
                     <p className="text-sm text-emerald-500 font-medium mt-2">Due Today: ${depositAmount}.00</p>
                     <p className="text-xs text-gray-500 mt-1">Must cancel 24hrs in advance or deposit is non-refundable.</p>
                   </>
                 )}
               </div>
-              {customReelSelected ? (
-                <a
-                  href="https://calendly.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white px-10 py-6 text-base font-bold tracking-widest uppercase rounded-full"
-                >
-                  <Phone className="w-5 h-5 mr-2" />
-                  Book Discovery Call
-                </a>
-              ) : (
-                <Button
-                  onClick={handleBookSession}
-                  size="lg"
-                  className="bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white px-10 py-6 text-base font-bold tracking-widest uppercase rounded-full"
-                >
-                  <Calendar className="w-5 h-5 mr-2" />
-                  {episodeCount === 0 && basicReelCount === 0 && proReelCount === 0 && premiumReelCount === 0 && !cinematicTrailer
+              <Button
+                onClick={customReelSelected ? handleCustomRequest : handleBookSession}
+                size="lg"
+                className="bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white px-10 py-6 text-base font-bold tracking-widest uppercase rounded-full"
+              >
+                <Calendar className="w-5 h-5 mr-2" />
+                {customReelSelected
+                  ? "Submit Custom Request"
+                  : episodeCount === 0 && basicReelCount === 0 && proReelCount === 0 && premiumReelCount === 0 && !cinematicTrailer
                     ? "Book Studio Session"
                     : "Book Session"
-                  }
-                </Button>
-              )}
+                }
+              </Button>
             </div>
           </div>
         </motion.div>
@@ -755,8 +759,15 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
             >
               <div className="flex justify-between items-start mb-6">
                 <div>
-                  <h3 className="text-2xl font-bold text-white">Complete Your Booking</h3>
-                  <p className="text-gray-400 mt-2">Total: ${totalPrice} • Deposit: ${depositAmount}</p>
+                  <h3 className="text-2xl font-bold text-white">
+                    {customReelSelected ? "Submit Custom Request" : "Complete Your Booking"}
+                  </h3>
+                  <p className="text-gray-400 mt-2">
+                    {customReelSelected 
+                      ? "Tell us about your production needs" 
+                      : `Total: $${totalPrice} • Deposit: $${depositAmount}`
+                    }
+                  </p>
                 </div>
                 <button
                   onClick={() => setShowBookingModal(false)}
@@ -805,7 +816,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                   type="submit"
                   className="w-full bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white py-4 text-base font-bold tracking-widest uppercase rounded-full mt-6"
                 >
-                  Continue to Payment
+                  {customReelSelected ? "Submit Request" : "Continue to Payment"}
                 </Button>
               </form>
             </motion.div>
