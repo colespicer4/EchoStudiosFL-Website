@@ -1,6 +1,7 @@
-run = "npx http-server . -p 8000"
-entrypoint = "index.html"
+run = "npm run dev"
+entrypoint = "client/src/main.tsx"
 
 [deployment]
-run = ["npx", "http-server", ".", "-p", "8000"]
-port = 8000
+build = ["npm", "run", "build"]
+run = ["npm", "run", "start"]
+port = 5000
