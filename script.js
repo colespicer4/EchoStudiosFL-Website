@@ -128,7 +128,8 @@ function getStudioCost(hours) {
 function updatePackage() {
   state.package.episodes = parseInt(document.getElementById('pkg-episodes').value);
   state.package.reelsPerEp = parseInt(document.getElementById('pkg-reels').value);
-  state.package.tier = parseInt(document.getElementById('pkg-tier').value);
+  const tierValue = document.getElementById('pkg-tier').value;
+  state.package.tier = tierValue === 'custom' ? 'custom' : parseInt(tierValue);
 
   document.getElementById('pkg-ep-display').innerText = `${state.package.episodes} Episodes`;
   document.getElementById('pkg-reels-display').innerText = `${state.package.reelsPerEp} Clips per Ep`;
@@ -149,17 +150,25 @@ function updateCalculations() {
   document.getElementById('session-total').innerText = `$${sessionGrandTotal}`;
 
   // 2. Package Mode Calc
-  const standardStudioValue = 250 * state.package.episodes; 
-  const totalReels = state.package.episodes * state.package.reelsPerEp;
-  const reelsValue = totalReels * state.package.tier;
+  if (state.package.tier === 'custom') {
+    document.getElementById('package-total').innerText = 'Custom Quote';
+    document.getElementById('pkg-strike').style.display = 'none';
+    document.getElementById('pkg-savings').parentElement.style.display = 'none';
+  } else {
+    const standardStudioValue = 250 * state.package.episodes; 
+    const totalReels = state.package.episodes * state.package.reelsPerEp;
+    const reelsValue = totalReels * state.package.tier;
 
-  const packageStandardPrice = standardStudioValue + reelsValue;
-  const packageDiscountedPrice = Math.floor(packageStandardPrice * 0.85); // 15% Retainer Discount
-  const savings = packageStandardPrice - packageDiscountedPrice;
+    const packageStandardPrice = standardStudioValue + reelsValue;
+    const packageDiscountedPrice = Math.floor(packageStandardPrice * 0.85); // 15% Retainer Discount
+    const savings = packageStandardPrice - packageDiscountedPrice;
 
-  document.getElementById('package-total').innerText = `$${packageDiscountedPrice}`;
-  document.getElementById('pkg-strike').innerText = `$${packageStandardPrice}`;
-  document.getElementById('pkg-savings').innerText = `$${savings}`;
+    document.getElementById('package-total').innerText = `$${packageDiscountedPrice}`;
+    document.getElementById('pkg-strike').innerText = `$${packageStandardPrice}`;
+    document.getElementById('pkg-strike').style.display = 'inline';
+    document.getElementById('pkg-savings').innerText = `$${savings}`;
+    document.getElementById('pkg-savings').parentElement.style.display = 'flex';
+  }
 }
 
 /* =========================================
@@ -228,11 +237,12 @@ function buildOrderSummary() {
     - Cinematic Trailer: ${state.hasTrailer ? 'Yes' : 'No'}
     `;
   } else {
+    const tierDisplay = state.package.tier === 'custom' ? 'Custom Request' : `$${state.package.tier}`;
     return `
     MODE: Monthly Retainer
     - Episodes: ${state.package.episodes}
     - Reels Per Ep: ${state.package.reelsPerEp}
-    - Tier Level: ${state.package.tier}
+    - Tier Level: ${tierDisplay}
     `;
   }
 }
