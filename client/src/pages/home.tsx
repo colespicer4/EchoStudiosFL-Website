@@ -282,6 +282,48 @@ export default function Home() {
         </div>
       </div>
 
+      {/* Remote Post-Production Section */}
+      <section id="remote-editing" className="py-24 bg-[#050505] border-t border-white/5" aria-labelledby="remote-editing-heading">
+        <div className="container mx-auto px-4 max-w-4xl text-center">
+          <h2 id="remote-editing-heading" className="text-xs font-display font-semibold tracking-[0.5em] text-emerald-500 uppercase mb-4">
+            REMOTE SERVICES
+          </h2>
+          <p className="text-3xl md:text-4xl font-display font-bold text-white mb-4">
+            Remote Post-Production
+          </p>
+          <p className="text-xl md:text-2xl text-gray-300 mb-6">
+            Record anywhere. We handle the rest.
+          </p>
+          <p className="text-gray-400 text-base md:text-lg max-w-2xl mx-auto mb-12 leading-relaxed">
+            Have footage from Riverside, Zoom, or your own camera? Send us your raw files, and we will turn them into professional episodes and clips.
+          </p>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a
+              href="sms:+15616742771"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#111] border border-white/20 rounded-full text-white font-bold hover:bg-emerald-600 hover:border-emerald-600 transition-all"
+            >
+              <span className="text-xl">💬</span>
+              Text Us for a Quote
+            </a>
+            <a
+              href="mailto:cole@echostudiosfl.com"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#111] border border-white/20 rounded-full text-white font-bold hover:bg-emerald-600 hover:border-emerald-600 transition-all"
+            >
+              <span className="text-xl">📧</span>
+              Email Raw Files
+            </a>
+            <a
+              href="tel:+15616742771"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#111] border border-white/20 rounded-full text-white font-bold hover:bg-emerald-600 hover:border-emerald-600 transition-all"
+            >
+              <span className="text-xl">📞</span>
+              Call to Discuss
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* FAQ Section */}
       <section className="py-24 bg-background border-t border-white/5" aria-labelledby="faq-heading">
         <div className="container mx-auto px-4 max-w-3xl">

@@ -8,6 +8,7 @@ const navLinks = [
   { label: "Home", href: "/" },
   { label: "Work", href: "/work" },
   { label: "Pricing", href: "/#calculator", isAnchor: true },
+  { label: "Remote Editing", href: "/#remote-editing", isAnchor: true },
   { label: "Blog", href: "/blog" },
 ];
 
