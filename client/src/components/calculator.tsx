@@ -332,6 +332,9 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                     <p className="text-xs text-gray-500 mt-2">
                       *Recording multiple episodes? Please select the total number of episodes you need edited (e.g., 2 episodes = Select 2).
                     </p>
+                    <p className="text-xs text-gray-400 italic mt-2">
+                      Not sure yet? Leave editing at 0 to book "Studio Only". You can decide on edits after you review your footage.
+                    </p>
                     {episodeCount > 0 && (
                       <div className="flex justify-end mt-3 pt-3 border-t border-white/10">
                         <span className="text-emerald-500 font-bold">+${calculateEditingCost(episodeCount).toFixed(2)}</span>
@@ -621,7 +624,10 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                   className="bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white px-10 py-6 text-base font-bold tracking-widest uppercase rounded-full"
                 >
                   <Calendar className="w-5 h-5 mr-2" />
-                  Book Session
+                  {episodeCount === 0 && basicReelCount === 0 && proReelCount === 0 && premiumReelCount === 0 && !cinematicTrailer
+                    ? "Book Studio Session"
+                    : "Book Session"
+                  }
                 </Button>
               )}
             </div>

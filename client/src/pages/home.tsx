@@ -48,6 +48,10 @@ const faqs = [
   {
     question: "Do you make the thumbnails?",
     answer: "Yes. For monthly clients, we design high-CTR thumbnails for every YouTube episode and cover art for audio platforms."
+  },
+  {
+    question: "Can I book the studio now and pay for editing later?",
+    answer: "Absolutely. Many clients book the 'Studio Only' first. After your session, we will send you the raw files, and you can let us know exactly which episodes or clips you want us to edit."
   }
 ];
 
