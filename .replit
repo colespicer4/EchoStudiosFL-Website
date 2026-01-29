@@ -1,14 +1,5 @@
-run = "npm run dev"
-entrypoint = "server/index.ts"
-modules = ["nodejs-20"]
-
-[nix]
-channel = "stable-24_05"
-
-[deployment]
-build = ["npm", "run", "build"]
-run = ["npm", "run", "start"]
-deploymentTarget = "cloudrun"
+run = "npx live-server --port=5000 --host=0.0.0.0 --no-browser"
+entrypoint = "index.html"
 
 [[ports]]
 localPort = 5000
