@@ -70,8 +70,8 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
     let total = 0;
     for (let i = 1; i <= hours; i++) {
       if (i === 1) total += 195;
-      else if (i === 2) total += 180;
-      else total += 160;
+      else if (i === 2) total += 175;
+      else total += 150;
     }
     return total;
   };
@@ -254,7 +254,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <p className="text-sm text-gray-400">Progressive Discount Applied</p>
-                  <p className="text-xs text-gray-500 mt-1">Hour 1: $195 • Hour 2: $180 • Hour 3+: $160</p>
+                  <p className="text-xs text-gray-500 mt-1">Hour 1: $195 • Hour 2: $175 • Hour 3+: $150</p>
                 </div>
                 <div className="flex items-center gap-4">
                   <button

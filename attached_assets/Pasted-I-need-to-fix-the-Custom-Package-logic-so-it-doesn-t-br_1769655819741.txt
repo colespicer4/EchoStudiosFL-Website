@@ -1,0 +1,210 @@
+I need to fix the Custom Package logic so it doesn't break the calculator. Please make these two specific changes:
+
+1. In index.html, find the dropdown menu with id="pkg-tier". Add a 4th option to the list exactly like this:
+<option value="custom">Custom Style (Inquire)</option>
+
+2. Replace the ENTIRE content of "script.js" with the following code. This code fixes the math to handle the "custom" text value, hides the price when selected, and correctly formats the email inquiry:
+
+/* =========================================
+   USER CONFIGURATION
+   ========================================= */
+const LINKS = {
+  consult: "https://calendly.com/cole-echostudiosfl/new-meeting",
+  tour:    "https://calendly.com/cole-echostudiosfl/new-meeting-1",
+  deposit: "https://calendly.com/cole-echostudiosfl/studio-session-deposit" 
+};
+
+const EMAIL_CONFIG = {
+  serviceID: "service_g7ilun9",        
+  templateID: "template_bv2shh7", 
+  publicKey: "_6YZqkZ7FfbtMwD4G"     
+};
+
+/* =========================================
+   APP STATE
+   ========================================= */
+let state = {
+  hours: 1,
+  editingQty: 0,
+  hasTrailer: false,
+  package: {
+    episodes: 4,
+    reelsPerEp: 2,
+    tier: 25 // can be 'custom' string
+  },
+  currentMode: 'session' 
+};
+
+const videos = [
+  { id: "iMRkWi7aWpY", type: "wide" }, 
+  { id: "sNzDXRGkW3s", type: "tall" }, 
+  { id: "sNzDXRGkW3s", type: "tall" }, 
+  { id: "sNzDXRGkW3s", type: "tall" }  
+];
+
+/* =========================================
+   INIT
+   ========================================= */
+(function init() {
+  emailjs.init(EMAIL_CONFIG.publicKey);
+  renderVideos();
+  updateCalculations();
+})();
+
+/* =========================================
+   LOGIC
+   ========================================= */
+function switchTab(tabName) {
+  document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+
+  document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+  document.getElementById(`tab-${tabName}`).classList.add('active');
+  
+  state.currentMode = tabName === 'session' ? 'session' : 'package';
+}
+
+function updateCounter(type, change) {
+  if (type === 'hours') {
+    state.hours = Math.max(1, state.hours + change);
+    document.getElementById('count-hours').innerText = state.hours;
+    document.getElementById('studio-hourly-price').innerText = `$${getHourlyRate(state.hours)}`;
+  } else if (type === 'editing') {
+    state.editingQty = Math.max(0, state.editingQty + change);
+    document.getElementById('count-editing').innerText = state.editingQty;
+  }
+  updateCalculations();
+}
+
+function toggleAddon(addon) {
+  state.hasTrailer = !state.hasTrailer;
+  const el = document.getElementById('check-trailer').parentNode;
+  state.hasTrailer ? el.classList.add('selected') : el.classList.remove('selected');
+  updateCalculations();
+}
+
+/* --- PACKAGE LOGIC --- */
+function updatePackage() {
+  state.package.episodes = parseInt(document.getElementById('pkg-episodes').value);
+  state.package.reelsPerEp = parseInt(document.getElementById('pkg-reels').value);
+  
+  const tierValue = document.getElementById('pkg-tier').value;
+  // If value is "custom", keep it as string. Otherwise parse int.
+  state.package.tier = tierValue === 'custom' ? 'custom' : parseInt(tierValue);
+
+  document.getElementById('pkg-ep-display').innerText = `${state.package.episodes} Episodes`;
+  document.getElementById('pkg-reels-display').innerText = `${state.package.reelsPerEp} Clips per Ep`;
+
+  updateCalculations();
+}
+
+/* --- MATH --- */
+function getHourlyRate(hourNum) { return hourNum === 1 ? 195 : (hourNum === 2 ? 175 : 150); }
+
+function getEditingCost(qty) {
+  let total = 0;
+  for (let i = 1; i <= qty; i++) {
+    if (i === 1) total += 50;
+    else if (i === 2) total += 42.50; 
+    else total += 35; 
+  }
+  return total;
+}
+
+function getStudioCost(hours) {
+  let total = 0;
+  for (let i = 1; i <= hours; i++) total += getHourlyRate(i);
+  return total;
+}
+
+function updateCalculations() {
+  // 1. Session Mode
+  const sessionTotal = getStudioCost(state.hours) + getEditingCost(state.editingQty) + (state.hasTrailer ? 50 : 0);
+  document.getElementById('session-total').innerText = `$${sessionTotal}`;
+
+  // 2. Package Mode (HANDLE CUSTOM)
+  const pkgTotalEl = document.getElementById('package-total');
+  const pkgStrikeEl = document.getElementById('pkg-strike');
+  const pkgSavingsEl = document.getElementById('pkg-savings');
+  const pkgBtnText = document.getElementById('pkg-btn-text'); // Need to target button text if possible
+
+  if (state.package.tier === 'custom') {
+    // Custom Logic
+    pkgTotalEl.innerText = "Custom Quote";
+    pkgTotalEl.style.fontSize = "1.5rem"; // Make it fit
+    pkgStrikeEl.style.display = 'none';
+    pkgSavingsEl.style.display = 'none';
+    if(pkgBtnText) pkgBtnText.innerText = "INQUIRE NOW";
+  } else {
+    // Normal Logic
+    pkgTotalEl.style.fontSize = "2.5rem";
+    pkgStrikeEl.style.display = 'inline';
+    pkgSavingsEl.style.display = 'block';
+    
+    const standardStudio = 250 * state.package.episodes; 
+    const reelsVal = (state.package.episodes * state.package.reelsPerEp) * state.package.tier;
+    const standardPrice = standardStudio + reelsVal;
+    const discountPrice = Math.floor(standardPrice * 0.85);
+    
+    pkgTotalEl.innerText = `$${discountPrice}`;
+    pkgStrikeEl.innerText = `$${standardPrice}`;
+    pkgSavingsEl.innerText = `$${savings}`;
+  }
+}
+
+/* --- MODAL --- */
+function openBookingModal(mode) {
+  document.getElementById('booking-modal').style.display = 'flex';
+  state.currentMode = mode;
+  
+  // If Custom Package, force title
+  if (mode === 'package' && state.package.tier === 'custom') {
+    document.getElementById('btn-text').innerText = "SEND INQUIRY";
+  } else {
+    document.getElementById('btn-text').innerText = mode === 'session' ? 'CONFIRM & PAY DEPOSIT' : 'UNLOCK PRICE & INQUIRE';
+  }
+}
+
+function closeModal() { document.getElementById('booking-modal').style.display = 'none'; }
+
+function handleFormSubmit(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submit-btn');
+  btn.innerHTML = 'Processing...';
+  
+  const formData = {
+    user_name: document.getElementById('user-name').value,
+    user_email: document.getElementById('user-email').value,
+    user_phone: document.getElementById('user-phone').value,
+    user_social: document.getElementById('user-social').value,
+    package_details: buildOrderSummary(),
+    total_price: document.getElementById('package-total').innerText // Grabs "Custom Quote" or Price
+  };
+
+  emailjs.send(EMAIL_CONFIG.serviceID, EMAIL_CONFIG.templateID, formData)
+    .then(() => {
+      if (state.currentMode === 'session') {
+        window.location.href = LINKS.deposit; 
+      } else {
+        alert("Request Sent! We will contact you shortly.");
+        closeModal();
+        btn.innerHTML = 'CONFIRM & PAY DEPOSIT';
+      }
+    });
+}
+
+function buildOrderSummary() {
+  if (state.currentMode === 'session') {
+    return `Session: ${state.hours}hrs, ${state.editingQty} edits`;
+  } else {
+    if (state.package.tier === 'custom') return "CUSTOM PACKAGE INQUIRY";
+    return `Retainer: ${state.package.episodes} Eps, ${state.package.reelsPerEp} Clips/ep`;
+  }
+}
+
+function renderVideos() {
+  document.getElementById('video-grid').innerHTML = videos.map(v => `
+    <div class="video-thumb ${v.type === 'wide' ? 'wide' : ''}">
+      <iframe src="https://www.youtube.com/embed/${v.id}?controls=0" allowfullscreen></iframe>
+    </div>`).join('');
+}
