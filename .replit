@@ -1,4 +1,4 @@
-run = "npx live-server --port=5000 --host=0.0.0.0 --no-browser"
+run = "npx http-server -p 5000 -c-1"
 entrypoint = "index.html"
 
 [[ports]]
