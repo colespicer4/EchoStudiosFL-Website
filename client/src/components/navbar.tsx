@@ -61,27 +61,21 @@ export default function Navbar() {
                 <button
                   key={link.href}
                   onClick={() => handleNavClick(link.href, true)}
-                  className={`relative text-sm font-medium transition-colors duration-200 group ${
-                    location === '/' && link.href.includes('calculator') 
-                      ? 'text-white' 
-                      : 'text-gray-400 hover:text-white'
-                  }`}
+                  className="nav-link relative text-sm font-medium text-white transition-all duration-200 group hover:text-emerald-400"
+                  style={{ textShadow: '0 0 10px rgba(255,255,255,0.3)' }}
                 >
                   <span className="relative z-10">{link.label}</span>
-                  <span className="absolute inset-0 -mx-3 -my-2 rounded-full bg-emerald-500/0 group-hover:bg-emerald-500/10 transition-all duration-200 blur-sm" />
+                  <span className="absolute inset-0 -mx-3 -my-2 rounded-full bg-emerald-500/0 group-hover:bg-emerald-500/20 transition-all duration-200 blur-sm" />
                 </button>
               ) : (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`relative text-sm font-medium transition-colors duration-200 group ${
-                    location === link.href 
-                      ? 'text-white' 
-                      : 'text-gray-400 hover:text-white'
-                  }`}
+                  className="nav-link relative text-sm font-medium text-white transition-all duration-200 group hover:text-emerald-400"
+                  style={{ textShadow: '0 0 10px rgba(255,255,255,0.3)' }}
                 >
                   <span className="relative z-10">{link.label}</span>
-                  <span className="absolute inset-0 -mx-3 -my-2 rounded-full bg-emerald-500/0 group-hover:bg-emerald-500/10 transition-all duration-200 blur-sm" />
+                  <span className="absolute inset-0 -mx-3 -my-2 rounded-full bg-emerald-500/0 group-hover:bg-emerald-500/20 transition-all duration-200 blur-sm" />
                 </Link>
               )
             ))}
@@ -133,7 +127,8 @@ export default function Navbar() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: index * 0.1 }}
                     onClick={() => handleNavClick(link.href, true)}
-                    className="text-left text-lg font-medium text-gray-300 hover:text-emerald-400 transition-colors py-2 border-b border-white/5"
+                    className="text-left text-lg font-medium text-white hover:text-emerald-400 transition-colors py-2 border-b border-white/5"
+                    style={{ textShadow: '0 0 10px rgba(255,255,255,0.3)' }}
                   >
                     {link.label}
                   </motion.button>
@@ -147,11 +142,8 @@ export default function Navbar() {
                     <Link
                       href={link.href}
                       onClick={() => setMobileMenuOpen(false)}
-                      className={`block text-lg font-medium transition-colors py-2 border-b border-white/5 ${
-                        location === link.href 
-                          ? 'text-emerald-400' 
-                          : 'text-gray-300 hover:text-emerald-400'
-                      }`}
+                      className="block text-lg font-medium text-white hover:text-emerald-400 transition-colors py-2 border-b border-white/5"
+                      style={{ textShadow: '0 0 10px rgba(255,255,255,0.3)' }}
                     >
                       {link.label}
                     </Link>
