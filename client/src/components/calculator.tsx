@@ -302,7 +302,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
               {/* Podcast Mode Options */}
               {sessionType === "podcast" && (
                 <>
-                  {/* Full Podcast Editing */}
+                  {/* Full Episodes to Edit */}
                   <div className={`p-4 border rounded-lg transition-all ${
                     episodeCount > 0
                       ? "border-emerald-600 bg-emerald-600/10"
@@ -310,7 +310,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                   }`}>
                     <div className="flex items-center justify-between mb-2">
                       <div>
-                        <span className="text-white font-medium">Full Podcast Editing</span>
+                        <span className="text-white font-medium">Full Episodes to Edit</span>
                         <p className="text-xs text-gray-500 mt-1">Ep 1: $50 • Ep 2: $42.50 • Ep 3+: $35</p>
                       </div>
                       <div className="flex items-center gap-3">
@@ -329,6 +329,9 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                         </button>
                       </div>
                     </div>
+                    <p className="text-xs text-gray-500 mt-2">
+                      *Recording multiple episodes? Please select the total number of episodes you need edited (e.g., 2 episodes = Select 2).
+                    </p>
                     {episodeCount > 0 && (
                       <div className="flex justify-end mt-3 pt-3 border-t border-white/10">
                         <span className="text-emerald-500 font-bold">+${calculateEditingCost(episodeCount).toFixed(2)}</span>
