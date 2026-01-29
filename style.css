@@ -167,7 +167,6 @@ select {
 .savings-area { text-align: left; }
 .save-tag { display: block; color: var(--success); font-weight: 700; font-size: 0.9rem; }
 #pkg-strike { text-decoration: line-through; color: var(--text-gray); }
-.custom-note { font-size: 0.75rem; color: var(--text-gray); font-style: italic; margin-bottom: 15px; }
 
 /* Consult Grid */
 .consult-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }

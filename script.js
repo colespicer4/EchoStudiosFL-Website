@@ -150,12 +150,10 @@ function updateCalculations() {
   document.getElementById('session-total').innerText = `$${sessionGrandTotal}`;
 
   // 2. Package Mode Calc
-  const pkgCtaBtn = document.getElementById('pkg-cta-btn');
-  if (state.package.tier === 'custom' || isNaN(state.package.tier)) {
+  if (state.package.tier === 'custom') {
     document.getElementById('package-total').innerText = 'Custom Quote';
     document.getElementById('pkg-strike').style.display = 'none';
     document.getElementById('pkg-savings').parentElement.style.display = 'none';
-    if (pkgCtaBtn) pkgCtaBtn.innerText = 'BOOK DISCOVERY CALL';
   } else {
     const standardStudioValue = 250 * state.package.episodes; 
     const totalReels = state.package.episodes * state.package.reelsPerEp;
@@ -170,7 +168,6 @@ function updateCalculations() {
     document.getElementById('pkg-strike').style.display = 'inline';
     document.getElementById('pkg-savings').innerText = `$${savings}`;
     document.getElementById('pkg-savings').parentElement.style.display = 'flex';
-    if (pkgCtaBtn) pkgCtaBtn.innerText = 'UNLOCK PRICE';
   }
 }
 
