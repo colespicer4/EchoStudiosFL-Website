@@ -757,9 +757,6 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                   <div className="text-gray-400 hover:text-[#FF0000] transition-colors" title="YouTube Music">
                     <YouTubeIcon />
                   </div>
-                  <div className="text-gray-400 hover:text-[#00A8E1] transition-colors" title="Amazon Music">
-                    <AmazonMusicIcon />
-                  </div>
                 </div>
               </div>
 
