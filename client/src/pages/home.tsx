@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Camera, Mic, Users, Monitor, Globe, Car, Layers } from "lucide-react";
 import {
@@ -118,6 +118,30 @@ export default function Home() {
     addOns: string[];
     totalPrice: number;
   } | null>(null);
+
+  // Handle hash scrolling when navigating from other pages
+  useEffect(() => {
+    const handleHashScroll = () => {
+      const hash = window.location.hash;
+      if (hash) {
+        const targetId = hash.replace('#', '');
+        const element = document.getElementById(targetId);
+        if (element) {
+          // Small delay to ensure DOM is fully rendered
+          setTimeout(() => {
+            element.scrollIntoView({ behavior: 'smooth' });
+          }, 100);
+        }
+      }
+    };
+
+    // Run on initial load
+    handleHashScroll();
+
+    // Also listen for hash changes while on the page
+    window.addEventListener('hashchange', handleHashScroll);
+    return () => window.removeEventListener('hashchange', handleHashScroll);
+  }, []);
 
   const handleBookNow = (config: {
     packageType: string;
