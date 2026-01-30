@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Check, Mic, Film, Plus, Minus, X, Calendar, Phone, Mail, User, Play, Video, Rss, Scissors } from "lucide-react";
@@ -117,17 +117,6 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
   const totalPrice = calculateTotal();
   const depositAmount = 100;
 
-  // Determine which pricing video to show based on total price tier
-  const currentPricingVideo = useMemo(() => {
-    if (totalPrice < 300) {
-      return pricingClip1; // Starter tier (under $300)
-    } else if (totalPrice < 500) {
-      return pricingClip2; // Middle tier ($300-$499)
-    } else {
-      return pricingClip3; // Premium tier ($500+)
-    }
-  }, [totalPrice]);
-
   const handleBookSession = () => {
     setShowBookingModal(true);
   };
@@ -207,27 +196,6 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
         <p className="text-xs text-gray-500 mt-4 text-center">
           *Need a 6-month contract or specific retainer? Select "Custom Style" below or book a call.
         </p>
-      </div>
-
-      {/* Dynamic Pricing Video */}
-      <div className="mb-8">
-        <div className="relative aspect-video max-w-2xl mx-auto rounded-2xl overflow-hidden border border-white/10 shadow-[0_0_30px_rgba(16,185,129,0.1)]">
-          <video
-            key={currentPricingVideo}
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-full object-cover"
-          >
-            <source src={currentPricingVideo} type="video/mp4" />
-          </video>
-          <div className="absolute bottom-4 left-4 px-3 py-1 rounded-full bg-black/70 backdrop-blur-sm border border-white/20">
-            <span className="text-xs font-semibold text-emerald-400">
-              {totalPrice < 300 ? "Starter Package" : totalPrice < 500 ? "Professional Package" : "Premium Package"}
-            </span>
-          </div>
-        </div>
       </div>
 
       {/* One-Time Session Calculator */}
@@ -494,8 +462,10 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                     </div>
                   </div>
                 )}
-                <div className="aspect-[9/16] bg-black/50 rounded-lg mb-4 flex items-center justify-center border border-white/10">
-                  <Film className="w-8 h-8 text-gray-600" />
+                <div className="aspect-[9/16] rounded-lg mb-4 overflow-hidden border border-white/10">
+                  <video autoPlay loop muted playsInline className="w-full h-full object-cover">
+                    <source src={pricingClip1} type="video/mp4" />
+                  </video>
                 </div>
                 <div className="mb-4">
                   <h5 className="text-lg font-bold text-white">Basic</h5>
@@ -537,8 +507,10 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                     </div>
                   </div>
                 )}
-                <div className="aspect-[9/16] bg-black/50 rounded-lg mb-4 flex items-center justify-center border border-white/10">
-                  <Film className="w-8 h-8 text-gray-600" />
+                <div className="aspect-[9/16] rounded-lg mb-4 overflow-hidden border border-white/10">
+                  <video autoPlay loop muted playsInline className="w-full h-full object-cover">
+                    <source src={pricingClip2} type="video/mp4" />
+                  </video>
                 </div>
                 <div className="mb-4">
                   <h5 className="text-lg font-bold text-white">Pro</h5>
@@ -580,8 +552,10 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                     </div>
                   </div>
                 )}
-                <div className="aspect-[9/16] bg-black/50 rounded-lg mb-4 flex items-center justify-center border border-white/10">
-                  <Film className="w-8 h-8 text-gray-600" />
+                <div className="aspect-[9/16] rounded-lg mb-4 overflow-hidden border border-white/10">
+                  <video autoPlay loop muted playsInline className="w-full h-full object-cover">
+                    <source src={pricingClip3} type="video/mp4" />
+                  </video>
                 </div>
                 <div className="mb-4">
                   <h5 className="text-lg font-bold text-white">Premium</h5>
