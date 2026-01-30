@@ -624,9 +624,11 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                   </div>
                 ) : (
                   <>
-                    <p className="text-xs text-gray-500 uppercase tracking-widest mb-1">Estimated Total</p>
+                    <p className="text-xs text-gray-500 uppercase tracking-widest mb-1">Total Project Price</p>
                     <p className="text-4xl md:text-5xl font-bold text-white">${totalPrice.toLocaleString()}</p>
-                    <p className="text-sm text-emerald-500 font-medium mt-2">Due Today: ${depositAmount}.00</p>
+                    <p className="text-sm text-gray-400 mt-3 leading-relaxed">
+                      Pay <span className="text-emerald-500 font-semibold">${depositAmount} deposit</span> today. Remainder charged after recording.
+                    </p>
                     <p className="text-xs text-gray-500 mt-1">Must cancel 24hrs in advance or deposit is non-refundable.</p>
                   </>
                 )}
