@@ -26,6 +26,12 @@ const YouTubeIcon = () => (
   </svg>
 );
 
+const AmazonMusicIcon = () => (
+  <svg viewBox="0 0 24 24" className="w-6 h-6" fill="currentColor">
+    <path d="M17.963 10.632c-.015.28-.03.56-.03.855 0 1.065.03 1.92.09 2.475.03.3.075.54.12.72.045.165.12.315.24.45.12.12.27.225.45.3.195.075.45.12.78.12.39 0 .87-.06 1.44-.195s1.14-.315 1.71-.54c-.015.255-.03.51-.03.765s.015.495.045.72c-.57.285-1.185.51-1.845.675s-1.32.255-1.98.255c-1.11 0-1.92-.24-2.43-.72-.51-.495-.765-1.275-.765-2.34 0-.9.03-1.875.09-2.91s.09-2.01.09-2.91c0-.435-.015-.87-.045-1.305a12.69 12.69 0 0 0-.15-1.305c.57-.015 1.14-.06 1.71-.135.57-.06 1.14-.135 1.71-.21-.03.345-.06.705-.075 1.08-.015.375-.03.765-.03 1.17 0 .435.015.87.045 1.305.03.435.045.855.045 1.26h3.84c-.015-.405-.03-.825-.03-1.26s.015-.87.045-1.305c.03-.435.045-.855.045-1.26 0-.405-.015-.795-.045-1.17s-.045-.735-.075-1.08c.3.03.585.06.855.09.285.015.57.03.87.03s.585-.015.87-.045c.285-.015.57-.045.855-.09-.03.345-.06.705-.075 1.08-.03.375-.045.765-.045 1.17 0 .885.03 1.875.09 2.91s.09 2.01.09 2.91c0 .885-.03 1.875-.09 2.91s-.09 2.01-.09 2.91c0 .405.015.795.045 1.17s.045.735.075 1.08c-.285-.03-.57-.06-.855-.09-.285-.015-.57-.03-.87-.03s-.585.015-.87.03-.57.06-.855.09c.03-.345.06-.705.075-1.08.03-.375.045-.765.045-1.17 0-.9-.03-1.875-.09-2.91s-.09-2.01-.09-2.91c0-.285.015-.57.03-.855h-3.84zM.975 15.277c1.05.57 2.19 1.035 3.42 1.38 1.215.345 2.535.525 3.945.525 1.05 0 2.07-.09 3.06-.285.99-.18 1.935-.45 2.835-.795.9-.36 1.74-.78 2.52-1.29s1.485-1.08 2.115-1.74c.075.21.165.405.27.6.105.18.225.36.36.54-.645.705-1.38 1.335-2.205 1.905s-1.725 1.05-2.685 1.44c-.975.39-1.995.69-3.075.9s-2.19.315-3.33.315c-1.53 0-2.97-.195-4.32-.585-1.35-.375-2.565-.945-3.645-1.695.24-.39.495-.795.735-1.215z"/>
+  </svg>
+);
+
 const REEL_TIERS = [
   { id: "basic", name: "Basic", price: 15, description: "Simple cuts & captions" },
   { id: "pro", name: "Pro", price: 25, description: "Transitions & effects" },
@@ -648,6 +654,31 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
               </Button>
             </div>
           </div>
+
+          {/* Distributed To Section */}
+          <div className="mt-16 pt-12 border-t border-white/10">
+            <p className="text-center text-sm text-gray-400 mb-6">
+              Distributed to all major audio platforms:
+            </p>
+            <div className="flex items-center justify-center gap-8 md:gap-12">
+              <div className="flex flex-col items-center gap-2 text-gray-500 hover:text-[#1DB954] transition-colors cursor-pointer" title="Spotify">
+                <SpotifyIcon />
+                <span className="text-xs">Spotify</span>
+              </div>
+              <div className="flex flex-col items-center gap-2 text-gray-500 hover:text-[#872EC4] transition-colors cursor-pointer" title="Apple Podcasts">
+                <ApplePodcastIcon />
+                <span className="text-xs">Apple Podcasts</span>
+              </div>
+              <div className="flex flex-col items-center gap-2 text-gray-500 hover:text-[#FF0000] transition-colors cursor-pointer" title="YouTube Music">
+                <YouTubeIcon />
+                <span className="text-xs">YouTube Music</span>
+              </div>
+              <div className="flex flex-col items-center gap-2 text-gray-500 hover:text-[#00A8E1] transition-colors cursor-pointer" title="Amazon Music">
+                <AmazonMusicIcon />
+                <span className="text-xs">Amazon Music</span>
+              </div>
+            </div>
+          </div>
         </motion.div>
       )}
 
@@ -723,8 +754,11 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                   <div className="text-gray-400 hover:text-[#872EC4] transition-colors" title="Apple Podcasts">
                     <ApplePodcastIcon />
                   </div>
-                  <div className="text-gray-400 hover:text-[#FF0000] transition-colors" title="YouTube">
+                  <div className="text-gray-400 hover:text-[#FF0000] transition-colors" title="YouTube Music">
                     <YouTubeIcon />
+                  </div>
+                  <div className="text-gray-400 hover:text-[#00A8E1] transition-colors" title="Amazon Music">
+                    <AmazonMusicIcon />
                   </div>
                 </div>
               </div>
