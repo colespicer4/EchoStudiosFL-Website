@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Calendar, Clock, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
@@ -62,6 +63,11 @@ const blogPosts = [
 ];
 
 export default function Blog() {
+  // Force scroll to top on page load
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-emerald-600/30">
       <Navbar />
