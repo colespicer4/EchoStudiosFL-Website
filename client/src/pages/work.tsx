@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { motion } from "framer-motion";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
+import SEOHead from "@/components/seo-head";
 
 const clientVideos = [
   { id: "CbmkLe1MOuM", title: "Full Episode Production", guest: "Studio Session", type: "video" },
@@ -21,6 +22,11 @@ export default function Work() {
 
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-emerald-600/30">
+      <SEOHead 
+        title="Our Work | Podcast & Video Production Portfolio | Echo Studios"
+        description="Watch our podcast editing and video production work. Full episodes, viral reels, and short-form content from Boca Raton's premier content studio."
+        canonicalPath="/work"
+      />
       <Navbar />
       
       <main className="pt-24 md:pt-32">

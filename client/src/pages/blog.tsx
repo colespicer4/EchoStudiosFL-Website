@@ -4,6 +4,7 @@ import { Calendar, Clock, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
+import SEOHead from "@/components/seo-head";
 
 const blogPosts = [
   {
@@ -70,6 +71,11 @@ export default function Blog() {
 
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-emerald-600/30">
+      <SEOHead 
+        title="Echo Studios Blog | Podcast Tips & Video Production Insights"
+        description="Expert tips on podcast editing, video production, and content strategy. Learn how to grow your audience with viral reels and professional studio content."
+        canonicalPath="/blog"
+      />
       <Navbar />
       
       <main className="pt-24 md:pt-32">

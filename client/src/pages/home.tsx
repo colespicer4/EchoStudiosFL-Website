@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Camera, Mic, Users, Monitor, Globe, Car, Layers } from "lucide-react";
+import SEOHead from "@/components/seo-head";
 import {
   Accordion,
   AccordionContent,
@@ -155,6 +156,11 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-emerald-600/30">
+      <SEOHead 
+        title="Echo Studios | Podcast Studio & Video Production in Boca Raton, FL"
+        description="Book professional podcast recording and video production in Boca Raton. 4K studio, podcast editing from $50, viral reels from $15. Retainer services available."
+        canonicalPath="/"
+      />
       <Navbar />
       <Hero />
 
