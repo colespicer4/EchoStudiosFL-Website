@@ -87,6 +87,7 @@ export default function Footer() {
               <img
                 src={storefront}
                 alt="Echo Studios storefront in Boca Raton"
+                loading="lazy"
                 className="w-full h-[200px] object-cover"
               />
               <div className="absolute bottom-3 left-3 bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">

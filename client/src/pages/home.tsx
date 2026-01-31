@@ -265,6 +265,7 @@ export default function Home() {
                   <img
                     src={media.src}
                     alt={media.alt}
+                    loading="lazy"
                     className="w-full h-full object-cover"
                   />
                 ) : (

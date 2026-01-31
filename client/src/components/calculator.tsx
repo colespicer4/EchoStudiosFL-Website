@@ -895,6 +895,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                 title="Cinematic Trailer Example"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
+                loading="lazy"
                 className="w-full h-full rounded-xl"
               />
             </motion.div>
