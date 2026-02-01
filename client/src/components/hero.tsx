@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "lucide-react";
-import heroVideo from "@assets/Colson_Echo_Website_V2_(1)_1769749923395.mp4";
+import heroVideoDesktop from "@assets/Colson_Echo_Website_V2_(1)_1769749923395.mp4";
+import heroVideoMobile from "@assets/hero-mobile.mp4";
 
 export default function Hero() {
   const scrollToCalculator = () => {
@@ -17,8 +18,8 @@ export default function Hero() {
   return (
     <>
       <div className="relative w-full h-screen overflow-hidden flex items-center justify-center">
-        {/* Background Video */}
-        <div className="absolute inset-0 z-0">
+        {/* Background Video - Desktop (hidden on mobile) */}
+        <div className="absolute inset-0 z-0 hidden md:block">
           <video
             autoPlay
             loop
@@ -28,7 +29,23 @@ export default function Hero() {
             aria-label="Echo Studios podcast recording studio in Boca Raton FL"
             title="Professional Podcast Studio Equipment in Boca Raton"
           >
-            <source src={heroVideo} type="video/mp4" />
+            <source src={heroVideoDesktop} type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+        {/* Background Video - Mobile (hidden on desktop) */}
+        <div className="absolute inset-0 z-0 block md:hidden">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover object-center"
+            aria-label="Echo Studios podcast recording studio in Boca Raton FL - Mobile"
+            title="Professional Podcast Studio Equipment in Boca Raton"
+          >
+            <source src={heroVideoMobile} type="video/mp4" />
             Your browser does not support the video tag.
           </video>
         </div>
