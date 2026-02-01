@@ -74,6 +74,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
   
   // Booking form
   const [formData, setFormData] = useState({ name: "", email: "", phone: "" });
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
 
   // Calculate hourly cost with progressive discount
   const calculateHourlyCost = (hours: number): number => {
@@ -659,19 +660,52 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                   </>
                 )}
               </div>
-              <Button
-                onClick={customReelSelected ? handleCustomRequest : handleBookSession}
-                size="lg"
-                className="bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white px-10 py-6 text-base font-bold tracking-widest uppercase rounded-full"
-              >
-                <Calendar className="w-5 h-5 mr-2" />
-                {customReelSelected
-                  ? "Submit Custom Request"
-                  : episodeCount === 0 && basicReelCount === 0 && proReelCount === 0 && premiumReelCount === 0 && !cinematicTrailer
-                    ? "Book Studio Session"
-                    : "Book Session"
-                }
-              </Button>
+              
+              <div className="flex flex-col gap-4">
+                {/* Terms Agreement Checkbox */}
+                {!customReelSelected && (
+                  <label className="flex items-start gap-3 cursor-pointer group">
+                    <div className="relative flex-shrink-0 mt-0.5">
+                      <input
+                        type="checkbox"
+                        checked={agreedToTerms}
+                        onChange={(e) => setAgreedToTerms(e.target.checked)}
+                        className="sr-only"
+                      />
+                      <div className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-all ${
+                        agreedToTerms 
+                          ? "bg-emerald-600 border-emerald-600" 
+                          : "border-gray-500 group-hover:border-gray-400"
+                      }`}>
+                        {agreedToTerms && <Check className="w-3 h-3 text-white" />}
+                      </div>
+                    </div>
+                    <span className="text-xs text-gray-400 leading-relaxed">
+                      I understand that $100 is due now to book, and the remaining balance is due upon invoice after recording.
+                    </span>
+                  </label>
+                )}
+
+                <Button
+                  onClick={() => {
+                    if (customReelSelected) {
+                      handleCustomRequest();
+                    } else {
+                      window.open("https://calendly.com/echostudiosfl", "_blank");
+                    }
+                  }}
+                  disabled={!customReelSelected && !agreedToTerms}
+                  size="lg"
+                  className={`px-10 py-6 text-base font-bold tracking-widest uppercase rounded-full transition-all ${
+                    customReelSelected || agreedToTerms
+                      ? "bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white"
+                      : "bg-gray-700 text-gray-400 cursor-not-allowed opacity-60"
+                  }`}
+                >
+                  <Calendar className="w-5 h-5 mr-2" />
+                  {customReelSelected ? "Submit Custom Request" : "Pay $100 Deposit & Book"}
+                </Button>
+              </div>
             </div>
           </div>
 
