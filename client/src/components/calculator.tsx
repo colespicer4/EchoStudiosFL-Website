@@ -521,7 +521,10 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                 <div className="mb-4">
                   <h5 className="text-lg font-bold text-white">Pro</h5>
                   <p className="text-sm text-gray-400">Transitions & effects</p>
-                  <span className="text-xl font-bold text-emerald-500">$25/reel</span>
+                  <div className="flex items-baseline gap-2 flex-wrap">
+                    <span className="text-xl font-bold text-emerald-500">$25/reel</span>
+                    <span className="text-xs text-gray-500">($18/ea on Retainer)</span>
+                  </div>
                 </div>
                 <div className="flex items-center justify-center gap-4 pt-4 border-t border-white/10">
                   <button
@@ -541,6 +544,13 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                 {proReelCount > 0 && (
                   <div className="text-center mt-3">
                     <span className="text-emerald-500 font-bold">+${proReelCount * 25}</span>
+                  </div>
+                )}
+                {proReelCount > 3 && (
+                  <div className="mt-3 p-2 bg-emerald-600/10 border border-emerald-600/20 rounded-lg">
+                    <p className="text-xs text-emerald-400 text-center">
+                      Retainer members save ${(25 - 18) * proReelCount} on this order
+                    </p>
                   </div>
                 )}
               </div>
