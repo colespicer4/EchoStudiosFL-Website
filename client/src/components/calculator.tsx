@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Check, Mic, Film, Plus, Minus, X, Calendar, Phone, Mail, User, Play, Video, Rss, Scissors, HardDrive } from "lucide-react";
@@ -6,6 +6,15 @@ import { Check, Mic, Film, Plus, Minus, X, Calendar, Phone, Mail, User, Play, Vi
 import pricingClip1 from "@assets/pricing-clip-1_1769737100496.mp4";
 import pricingClip2 from "@assets/pricing-clip-2_1769737100496.mp4";
 import pricingClip3 from "@assets/pricing-clip-3_1769737100496.mp4";
+import pricingClip4 from "@assets/pricing-clip-4_1769970480332.mp4";
+import pricingClip5 from "@assets/pricing-clip-5_1769970480332.mp4";
+
+// Video sources array for dynamic pricing slider
+const pricingVideos = [pricingClip1, pricingClip2, pricingClip3, pricingClip4, pricingClip5];
+
+// Price range for video distribution
+const MIN_PRICE = 195;  // Minimum studio session
+const MAX_PRICE = 2000; // Typical high-end package
 
 // Simple SVG icons for distribution platforms
 const SpotifyIcon = () => (
@@ -124,6 +133,27 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
 
   const totalPrice = calculateTotal();
   const depositAmount = 100;
+
+  // Dynamic video index calculation based on total price
+  const getVideoIndex = (price: number): number => {
+    const clampedPrice = Math.max(MIN_PRICE, Math.min(price, MAX_PRICE));
+    const priceRange = MAX_PRICE - MIN_PRICE;
+    const segmentSize = priceRange / pricingVideos.length;
+    const index = Math.floor((clampedPrice - MIN_PRICE) / segmentSize);
+    return Math.min(index, pricingVideos.length - 1);
+  };
+
+  const currentVideoIndex = getVideoIndex(totalPrice);
+  const currentVideo = pricingVideos[currentVideoIndex];
+
+  // Preload all pricing videos
+  useEffect(() => {
+    pricingVideos.forEach((src) => {
+      const video = document.createElement('video');
+      video.preload = 'auto';
+      video.src = src;
+    });
+  }, []);
 
   const handleBookSession = () => {
     setShowBookingModal(true);
