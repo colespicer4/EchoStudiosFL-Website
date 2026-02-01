@@ -300,28 +300,15 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
               </div>
             </div>
 
-            {/* Raw Files Highlight Badge */}
-            <motion.div 
-              className="mt-4 p-4 border-2 border-[#39ff14] rounded-xl bg-[#39ff14]/10 flex items-center justify-center gap-3"
-              animate={{ 
-                boxShadow: [
-                  "0 0 0px rgba(57, 255, 20, 0)",
-                  "0 0 20px rgba(57, 255, 20, 0.4)",
-                  "0 0 0px rgba(57, 255, 20, 0)"
-                ]
-              }}
-              transition={{ 
-                duration: 2,
-                repeat: Infinity,
-                ease: "easeInOut"
-              }}
-            >
-              <HardDrive className="w-6 h-6 text-[#39ff14]" />
-              <span className="text-lg md:text-xl font-black text-[#39ff14] uppercase tracking-wider">
-                ALL RAW FILES INCLUDED FREE
+            {/* Raw Files Feature Badge */}
+            <div className="mt-4 flex items-center justify-center gap-2">
+              <div className="w-5 h-5 rounded-full bg-[#39ff14]/20 flex items-center justify-center">
+                <Check className="w-3 h-3 text-[#39ff14]" />
+              </div>
+              <span className="text-sm font-semibold text-[#39ff14] uppercase tracking-widest">
+                Raw File Delivery Included with Every Recording
               </span>
-              <Check className="w-6 h-6 text-[#39ff14]" />
-            </motion.div>
+            </div>
           </div>
 
           {/* Step 3: Add-ons */}
