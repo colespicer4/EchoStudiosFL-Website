@@ -46,14 +46,21 @@ export default function Navbar() {
         <div className="container mx-auto px-4 h-16 md:h-20 flex items-center justify-between">
           <Link 
             href="/"
-            className="flex flex-col items-start justify-center hover:opacity-80 transition-opacity"
+            className="flex items-center gap-2.5 hover:opacity-80 transition-opacity"
           >
-            <span className="font-black text-xl md:text-2xl uppercase tracking-tighter leading-none text-white">
-              ECHO STUDIOS
-            </span>
-            <span className="text-[10px] md:text-xs font-medium text-gray-400 uppercase tracking-[0.2em] leading-none mt-1">
-              BOCA RATON, FL
-            </span>
+            <img 
+              src="/nav-logo.png" 
+              alt="Echo Studios Logo" 
+              className="h-[35px] md:h-[45px] w-auto"
+            />
+            <div className="flex flex-col items-start justify-center">
+              <span className="font-black text-xl md:text-2xl uppercase tracking-tighter leading-none text-white">
+                ECHO STUDIOS
+              </span>
+              <span className="text-[10px] md:text-xs font-medium text-gray-400 uppercase tracking-[0.2em] leading-none mt-1">
+                BOCA RATON, FL
+              </span>
+            </div>
           </Link>
 
           <div className="hidden md:flex items-center gap-8">
