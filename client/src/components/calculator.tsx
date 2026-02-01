@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Check, Mic, Film, Plus, Minus, X, Calendar, Phone, Mail, User, Play, Video, Rss, Scissors } from "lucide-react";
+import { Check, Mic, Film, Plus, Minus, X, Calendar, Phone, Mail, User, Play, Video, Rss, Scissors, HardDrive } from "lucide-react";
 
 import pricingClip1 from "@assets/pricing-clip-1_1769737100496.mp4";
 import pricingClip2 from "@assets/pricing-clip-2_1769737100496.mp4";
@@ -299,6 +299,29 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                 <span className="text-2xl font-bold text-emerald-500">${calculateHourlyCost(studioHours)}</span>
               </div>
             </div>
+
+            {/* Raw Files Highlight Badge */}
+            <motion.div 
+              className="mt-4 p-4 border-2 border-[#39ff14] rounded-xl bg-[#39ff14]/10 flex items-center justify-center gap-3"
+              animate={{ 
+                boxShadow: [
+                  "0 0 0px rgba(57, 255, 20, 0)",
+                  "0 0 20px rgba(57, 255, 20, 0.4)",
+                  "0 0 0px rgba(57, 255, 20, 0)"
+                ]
+              }}
+              transition={{ 
+                duration: 2,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+            >
+              <HardDrive className="w-6 h-6 text-[#39ff14]" />
+              <span className="text-lg md:text-xl font-black text-[#39ff14] uppercase tracking-wider">
+                ALL RAW FILES INCLUDED FREE
+              </span>
+              <Check className="w-6 h-6 text-[#39ff14]" />
+            </motion.div>
           </div>
 
           {/* Step 3: Add-ons */}
