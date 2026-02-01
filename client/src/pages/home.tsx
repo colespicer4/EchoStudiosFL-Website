@@ -79,12 +79,16 @@ import reel4 from "@assets/web_4_1769230874083.mp4";
 import reel5 from "@assets/web5_1769230874084.mp4";
 import reel6 from "@assets/web_6_1769230874084.mp4";
 import reel7 from "@assets/web_7_1769281003708.mp4";
+const reel8 = "/w clip 1.mp4";
+const reel9 = "/w clip 2.mp4";
 
 const reels = [
   { id: 7, src: reel7, badge: "LEAD GEN", badgeColor: "bg-emerald-600" },
   { id: 1, src: reel1, badge: "VIRAL", badgeColor: "bg-emerald-600" },
+  { id: 8, src: reel8, badge: "VIRAL", badgeColor: "bg-emerald-600" },
   { id: 2, src: reel2, badge: "TRENDING", badgeColor: "bg-emerald-600" },
   { id: 3, src: reel3, badge: "VIRAL", badgeColor: "bg-emerald-600" },
+  { id: 9, src: reel9, badge: "TRENDING", badgeColor: "bg-emerald-600" },
   { id: 4, src: reel4, badge: "TRENDING", badgeColor: "bg-emerald-600" },
   { id: 5, src: reel5, badge: "VIRAL", badgeColor: "bg-emerald-600" },
   { id: 6, src: reel6, badge: "TRENDING", badgeColor: "bg-emerald-600" },
