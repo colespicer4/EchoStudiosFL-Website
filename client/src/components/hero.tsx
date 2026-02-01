@@ -24,7 +24,7 @@ export default function Hero() {
             loop
             muted
             playsInline
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover object-center"
             aria-label="Echo Studios podcast recording studio in Boca Raton FL"
             title="Professional Podcast Studio Equipment in Boca Raton"
           >
@@ -44,7 +44,7 @@ export default function Hero() {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="flex flex-col items-center"
           >
-            <h1 className="text-4xl md:text-6xl font-black text-white tracking-wide drop-shadow-lg mb-6 font-display leading-tight uppercase">
+            <h1 className="text-2xl sm:text-4xl md:text-6xl font-black text-white tracking-wide drop-shadow-lg mb-6 font-display leading-tight uppercase px-2">
               FULL-SERVICE PODCAST & CONTENT STUDIO
             </h1>
             

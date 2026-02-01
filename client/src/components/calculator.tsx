@@ -216,7 +216,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
             <h4 className="text-xs font-display font-semibold tracking-[0.2em] text-gray-400 uppercase">
               Step 1: Choose Session Type
             </h4>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <button
                 onClick={() => setSessionType("podcast")}
                 className={`p-6 border rounded-lg text-left transition-all flex items-center gap-4 ${
@@ -618,7 +618,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
           </div>
 
           {/* Sticky Footer - Totals */}
-          <div className="sticky bottom-0 bg-[#0a0a0a] border-t border-white/10 -mx-8 md:-mx-12 px-8 md:px-12 py-6 mt-12">
+          <div className="sticky bottom-0 bg-[#0a0a0a]/98 backdrop-blur-md border-t border-white/10 -mx-4 sm:-mx-8 md:-mx-12 px-4 sm:px-8 md:px-12 py-4 sm:py-6 mt-12 z-40">
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
               <div>
                 {customReelSelected ? (
@@ -656,11 +656,11 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
           </div>
 
           {/* Distributed To Section */}
-          <div className="mt-16 pt-12 border-t border-white/10">
+          <div className="mt-16 pt-12 border-t border-white/10 px-4 sm:px-0">
             <p className="text-center text-sm text-gray-400 mb-6">
               Distributed to all major audio platforms:
             </p>
-            <div className="flex items-center justify-center gap-8 md:gap-12">
+            <div className="flex items-center justify-center gap-4 sm:gap-8 md:gap-12 flex-wrap">
               <div className="flex flex-col items-center gap-2 text-gray-500 hover:text-[#1DB954] transition-colors cursor-pointer" title="Spotify">
                 <SpotifyIcon />
                 <span className="text-xs">Spotify</span>

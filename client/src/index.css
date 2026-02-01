@@ -145,3 +145,97 @@
 .animate-reels-marquee {
   animation: marquee 15s linear infinite;
 }
+
+/* Mobile Responsive Rules */
+@layer base {
+  /* Prevent horizontal overflow */
+  html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+  
+  /* Ensure all images and containers don't exceed viewport */
+  img, video, iframe, .container {
+    max-width: 100%;
+  }
+}
+
+/* Hero Video Mobile Optimization */
+@media (max-width: 768px) {
+  .hero-video {
+    object-fit: cover;
+    object-position: center center;
+  }
+  
+  /* Ensure hero text doesn't overlap video subject */
+  .hero-content {
+    padding-top: 25vh;
+  }
+  
+  /* Scale down hero heading on mobile */
+  .hero-heading {
+    font-size: 1.75rem;
+    line-height: 1.2;
+    padding: 0 1rem;
+  }
+}
+
+/* Calculator Mobile Stacking */
+@media (max-width: 768px) {
+  /* Ensure pricing columns stack vertically */
+  .pricing-grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  /* Session type buttons stack on very small screens */
+  .session-type-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  /* Make sticky footer more accessible on mobile */
+  .calculator-footer {
+    position: sticky;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1rem;
+    margin: 0 -1rem;
+    background: rgba(10, 10, 10, 0.98);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 40;
+  }
+  
+  /* Reel tier cards - single column on mobile */
+  .reel-tiers-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+/* General Mobile Padding */
+@media (max-width: 640px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  section {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  /* Ensure text never touches screen edges */
+  p, h1, h2, h3, h4, h5, h6, span, a {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+}
+
+/* Prevent content cropping in modals on mobile */
+@media (max-width: 768px) {
+  .modal-content {
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+}
