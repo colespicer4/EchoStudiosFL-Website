@@ -198,15 +198,6 @@ export default function Blog() {
                 );
               })}
             </div>
-
-            <div className="text-center mt-16">
-              <p className="text-gray-500 text-sm">
-                More articles coming soon. Want to be notified?
-              </p>
-              <Link href="/" className="inline-block mt-4 text-emerald-500 hover:text-emerald-400 font-medium transition-colors">
-                Book a session and join our newsletter
-              </Link>
-            </div>
           </div>
         </motion.section>
       </main>
