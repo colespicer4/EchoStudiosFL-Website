@@ -692,7 +692,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                     if (customReelSelected) {
                       handleCustomRequest();
                     } else {
-                      window.open("https://calendly.com/echostudiosfl", "_blank");
+                      window.open("https://calendly.com/echostudiosfl/studio-session-deposit", "_blank");
                     }
                   }}
                   disabled={!customReelSelected && !agreedToTerms}
@@ -817,7 +817,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
 
               <div className="space-y-4">
                 <a
-                  href="https://calendly.com"
+                  href="https://calendly.com/echostudiosfl/new-meeting"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block w-full p-4 border border-emerald-600 rounded-lg bg-emerald-600/10 text-center hover:bg-emerald-600/20 transition-colors"
@@ -825,7 +825,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                   <span className="text-white font-bold">Book 15-Min Strategy Call</span>
                 </a>
                 <a
-                  href="https://calendly.com"
+                  href="https://calendly.com/echostudiosfl/new-meeting"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block w-full p-4 border border-white/20 rounded-lg bg-white/5 text-center hover:bg-white/10 transition-colors"
