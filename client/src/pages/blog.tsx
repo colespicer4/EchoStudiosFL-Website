@@ -8,6 +8,106 @@ import SEOHead from "@/components/seo-head";
 
 const blogPosts = [
   {
+    id: 18,
+    slug: "/blog/podcast-clips-boca-raton-alzheimers",
+    title: "How Echo Studios Turns Podcasts into Viral Clips: Dr. Josh Helman",
+    excerpt: "Learn how we transform podcasts into scroll-stopping content. Dr. Josh Helman discusses Alzheimer's prevention on the Molding You Podcast.",
+    category: "Health & Wellness",
+    date: "Feb 2, 2026",
+    readTime: "5 min read",
+    image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&h=450&fit=crop"
+  },
+  {
+    id: 17,
+    slug: "/blog/legal-leader-kevin-sobel-podcast",
+    title: "From Intern to Legal Leader: Kevin Sobel's Blueprint",
+    excerpt: "A raw look at what it takes to grow from an intern to a legal leader. Why podcast clips matter for attorneys in Boca Raton.",
+    category: "Legal",
+    date: "Feb 2, 2026",
+    readTime: "5 min read",
+    image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800&h=450&fit=crop"
+  },
+  {
+    id: 16,
+    slug: "/blog/mindset-success-dakota-frazier",
+    title: "How Mindset Drives Success: Executive Coach Dakota Frazier",
+    excerpt: "Stop chasing the algorithm, start running toward the storm. Break down the psychology behind high-level achievement.",
+    category: "Business Coaching",
+    date: "Feb 2, 2026",
+    readTime: "5 min read",
+    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=450&fit=crop"
+  },
+  {
+    id: 15,
+    slug: "/blog/crash-queen-remote-law-firm-ai",
+    title: "The Crash Queen's Blueprint: Remote Teams, AI, and Dominating PI Law",
+    excerpt: "How to build a fully remote, tech-forward law firm. Jennifer Netska and Marya Ryan break down the future of legal practice.",
+    category: "Legal",
+    date: "Feb 2, 2026",
+    readTime: "5 min read",
+    image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800&h=450&fit=crop"
+  },
+  {
+    id: 14,
+    slug: "/blog/trial-lawyer-trucking-cases-boca-raton",
+    title: "The Trial Lawyer's Blueprint: How to Win Trucking Cases",
+    excerpt: "Securing multi-million-dollar results in catastrophic trucking cases. Ryan and Kali Wechsler share their strategies.",
+    category: "Legal",
+    date: "Feb 2, 2026",
+    readTime: "5 min read",
+    image: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&h=450&fit=crop"
+  },
+  {
+    id: 13,
+    slug: "/blog/sherwin-williams-design-future-color",
+    title: "Inside the Design Industry: Sherwin-Williams & The Future of Color",
+    excerpt: "Discover sustainability at scale, wellness paint technology, and how global color trends are set years in advance.",
+    category: "Design",
+    date: "Feb 2, 2026",
+    readTime: "5 min read",
+    image: "https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=800&h=450&fit=crop"
+  },
+  {
+    id: 12,
+    slug: "/blog/design-renovations-greenwashing-south-florida",
+    title: "The Truth About Design, Renovations, and Greenwashing in South Florida",
+    excerpt: "Caught between style and rising costs? Learn renovation reality, where to splurge vs save, and Florida outdoor truths.",
+    category: "Design",
+    date: "Feb 2, 2026",
+    readTime: "5 min read",
+    image: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&h=450&fit=crop"
+  },
+  {
+    id: 11,
+    slug: "/blog/med-spa-ideal-image-collapse",
+    title: "The Corporate Collapse: Why Ideal Image is Selling Off",
+    excerpt: "The med spa industry is shaking up. Learn why profit over patients leads to corporate failure.",
+    category: "Health & Beauty",
+    date: "Feb 2, 2026",
+    readTime: "5 min read",
+    image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&h=450&fit=crop"
+  },
+  {
+    id: 10,
+    slug: "/blog/ny-florida-migration-ai-real-estate",
+    title: "Why People Are Fleeing NY for Florida & How AI Sells Homes",
+    excerpt: "The migration from NY to Florida and why pre-qualification letters are dangerous in real estate.",
+    category: "Real Estate",
+    date: "Feb 2, 2026",
+    readTime: "5 min read",
+    image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&h=450&fit=crop"
+  },
+  {
+    id: 9,
+    slug: "/blog/litigator-fee-shifting-contracts",
+    title: "The Litigator's Blueprint: How Fee Shifting Turns a $30K Lawsuit Into a Nightmare",
+    excerpt: "Hidden risks in South Florida business contracts. Learn about fee shifting dangers and contract red flags.",
+    category: "Legal",
+    date: "Feb 2, 2026",
+    readTime: "5 min read",
+    image: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&h=450&fit=crop"
+  },
+  {
     id: 8,
     slug: "/blog/pro-podcast-audio-tips-boca-raton",
     title: "Pro Audio Secrets: Making Your Podcast Sound Like a Record",
