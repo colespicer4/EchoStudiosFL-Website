@@ -8,6 +8,16 @@ import SEOHead from "@/components/seo-head";
 
 const blogPosts = [
   {
+    id: 8,
+    slug: "/blog/pro-podcast-audio-tips-boca-raton",
+    title: "Pro Audio Secrets: Making Your Podcast Sound Like a Record",
+    excerpt: "Learn how to achieve studio-quality sound. From acoustic treatment to EQ, discover why your home studio sounds thin and how to fix it.",
+    category: "Audio Engineering",
+    date: "Feb 2, 2026",
+    readTime: "7 min read",
+    image: "/blog-audio-tips-1.jpg"
+  },
+  {
     id: 7,
     slug: "/blog/video-podcasting-tips-south-florida",
     title: "Video Podcasting 101: Growth Hacks for 2026",

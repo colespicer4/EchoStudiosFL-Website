@@ -8,6 +8,7 @@ import Home from "@/pages/home";
 import Work from "@/pages/work";
 import Blog from "@/pages/blog";
 import BlogVideoPodcasting from "@/pages/blog-video-podcasting";
+import BlogAudioTips from "@/pages/blog-audio-tips";
 
 function Router() {
   return (
@@ -16,6 +17,7 @@ function Router() {
       <Route path="/work" component={Work} />
       <Route path="/blog" component={Blog} />
       <Route path="/blog/video-podcasting-tips-south-florida" component={BlogVideoPodcasting} />
+      <Route path="/blog/pro-podcast-audio-tips-boca-raton" component={BlogAudioTips} />
       <Route component={NotFound} />
     </Switch>
   );
