@@ -1,7 +1,12 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Check, Mic, Film, Plus, Minus, X, Calendar, Phone, Mail, User, Play, Video, Rss, Scissors, HardDrive } from "lucide-react";
+import { Check, Mic, Film, Plus, Minus, X, Calendar, Phone, Mail, User, Play, Video, Rss, Scissors, HardDrive, Loader2 } from "lucide-react";
+import emailjs from "@emailjs/browser";
+
+const EMAIL_SERVICE_ID = "service_g7ilun9";
+const QUOTE_TEMPLATE_ID = "template_bv2shh7";
+const EMAIL_PUBLIC_KEY = "_6YZqkZ7FfbtMwD4G";
 
 import pricingClip1 from "@assets/pricing-clip-1_1769737100496.mp4";
 import pricingClip2 from "@assets/pricing-clip-2_1769737100496.mp4";
@@ -76,6 +81,9 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
   // Booking form
   const [formData, setFormData] = useState({ name: "", email: "", phone: "" });
   const [agreedToTerms, setAgreedToTerms] = useState(false);
+  const [clientName, setClientName] = useState("");
+  const [clientEmail, setClientEmail] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Calculate hourly cost with progressive discount
   const calculateHourlyCost = (hours: number): number => {
@@ -663,6 +671,36 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
               </div>
               
               <div className="flex flex-col gap-4">
+                {/* Name and Email Inputs */}
+                {!customReelSelected && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="relative">
+                      <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+                      <input
+                        type="text"
+                        id="client-name"
+                        value={clientName}
+                        onChange={(e) => setClientName(e.target.value)}
+                        placeholder="Your Name"
+                        required
+                        className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
+                      />
+                    </div>
+                    <div className="relative">
+                      <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+                      <input
+                        type="email"
+                        id="client-email"
+                        value={clientEmail}
+                        onChange={(e) => setClientEmail(e.target.value)}
+                        placeholder="Your Email"
+                        required
+                        className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
+                      />
+                    </div>
+                  </div>
+                )}
+
                 {/* Terms Agreement Checkbox */}
                 {!customReelSelected && (
                   <label className="flex items-start gap-3 cursor-pointer group">
@@ -688,23 +726,60 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                 )}
 
                 <Button
-                  onClick={() => {
+                  onClick={async () => {
                     if (customReelSelected) {
                       handleCustomRequest();
                     } else {
-                      window.open("https://calendly.com/echostudiosfl/studio-session-deposit", "_blank");
+                      if (!clientName.trim() || !clientEmail.trim()) {
+                        alert("Please enter your name and email to book.");
+                        return;
+                      }
+                      
+                      setIsSubmitting(true);
+                      
+                      const totalReels = basicReelCount + proReelCount + premiumReelCount;
+                      const reelDetails = [];
+                      if (basicReelCount > 0) reelDetails.push(`${basicReelCount} Basic`);
+                      if (proReelCount > 0) reelDetails.push(`${proReelCount} Pro`);
+                      if (premiumReelCount > 0) reelDetails.push(`${premiumReelCount} Premium`);
+                      const packageDetails = `Session: ${sessionType === 'podcast' ? 'Podcast' : 'Content Batching'}, Hours: ${studioHours}, Edited Episodes: ${episodeCount}, Reels: ${totalReels > 0 ? reelDetails.join(', ') : 'None'}${teleprompter ? ', Teleprompter' : ''}${cinematicTrailer ? ', Cinematic Trailer' : ''}${fullRecordingDelivery ? ', Full Recording Delivery' : ''}`;
+                      
+                      const templateParams = {
+                        user_name: clientName,
+                        user_email: clientEmail,
+                        package_details: packageDetails,
+                        total_price: `$${calculateTotal().toLocaleString()}`
+                      };
+                      
+                      try {
+                        await emailjs.send(EMAIL_SERVICE_ID, QUOTE_TEMPLATE_ID, templateParams, EMAIL_PUBLIC_KEY);
+                        window.location.href = "https://calendly.com/echostudiosfl/studio-session-deposit";
+                      } catch (error) {
+                        console.error("Email failed:", error);
+                        alert("There was an issue. Please try again or call us directly.");
+                        setIsSubmitting(false);
+                      }
                     }
                   }}
-                  disabled={!customReelSelected && !agreedToTerms}
+                  disabled={(!customReelSelected && (!agreedToTerms || !clientName.trim() || !clientEmail.trim())) || isSubmitting}
                   size="lg"
                   className={`px-10 py-6 text-base font-bold tracking-widest uppercase rounded-full transition-all ${
-                    customReelSelected || agreedToTerms
+                    (customReelSelected || (agreedToTerms && clientName.trim() && clientEmail.trim())) && !isSubmitting
                       ? "bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white"
                       : "bg-gray-700 text-gray-400 cursor-not-allowed opacity-60"
                   }`}
                 >
-                  <Calendar className="w-5 h-5 mr-2" />
-                  {customReelSelected ? "Submit Custom Request" : "Book This Session"}
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+                      Processing...
+                    </>
+                  ) : (
+                    <>
+                      <Calendar className="w-5 h-5 mr-2" />
+                      {customReelSelected ? "Submit Custom Request" : "Book This Session"}
+                    </>
+                  )}
                 </Button>
               </div>
             </div>
