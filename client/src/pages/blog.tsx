@@ -8,7 +8,18 @@ import SEOHead from "@/components/seo-head";
 
 const blogPosts = [
   {
+    id: 7,
+    slug: "/blog/video-podcasting-tips-south-florida",
+    title: "Video Podcasting 101: Growth Hacks for 2026",
+    excerpt: "Master video podcasting with pro tips on lighting, gear, and strategy. Stop being heard and start being seen with our ultimate guide.",
+    category: "Video Production",
+    date: "Feb 2, 2026",
+    readTime: "8 min read",
+    image: "/blog-video-podcasting-1.png"
+  },
+  {
     id: 1,
+    slug: null,
     title: "5 Tips for Your First Podcast Recording Session",
     excerpt: "Nervous about your first time in the studio? Here's how to prepare, what to expect, and how to sound like a pro from day one.",
     category: "Tips & Tricks",
@@ -18,6 +29,7 @@ const blogPosts = [
   },
   {
     id: 2,
+    slug: null,
     title: "Why Short-Form Video is Dominating Social Media in 2026",
     excerpt: "From TikTok to Reels to Shorts—understanding why vertical video gets 3x more engagement and how to leverage it for your brand.",
     category: "Industry Insights",
@@ -27,6 +39,7 @@ const blogPosts = [
   },
   {
     id: 3,
+    slug: null,
     title: "The Equipment Behind Echo Studios: A Behind-the-Scenes Look",
     excerpt: "Ever wondered what makes our studio sound and look so good? Take a peek at the Sony 4K cameras, Shure mics, and pro lighting we use.",
     category: "Behind the Scenes",
@@ -36,6 +49,7 @@ const blogPosts = [
   },
   {
     id: 4,
+    slug: null,
     title: "How to Repurpose One Recording Into 30 Pieces of Content",
     excerpt: "Stop creating content from scratch every day. Learn our content multiplication framework that turns one session into a month of posts.",
     category: "Content Strategy",
@@ -45,6 +59,7 @@ const blogPosts = [
   },
   {
     id: 5,
+    slug: null,
     title: "Podcast vs. YouTube: Which Platform Should You Focus On?",
     excerpt: "Both platforms have pros and cons. Here's how to decide where to invest your time based on your goals, audience, and resources.",
     category: "Platform Strategy",
@@ -54,6 +69,7 @@ const blogPosts = [
   },
   {
     id: 6,
+    slug: null,
     title: "Client Spotlight: How Brand X Grew to 100K Followers",
     excerpt: "A deep dive into how one of our clients used consistent studio sessions and viral edits to build a massive audience in just 6 months.",
     category: "Case Study",
@@ -98,52 +114,74 @@ export default function Blog() {
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {blogPosts.map((post, index) => (
-                <motion.article
-                  key={post.id}
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.1, duration: 0.5 }}
-                  className="group bg-white/[0.02] border border-white/10 rounded-2xl overflow-hidden hover:border-emerald-500/30 transition-all duration-300"
-                >
-                  <div className="aspect-video overflow-hidden">
-                    <img 
-                      src={post.image} 
-                      alt={post.title}
-                      loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="p-6">
-                    <div className="flex items-center gap-4 mb-4">
-                      <span className="px-3 py-1 bg-emerald-600/20 text-emerald-400 text-xs font-semibold rounded-full">
-                        {post.category}
-                      </span>
+              {blogPosts.map((post, index) => {
+                const CardContent = (
+                  <>
+                    <div className="aspect-video overflow-hidden">
+                      <img 
+                        src={post.image} 
+                        alt={post.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
                     </div>
-                    <h2 className="text-xl font-bold text-white mb-3 group-hover:text-emerald-400 transition-colors">
-                      {post.title}
-                    </h2>
-                    <p className="text-gray-400 text-sm mb-4 line-clamp-2">
-                      {post.excerpt}
-                    </p>
-                    <div className="flex items-center justify-between text-gray-500 text-xs">
-                      <div className="flex items-center gap-4">
-                        <span className="flex items-center gap-1">
-                          <Calendar className="w-3 h-3" />
-                          {post.date}
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <Clock className="w-3 h-3" />
-                          {post.readTime}
+                    <div className="p-6">
+                      <div className="flex items-center gap-4 mb-4">
+                        <span className="px-3 py-1 bg-emerald-600/20 text-emerald-400 text-xs font-semibold rounded-full">
+                          {post.category}
                         </span>
                       </div>
-                      <span className="flex items-center gap-1 text-emerald-500 group-hover:gap-2 transition-all">
-                        Read <ArrowRight className="w-3 h-3" />
-                      </span>
+                      <h2 className="text-xl font-bold text-white mb-3 group-hover:text-emerald-400 transition-colors">
+                        {post.title}
+                      </h2>
+                      <p className="text-gray-400 text-sm mb-4 line-clamp-2">
+                        {post.excerpt}
+                      </p>
+                      <div className="flex items-center justify-between text-gray-500 text-xs">
+                        <div className="flex items-center gap-4">
+                          <span className="flex items-center gap-1">
+                            <Calendar className="w-3 h-3" />
+                            {post.date}
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <Clock className="w-3 h-3" />
+                            {post.readTime}
+                          </span>
+                        </div>
+                        <span className="flex items-center gap-1 text-emerald-500 group-hover:gap-2 transition-all">
+                          Read <ArrowRight className="w-3 h-3" />
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                </motion.article>
-              ))}
+                  </>
+                );
+
+                return post.slug ? (
+                  <motion.div
+                    key={post.id}
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.1, duration: 0.5 }}
+                  >
+                    <Link 
+                      href={post.slug}
+                      className="block group bg-white/[0.02] border border-white/10 rounded-2xl overflow-hidden hover:border-emerald-500/30 transition-all duration-300 cursor-pointer"
+                    >
+                      {CardContent}
+                    </Link>
+                  </motion.div>
+                ) : (
+                  <motion.article
+                    key={post.id}
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.1, duration: 0.5 }}
+                    className="group bg-white/[0.02] border border-white/10 rounded-2xl overflow-hidden hover:border-emerald-500/30 transition-all duration-300"
+                  >
+                    {CardContent}
+                  </motion.article>
+                );
+              })}
             </div>
 
             <div className="text-center mt-16">
