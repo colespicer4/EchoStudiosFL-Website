@@ -704,7 +704,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                   }`}
                 >
                   <Calendar className="w-5 h-5 mr-2" />
-                  {customReelSelected ? "Submit Custom Request" : "Pay $100 Deposit & Book"}
+                  {customReelSelected ? "Submit Custom Request" : "Book This Session"}
                 </Button>
               </div>
             </div>
