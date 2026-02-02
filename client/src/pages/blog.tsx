@@ -27,6 +27,10 @@ const blogPosts = [
     readTime: "8 min read",
     image: "/blog-video-podcasting-1.png"
   },
+];
+
+/* PLACEHOLDER POSTS - Hidden from display, kept as templates for future content
+const placeholderPosts = [
   {
     id: 1,
     slug: null,
@@ -88,6 +92,7 @@ const blogPosts = [
     image: "https://images.unsplash.com/photo-1556761175-b413da4baf72?w=800&h=450&fit=crop"
   }
 ];
+/* END OF PLACEHOLDER POSTS */
 
 export default function Blog() {
   // Force scroll to top on page load
