@@ -830,7 +830,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                   rel="noopener noreferrer"
                   className="block w-full p-4 border border-white/20 rounded-lg bg-white/5 text-center hover:bg-white/10 transition-colors"
                 >
-                  <span className="text-white font-bold">Book Studio Tour</span>
+                  <span className="text-white font-bold">Book Studio Tour (In-Person)</span>
                 </a>
               </div>
             </motion.div>
