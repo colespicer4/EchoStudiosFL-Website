@@ -495,7 +495,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                     muted 
                     playsInline 
                     className="w-full h-full object-cover"
-                    ref={(el) => { if (el) el.playbackRate = 1.25; }}
+                    ref={(el) => { if (el) el.playbackRate = 1.5; }}
                   >
                     <source src={pricingClip1} type="video/mp4" />
                   </video>
@@ -547,7 +547,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                     muted 
                     playsInline 
                     className="w-full h-full object-cover"
-                    ref={(el) => { if (el) el.playbackRate = 1.25; }}
+                    ref={(el) => { if (el) el.playbackRate = 1.5; }}
                   >
                     <source src={pricingClip2} type="video/mp4" />
                   </video>
@@ -609,7 +609,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                     muted 
                     playsInline 
                     className="w-full h-full object-cover"
-                    ref={(el) => { if (el) el.playbackRate = 1.25; }}
+                    ref={(el) => { if (el) el.playbackRate = 1.5; }}
                   >
                     <source src={pricingClip3} type="video/mp4" />
                   </video>
