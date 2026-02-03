@@ -489,7 +489,14 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                   </div>
                 )}
                 <div className="aspect-[9/16] rounded-lg mb-4 overflow-hidden border border-white/10">
-                  <video autoPlay loop muted playsInline className="w-full h-full object-cover">
+                  <video 
+                    autoPlay 
+                    loop 
+                    muted 
+                    playsInline 
+                    className="w-full h-full object-cover"
+                    ref={(el) => { if (el) el.playbackRate = 1.25; }}
+                  >
                     <source src={pricingClip1} type="video/mp4" />
                   </video>
                 </div>
@@ -534,7 +541,14 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                   </div>
                 )}
                 <div className="aspect-[9/16] rounded-lg mb-4 overflow-hidden border border-white/10">
-                  <video autoPlay loop muted playsInline className="w-full h-full object-cover">
+                  <video 
+                    autoPlay 
+                    loop 
+                    muted 
+                    playsInline 
+                    className="w-full h-full object-cover"
+                    ref={(el) => { if (el) el.playbackRate = 1.25; }}
+                  >
                     <source src={pricingClip2} type="video/mp4" />
                   </video>
                 </div>
@@ -589,7 +603,14 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                   </div>
                 )}
                 <div className="aspect-[9/16] rounded-lg mb-4 overflow-hidden border border-white/10">
-                  <video autoPlay loop muted playsInline className="w-full h-full object-cover">
+                  <video 
+                    autoPlay 
+                    loop 
+                    muted 
+                    playsInline 
+                    className="w-full h-full object-cover"
+                    ref={(el) => { if (el) el.playbackRate = 1.25; }}
+                  >
                     <source src={pricingClip3} type="video/mp4" />
                   </video>
                 </div>
