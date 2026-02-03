@@ -2,7 +2,6 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "lucide-react";
 import heroVideoDesktop from "@assets/Colson_Echo_Website_V2_(1)_1769749923395.mp4";
-import heroVideoMobile from "@assets/hero-mobile.mp4";
 
 export default function Hero() {
   const scrollToCalculator = () => {
@@ -34,21 +33,14 @@ export default function Hero() {
           </video>
         </div>
 
-        {/* Background Video - Mobile (hidden on desktop) */}
-        <div className="absolute inset-0 z-0 block md:hidden">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-full object-cover object-center"
-            aria-label="Echo Studios podcast recording studio in Boca Raton FL - Mobile"
-            title="Professional Podcast Studio Equipment in Boca Raton"
-          >
-            <source src={heroVideoMobile} type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-        </div>
+        {/* Background Image - Mobile (no video for performance) */}
+        <div 
+          className="absolute inset-0 z-0 block md:hidden bg-cover bg-center"
+          style={{
+            backgroundImage: `linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=800&q=80')`,
+          }}
+          aria-label="Echo Studios podcast recording studio in Boca Raton FL - Mobile"
+        />
 
         {/* Dark Overlay - 60% opacity for better text readability */}
         <div className="absolute inset-0 bg-black/60 z-10" />
