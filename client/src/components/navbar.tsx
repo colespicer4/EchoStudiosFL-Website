@@ -6,9 +6,10 @@ import { Link, useLocation } from "wouter";
 
 const navLinks = [
   { label: "Home", href: "/" },
-  { label: "Work", href: "/work" },
+  { label: "Studio", href: "/#studio", isAnchor: true },
   { label: "Pricing", href: "/#calculator", isAnchor: true },
   { label: "Remote Editing", href: "/#remote-editing", isAnchor: true },
+  { label: "Work", href: "/work" },
   { label: "Blog", href: "/blog" },
 ];
 

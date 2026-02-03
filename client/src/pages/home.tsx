@@ -229,7 +229,7 @@ export default function Home() {
       </section>
 
       {/* Studio Specs Section - Bento Grid */}
-      <section className="py-24 bg-[#111] border-y border-white/5" aria-labelledby="studio-specs-heading">
+      <section id="studio" className="py-24 bg-[#111] border-y border-white/5" aria-labelledby="studio-specs-heading">
         <div className="container mx-auto px-4">
           <h2 id="studio-specs-heading" className="text-xs font-display font-semibold tracking-[0.5em] text-emerald-500 uppercase mb-12 text-center">
             THE STUDIO
