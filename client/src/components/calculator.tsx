@@ -4,6 +4,13 @@ import { Button } from "@/components/ui/button";
 import { Check, Mic, Film, Plus, Minus, X, Calendar, Phone, Mail, User, Play, Video, Rss, Scissors, HardDrive, Loader2 } from "lucide-react";
 import emailjs from "@emailjs/browser";
 
+// Declare global gtag_report_conversion function for TypeScript
+declare global {
+  interface Window {
+    gtag_report_conversion?: (url: string) => boolean;
+  }
+}
+
 const EMAIL_SERVICE_ID = "service_g7ilun9";
 const QUOTE_TEMPLATE_ID = "template_bv2shh7";
 const EMAIL_PUBLIC_KEY = "_6YZqkZ7FfbtMwD4G";
@@ -774,7 +781,12 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                       
                       try {
                         await emailjs.send(EMAIL_SERVICE_ID, QUOTE_TEMPLATE_ID, templateParams, EMAIL_PUBLIC_KEY);
-                        window.location.href = "https://calendly.com/echostudiosfl/studio-session-deposit";
+                        // Fire Google Ads conversion before redirect
+                        if (typeof window.gtag_report_conversion === 'function') {
+                          window.gtag_report_conversion("https://calendly.com/echostudiosfl/studio-session-deposit");
+                        } else {
+                          window.location.href = "https://calendly.com/echostudiosfl/studio-session-deposit";
+                        }
                       } catch (error) {
                         console.error("Email failed:", error);
                         alert("There was an issue. Please try again or call us directly.");
