@@ -1,6 +1,12 @@
 import { Instagram, Linkedin } from "lucide-react";
 import storefront from "@assets/new-storefront_1769375793174.png";
 
+declare global {
+  interface Window {
+    report_call?: (url: string) => boolean;
+  }
+}
+
 function TikTokIcon({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="currentColor">
@@ -22,6 +28,11 @@ export default function Footer() {
             <div className="space-y-4">
               <a 
                 href="tel:5616742771" 
+                onClick={() => {
+                  if (typeof window.report_call === 'function') {
+                    window.report_call("tel:5616742771");
+                  }
+                }}
                 className="block text-lg text-gray-300 hover:text-white transition-colors"
               >
                 561-674-2771

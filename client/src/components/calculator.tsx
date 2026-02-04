@@ -4,10 +4,12 @@ import { Button } from "@/components/ui/button";
 import { Check, Mic, Film, Plus, Minus, X, Calendar, Phone, Mail, User, Play, Video, Rss, Scissors, HardDrive, Loader2 } from "lucide-react";
 import emailjs from "@emailjs/browser";
 
-// Declare global gtag_report_conversion function for TypeScript
+// Declare global tracking functions for TypeScript
 declare global {
   interface Window {
     gtag_report_conversion?: (url: string) => boolean;
+    report_booking?: (url: string) => boolean;
+    report_call?: (url: string) => boolean;
   }
 }
 

@@ -4,6 +4,12 @@ import { Button } from "@/components/ui/button";
 import { Calendar, Menu, X } from "lucide-react";
 import { Link, useLocation } from "wouter";
 
+declare global {
+  interface Window {
+    report_call?: (url: string) => boolean;
+  }
+}
+
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "Studio", href: "/#studio", isAnchor: true },
@@ -93,6 +99,11 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             <a 
               href="tel:5616742771" 
+              onClick={() => {
+                if (typeof window.report_call === 'function') {
+                  window.report_call("tel:5616742771");
+                }
+              }}
               className="mr-3 flex items-center justify-center px-4 py-2 rounded-full border border-white/30 text-white hover:bg-white hover:text-black transition-all text-sm font-bold uppercase tracking-wide"
             >
               <span className="md:hidden text-lg">📞</span>

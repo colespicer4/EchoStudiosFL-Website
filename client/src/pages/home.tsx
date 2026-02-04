@@ -2,6 +2,12 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Camera, Mic, Users, Monitor, Globe, Car, Layers } from "lucide-react";
 import SEOHead from "@/components/seo-head";
+
+declare global {
+  interface Window {
+    report_call?: (url: string) => boolean;
+  }
+}
 import {
   Accordion,
   AccordionContent,
@@ -350,6 +356,11 @@ export default function Home() {
             </a>
             <a
               href="tel:+15616742771"
+              onClick={() => {
+                if (typeof window.report_call === 'function') {
+                  window.report_call("tel:+15616742771");
+                }
+              }}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#111] border border-white/20 rounded-full text-white font-bold hover:bg-emerald-600 hover:border-emerald-600 transition-all"
             >
               <span className="text-xl">📞</span>
@@ -394,7 +405,15 @@ export default function Home() {
       <div className="fixed bottom-0 left-0 w-full z-[9999] p-4 bg-black/95 backdrop-blur-xl border-t border-white/10 flex flex-col gap-3 md:hidden">
         
         {/* BUTTON 1: CALL (White) */}
-        <a href="tel:5616742771" className="w-full bg-white text-green-900 font-black uppercase tracking-wider py-3 rounded-full text-center shadow-lg active:scale-95 transition-transform">
+        <a 
+          href="tel:5616742771" 
+          onClick={() => {
+            if (typeof window.report_call === 'function') {
+              window.report_call("tel:5616742771");
+            }
+          }}
+          className="w-full bg-white text-green-900 font-black uppercase tracking-wider py-3 rounded-full text-center shadow-lg active:scale-95 transition-transform"
+        >
           Call Studio
         </a>
 
