@@ -928,6 +928,11 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                   href="https://calendly.com/echostudiosfl/new-meeting"
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => {
+                    if (typeof window.gtag_report_conversion === 'function') {
+                      window.gtag_report_conversion("https://calendly.com/echostudiosfl/new-meeting");
+                    }
+                  }}
                   className="block w-full p-4 border border-emerald-600 rounded-lg bg-emerald-600/10 text-center hover:bg-emerald-600/20 transition-colors"
                 >
                   <span className="text-white font-bold">Book 15-Min Strategy Call</span>
@@ -936,6 +941,11 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                   href="https://calendly.com/echostudiosfl/new-meeting"
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => {
+                    if (typeof window.gtag_report_conversion === 'function') {
+                      window.gtag_report_conversion("https://calendly.com/echostudiosfl/new-meeting");
+                    }
+                  }}
                   className="block w-full p-4 border border-white/20 rounded-lg bg-white/5 text-center hover:bg-white/10 transition-colors"
                 >
                   <span className="text-white font-bold">Book Studio Tour (In-Person)</span>
