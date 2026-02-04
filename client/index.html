@@ -12,21 +12,21 @@
     
     <!-- Google Ads Conversion Event Snippets -->
     <script>
-      // Function 1: Tracks "Book Now" clicks (Worth $65)
+      // 1. Track Bookings (Worth $150 Profit)
       function report_booking(url) {
         var callback = function () {
           if (typeof(url) != 'undefined') { window.location = url; }
         };
         gtag('event', 'conversion', {
             'send_to': 'AW-16856223666/OfCbCJuj0vIbELKf1uU-',
-            'value': 65.0,
+            'value': 150.0,
             'currency': 'USD',
             'event_callback': callback
         });
         return false;
       }
 
-      // Function 2: Tracks "Phone Number" clicks (Worth $20)
+      // 2. Track Phone Calls (Worth $20 Lead Value)
       function report_call(url) {
         var callback = function () {
           if (typeof(url) != 'undefined') { window.location = url; }
