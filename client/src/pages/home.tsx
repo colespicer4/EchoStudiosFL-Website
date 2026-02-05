@@ -197,7 +197,8 @@ export default function Home() {
       </div>
       
       {/* Viral Vault Section - Infinite Marquee */}
-      <section className="py-24 bg-background" aria-labelledby="recent-wins-heading">
+      <section id="services" className="py-24 bg-background" aria-labelledby="recent-wins-heading">
+        <div id="portfolio"></div>
         <div className="container mx-auto px-4 mb-12">
           <h2 id="recent-wins-heading" className="text-4xl md:text-5xl font-extrabold text-white text-center mb-4 font-display tracking-tight">
             Your Content, Edited Like You See Online
@@ -263,8 +264,8 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Studio Tour Marquee */}
-        <div className="overflow-hidden group mt-12">
+        {/* Studio Tour Marquee / Gallery */}
+        <div id="gallery" className="overflow-hidden group mt-12">
           <div className="flex gap-6 animate-studio-marquee group-hover:[animation-play-state:paused]">
             {[...studioMedia, ...studioMedia].map((media, index) => (
               <div
@@ -296,7 +297,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Calculator Section */}
+      {/* Calculator/Pricing/Booking Section */}
+      <div id="pricing" className="scroll-mt-20"></div>
+      <div id="booking" className="scroll-mt-20"></div>
       <div id="calculator" className="min-h-screen flex flex-col items-center justify-center bg-background border-t border-white/5 px-4 py-24">
         <div className="max-w-5xl w-full">
           <div className="text-center space-y-4 mb-16">
