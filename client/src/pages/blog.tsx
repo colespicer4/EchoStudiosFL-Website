@@ -6,6 +6,13 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import SEOHead from "@/components/seo-head";
 
+const getYouTubeThumbnail = (youtubeId: string | undefined, fallbackImage: string): string => {
+  if (youtubeId) {
+    return `https://img.youtube.com/vi/${youtubeId}/maxresdefault.jpg`;
+  }
+  return fallbackImage;
+};
+
 const blogPosts = [
   {
     id: 18,
@@ -15,6 +22,7 @@ const blogPosts = [
     category: "Health & Wellness",
     date: "Feb 2, 2026",
     readTime: "5 min read",
+    youtubeId: "Op7Er8P8YXk",
     image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&h=450&fit=crop"
   },
   {
@@ -25,6 +33,7 @@ const blogPosts = [
     category: "Legal",
     date: "Feb 2, 2026",
     readTime: "5 min read",
+    youtubeId: "AfBIZWFAxQY",
     image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800&h=450&fit=crop"
   },
   {
@@ -35,6 +44,7 @@ const blogPosts = [
     category: "Business Coaching",
     date: "Feb 2, 2026",
     readTime: "5 min read",
+    youtubeId: "qDgvl7GVBCg",
     image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=450&fit=crop"
   },
   {
@@ -45,6 +55,7 @@ const blogPosts = [
     category: "Legal",
     date: "Feb 2, 2026",
     readTime: "5 min read",
+    youtubeId: "inw_J9DJ5UU",
     image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800&h=450&fit=crop"
   },
   {
@@ -55,6 +66,7 @@ const blogPosts = [
     category: "Legal",
     date: "Feb 2, 2026",
     readTime: "5 min read",
+    youtubeId: undefined,
     image: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&h=450&fit=crop"
   },
   {
@@ -65,6 +77,7 @@ const blogPosts = [
     category: "Design",
     date: "Feb 2, 2026",
     readTime: "5 min read",
+    youtubeId: "vP4EZTFlq3I",
     image: "https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=800&h=450&fit=crop"
   },
   {
@@ -75,6 +88,7 @@ const blogPosts = [
     category: "Design",
     date: "Feb 2, 2026",
     readTime: "5 min read",
+    youtubeId: "OrDzlKBNmpk",
     image: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&h=450&fit=crop"
   },
   {
@@ -85,6 +99,7 @@ const blogPosts = [
     category: "Health & Beauty",
     date: "Feb 2, 2026",
     readTime: "5 min read",
+    youtubeId: "6pSpkCgK8Rs",
     image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&h=450&fit=crop"
   },
   {
@@ -95,6 +110,7 @@ const blogPosts = [
     category: "Real Estate",
     date: "Feb 2, 2026",
     readTime: "5 min read",
+    youtubeId: "fNLr7qi6A1w",
     image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&h=450&fit=crop"
   },
   {
@@ -105,6 +121,7 @@ const blogPosts = [
     category: "Legal",
     date: "Feb 2, 2026",
     readTime: "5 min read",
+    youtubeId: "inw_J9DJ5UU",
     image: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&h=450&fit=crop"
   },
   {
@@ -115,6 +132,7 @@ const blogPosts = [
     category: "Audio Engineering",
     date: "Feb 2, 2026",
     readTime: "7 min read",
+    youtubeId: undefined,
     image: "/blog-audio-tips-1.jpg"
   },
   {
@@ -125,6 +143,7 @@ const blogPosts = [
     category: "Video Production",
     date: "Feb 2, 2026",
     readTime: "8 min read",
+    youtubeId: undefined,
     image: "/blog-video-podcasting-1.png"
   },
 ];
@@ -234,7 +253,7 @@ export default function Blog() {
                   <>
                     <div className="aspect-video overflow-hidden">
                       <img 
-                        src={post.image} 
+                        src={getYouTubeThumbnail(post.youtubeId, post.image)} 
                         alt={post.title}
                         loading="lazy"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
