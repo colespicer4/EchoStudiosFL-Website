@@ -77,6 +77,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
   const [episodeCount, setEpisodeCount] = useState(0);
   const [cinematicTrailer, setCinematicTrailer] = useState(false);
   const [showTrailerModal, setShowTrailerModal] = useState(false);
+  const [showTrailerInfo, setShowTrailerInfo] = useState(false);
   const [virtualGuest, setVirtualGuest] = useState(false);
   const [showVirtualGuestInfo, setShowVirtualGuestInfo] = useState(false);
   
@@ -126,7 +127,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
     if (sessionType === "podcast") {
       if (teleprompter) total += 25;
       total += calculateEditingCost(episodeCount);
-      if (cinematicTrailer) total += 50;
+      if (cinematicTrailer) total += 35;
       if (virtualGuest) total += 25;
     } else {
       // Content Batching mode
@@ -397,7 +398,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                     )}
                   </div>
 
-                  {/* Cinematic Trailer */}
+                  {/* Cinematic Teaser Trailer */}
                   <div className={`p-4 border rounded-lg transition-all ${
                     cinematicTrailer
                       ? "border-emerald-600 bg-emerald-600/10"
@@ -414,7 +415,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                           {cinematicTrailer && <Check className="w-4 h-4 text-white" />}
                         </div>
                         <div className="text-left">
-                          <span className="text-white font-medium">Add Cinematic Trailer / Intro</span>
+                          <span className="text-white font-medium">Cinematic Teaser Trailer (Vertical)</span>
                           <span
                             onClick={(e) => {
                               e.stopPropagation();
@@ -424,13 +425,32 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                           >
                             (See Example)
                           </span>
+                          <span
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setShowTrailerInfo(!showTrailerInfo);
+                            }}
+                            className="ml-2 inline-flex items-center gap-1 text-emerald-500 text-xs hover:text-emerald-400 cursor-pointer"
+                          >
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-3.5 h-3.5">
+                              <path fillRule="evenodd" d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM8.94 6.94a.75.75 0 1 1-1.061-1.061 3 3 0 1 1 2.871 5.026v.345a.75.75 0 0 1-1.5 0v-.5c0-.72.57-1.172 1.081-1.287A1.5 1.5 0 1 0 8.94 6.94ZM10 15a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" clipRule="evenodd" />
+                            </svg>
+                            More Info
+                          </span>
                         </div>
                       </div>
-                      <span className={cinematicTrailer ? "text-emerald-500 font-bold" : "text-gray-400"}>+$50</span>
+                      <span className={cinematicTrailer ? "text-emerald-500 font-bold" : "text-gray-400"}>+$35</span>
                     </button>
                     <p className="text-xs text-gray-400 mt-3 ml-9">
-                      Perfect for engaging your audience immediately. Use this as your professional episode intro, or post it separately as a high-energy teaser to announce your drop on social media.
+                      A high-energy 30-60 second highlight reel edited to music. Perfect for promoting your episode on Instagram & TikTok.
                     </p>
+                    {showTrailerInfo && (
+                      <div className="mt-3 ml-9 p-3 bg-white/5 border border-white/10 rounded-lg">
+                        <p className="text-xs text-gray-300">
+                          We take the best moments from your recording and edit them into a fast-paced trailer with background music and transitions.
+                        </p>
+                      </div>
+                    )}
                   </div>
 
                   {/* Virtual Guest Integration */}
