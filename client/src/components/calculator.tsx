@@ -343,8 +343,8 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                     <Check className="w-4 h-4 text-white" />
                   </div>
                   <div>
-                    <span className="text-white font-medium">Delivery of Raw Files</span>
-                    <p className="text-xs text-gray-400">All footage delivered via Google Drive</p>
+                    <span className="text-white font-medium">Delivery of Raw Files (Unsynced)</span>
+                    <p className="text-xs text-gray-400">Includes separate camera video and microphone audio files. You must sync and edit them yourself.</p>
                   </div>
                 </div>
                 <span className="text-emerald-500 font-bold uppercase text-sm tracking-wider">Included</span>
@@ -448,8 +448,8 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                       {fullRecordingDelivery && <Check className="w-4 h-4 text-white" />}
                     </div>
                     <div className="text-left">
-                      <span className="text-white font-medium">Delivery of Full Recording</span>
-                      <p className="text-xs text-gray-400">All footage + synced audio</p>
+                      <span className="text-white font-medium">Audio Sync Service (Ready-to-Edit)</span>
+                      <p className="text-xs text-gray-400">Don't want the hassle? We pair the high-quality microphone audio to your video files for you.</p>
                     </div>
                   </div>
                   <span className={fullRecordingDelivery ? "text-emerald-500 font-bold" : "text-gray-400"}>+$25</span>
