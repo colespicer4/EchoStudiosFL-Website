@@ -344,7 +344,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                   </div>
                   <div>
                     <span className="text-white font-medium">Delivery of Raw Files (Unsynced)</span>
-                    <p className="text-xs text-gray-400">Includes separate camera video and microphone audio files. You must sync and edit them yourself.</p>
+                    <p className="text-xs text-gray-400">Delivered as individual files. Requires syncing in post-production.</p>
                   </div>
                 </div>
                 <span className="text-emerald-500 font-bold uppercase text-sm tracking-wider">Included</span>
