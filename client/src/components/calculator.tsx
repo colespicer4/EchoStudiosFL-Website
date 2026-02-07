@@ -837,12 +837,47 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                       
                       setIsSubmitting(true);
                       
+                      const getAddOnLabel = (id: string): string => {
+                        switch (id) {
+                          case 'teleprompter': return 'Teleprompter';
+                          case 'raw-files': return 'Delivery of Raw Files (Unsynced)';
+                          case 'audio-sync': return 'Audio Sync Service (Ready-to-Edit)';
+                          case 'full-recording-delivery': return 'Audio Sync Service (Ready-to-Edit)';
+                          case 'virtual-guest': return 'Virtual Guest Integration (Riverside.fm)';
+                          case 'cinematic-trailer': return 'Cinematic Teaser Trailer (Vertical)';
+                          default: return id.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+                        }
+                      };
+
+                      const addOnItems: { id: string; price: number }[] = [];
+                      addOnItems.push({ id: 'raw-files', price: 0 });
+                      if (sessionType === 'podcast') {
+                        if (teleprompter) addOnItems.push({ id: 'teleprompter', price: 25 });
+                        if (episodeCount > 0) addOnItems.push({ id: `editing-${episodeCount}-episodes`, price: calculateEditingCost(episodeCount) });
+                        if (cinematicTrailer) addOnItems.push({ id: 'cinematic-trailer', price: 35 });
+                        if (virtualGuest) addOnItems.push({ id: 'virtual-guest', price: 25 });
+                      } else {
+                        if (fullRecordingDelivery) addOnItems.push({ id: 'audio-sync', price: 25 });
+                        if (teleprompter) addOnItems.push({ id: 'teleprompter', price: 25 });
+                      }
                       const totalReels = basicReelCount + proReelCount + premiumReelCount;
+                      if (basicReelCount > 0) addOnItems.push({ id: `basic-reels-${basicReelCount}`, price: basicReelCount * 15 });
+                      if (proReelCount > 0) addOnItems.push({ id: `pro-reels-${proReelCount}`, price: proReelCount * 25 });
+                      if (premiumReelCount > 0) addOnItems.push({ id: `premium-reels-${premiumReelCount}`, price: premiumReelCount * 40 });
+
+                      let addOnsList = '';
+                      addOnItems.forEach(addOn => {
+                        const label = getAddOnLabel(addOn.id);
+                        const priceTag = addOn.price === 0 ? 'INCLUDED' : `+$${addOn.price}`;
+                        addOnsList += `• ${label}: ${priceTag}\n`;
+                      });
+
                       const reelDetails = [];
                       if (basicReelCount > 0) reelDetails.push(`${basicReelCount} Basic`);
                       if (proReelCount > 0) reelDetails.push(`${proReelCount} Pro`);
                       if (premiumReelCount > 0) reelDetails.push(`${premiumReelCount} Premium`);
-                      const packageDetails = `Session: ${sessionType === 'podcast' ? 'Podcast' : 'Content Batching'}, Hours: ${studioHours}, Edited Episodes: ${episodeCount}, Reels: ${totalReels > 0 ? reelDetails.join(', ') : 'None'}${teleprompter ? ', Teleprompter' : ''}${cinematicTrailer ? ', Cinematic Trailer' : ''}${fullRecordingDelivery ? ', Full Recording Delivery' : ''}`;
+
+                      const packageDetails = `Session: ${sessionType === 'podcast' ? 'Podcast' : 'Content Batching'}\nHours: ${studioHours}\nEdited Episodes: ${episodeCount}\nReels: ${totalReels > 0 ? reelDetails.join(', ') : 'None'}\n\nAdd-Ons:\n${addOnsList}\nIMPORTANT: Raw Files are delivered unsynced unless Audio Sync service was purchased.`;
                       
                       const templateParams = {
                         user_name: clientName,
