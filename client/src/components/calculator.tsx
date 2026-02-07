@@ -77,6 +77,8 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
   const [episodeCount, setEpisodeCount] = useState(0);
   const [cinematicTrailer, setCinematicTrailer] = useState(false);
   const [showTrailerModal, setShowTrailerModal] = useState(false);
+  const [virtualGuest, setVirtualGuest] = useState(false);
+  const [showVirtualGuestInfo, setShowVirtualGuestInfo] = useState(false);
   
   // Add-ons (Content Batching mode)
   const [fullRecordingDelivery, setFullRecordingDelivery] = useState(false);
@@ -125,6 +127,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
       if (teleprompter) total += 25;
       total += calculateEditingCost(episodeCount);
       if (cinematicTrailer) total += 50;
+      if (virtualGuest) total += 25;
     } else {
       // Content Batching mode
       if (fullRecordingDelivery) total += 25;
@@ -159,6 +162,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
       if (teleprompter) addOns.push('teleprompter');
       if (episodeCount > 0) addOns.push(`editing-${episodeCount}-episodes`);
       if (cinematicTrailer) addOns.push('cinematic-trailer');
+      if (virtualGuest) addOns.push('virtual-guest');
     } else {
       if (fullRecordingDelivery) addOns.push('full-recording-delivery');
       if (teleprompter) addOns.push('teleprompter');
@@ -427,6 +431,52 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                     <p className="text-xs text-gray-400 mt-3 ml-9">
                       Perfect for engaging your audience immediately. Use this as your professional episode intro, or post it separately as a high-energy teaser to announce your drop on social media.
                     </p>
+                  </div>
+
+                  {/* Virtual Guest Integration */}
+                  <div className={`p-4 border rounded-lg transition-all ${
+                    virtualGuest
+                      ? "border-emerald-600 bg-emerald-600/10"
+                      : "border-white/10 bg-white/[0.02]"
+                  }`}>
+                    <button
+                      onClick={() => setVirtualGuest(!virtualGuest)}
+                      className="w-full flex items-center justify-between"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className={`w-6 h-6 rounded-full flex items-center justify-center ${
+                          virtualGuest ? "bg-emerald-600" : "border border-white/30"
+                        }`}>
+                          {virtualGuest && <Check className="w-4 h-4 text-white" />}
+                        </div>
+                        <div className="text-left">
+                          <span className="text-white font-medium">Virtual Guest Integration</span>
+                          <span
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setShowVirtualGuestInfo(!showVirtualGuestInfo);
+                            }}
+                            className="ml-2 inline-flex items-center gap-1 text-emerald-500 text-xs hover:text-emerald-400 cursor-pointer"
+                          >
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-3.5 h-3.5">
+                              <path fillRule="evenodd" d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM8.94 6.94a.75.75 0 1 1-1.061-1.061 3 3 0 1 1 2.871 5.026v.345a.75.75 0 0 1-1.5 0v-.5c0-.72.57-1.172 1.081-1.287A1.5 1.5 0 1 0 8.94 6.94ZM10 15a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" clipRule="evenodd" />
+                            </svg>
+                            More Info
+                          </span>
+                        </div>
+                      </div>
+                      <span className={virtualGuest ? "text-emerald-500 font-bold" : "text-gray-400"}>+$25</span>
+                    </button>
+                    <p className="text-xs text-gray-400 mt-3 ml-9">
+                      Connect with remote guests on a dedicated studio monitor via Riverside.fm.
+                    </p>
+                    {showVirtualGuestInfo && (
+                      <div className="mt-3 ml-9 p-3 bg-white/5 border border-white/10 rounded-lg">
+                        <p className="text-xs text-gray-300">
+                          Your guest appears on a 50" TV across from you for natural eye contact. Our technician handles the Riverside.fm connection, audio mix, and setup before recording starts.
+                        </p>
+                      </div>
+                    )}
                   </div>
                 </>
               )}
