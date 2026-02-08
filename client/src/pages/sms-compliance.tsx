@@ -156,7 +156,7 @@ export default function SMSCompliance() {
                 </div>
               </div>
               <span style={{ fontSize: "14px", color: "#000000", lineHeight: 1.6 }}>
-                I agree to receive SMS texts from Echo Podcasting FL regarding bookings & inquiries. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out. I have read and agree to the{' '}
+                I agree to receive SMS text messages from Echo Podcasting FL, including <strong>appointment reminders, booking confirmations, and studio updates</strong>. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out. I have read and agree to the{' '}
                 <Link href="/terms-of-service" style={{ color: "#16a34a", textDecoration: "underline" }}>Terms of Service</Link>
                 {' '}and{' '}
                 <Link href="/privacy-policy" style={{ color: "#16a34a", textDecoration: "underline" }}>Privacy Policy</Link>.
