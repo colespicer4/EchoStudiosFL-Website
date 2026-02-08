@@ -32,6 +32,7 @@ export default function TermsOfService() {
             <ul className="list-disc list-inside space-y-2">
               <li>Carrier Liability: Carriers are not liable for delayed or undelivered messages.</li>
               <li>Age Requirement: By using this service, you represent that you are at least 18 years of age.</li>
+              <li>Message & Data Rates: Standard message and data rates may apply to all SMS communications.</li>
             </ul>
           </div>
         </div>

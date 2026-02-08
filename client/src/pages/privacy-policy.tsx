@@ -35,6 +35,12 @@ export default function PrivacyPolicy() {
             <p>
               <strong className="text-white">Mobile Information:</strong> No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. All the above categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties.
             </p>
+            <p>
+              <strong className="text-white">Cookies & Tracking:</strong> We use cookies solely to improve website functionality and user experience. We do not use cookies for third-party targeted advertising.
+            </p>
+            <p>
+              <strong className="text-white">Data Security:</strong> We implement standard security measures (SSL encryption and secure servers) to protect your personal information from unauthorized access.
+            </p>
           </div>
         </div>
       </main>

@@ -17,7 +17,7 @@ export default function SMSCompliance() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  const canSubmit = name.trim() && email.trim() && phone.trim() && agreedToSms && !isSubmitting;
+  const canSubmit = name.trim() && email.trim() && phone.trim() && !isSubmitting;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -28,7 +28,7 @@ export default function SMSCompliance() {
       await emailjs.send(EMAIL_SERVICE_ID, QUOTE_TEMPLATE_ID, {
         user_name: name,
         user_email: email,
-        package_details: `Phone: ${phone}\nMessage: ${message || "N/A"}\nSMS Consent: Yes`,
+        package_details: `Phone: ${phone}\nMessage: ${message || "N/A"}\nSMS Consent: ${agreedToSms ? "Yes" : "No"}`,
         total_price: "Contact Inquiry"
       }, EMAIL_PUBLIC_KEY);
       setSubmitted(true);
@@ -55,7 +55,8 @@ export default function SMSCompliance() {
             alt="Echo Studios Logo"
             className="w-20 h-20 mx-auto mb-6 rounded-xl"
           />
-          <h1 className="text-2xl font-bold text-gray-900">Contact Echo Studios</h1>
+          <h2 className="text-lg font-semibold text-gray-700">Echo Studios</h2>
+          <h1 className="text-2xl font-bold text-gray-900 mt-2">Contact & SMS Registration</h1>
         </div>
 
         {submitted ? (
@@ -137,7 +138,6 @@ export default function SMSCompliance() {
                   type="checkbox"
                   checked={agreedToSms}
                   onChange={(e) => setAgreedToSms(e.target.checked)}
-                  required
                   className="sr-only"
                 />
                 <div className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-all ${
@@ -176,8 +176,11 @@ export default function SMSCompliance() {
               )}
             </button>
 
-            <p className="text-[10px] text-gray-500 text-center leading-relaxed">
-              Privacy Policy & Terms: We collect your phone number solely to communicate about your studio inquiry. We do not share mobile data with third parties for marketing. By clicking submit, you agree to receive texts. Reply STOP to unsubscribe.
+            <p className="text-[11px] text-gray-500 text-center leading-relaxed">
+              By checking the box and clicking submit, you agree to receive text messages from Echo Studios. Message frequency varies. Message & data rates may apply. Reply STOP to opt out. See our{' '}
+              <Link href="/privacy-policy" className="text-green-600 underline">Privacy Policy</Link>
+              {' '}and{' '}
+              <Link href="/terms-of-service" className="text-green-600 underline">Terms of Service</Link>.
             </p>
           </form>
         )}
