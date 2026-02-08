@@ -41,35 +41,37 @@ export default function SMSCompliance() {
   };
 
   return (
-    <div className="min-h-screen bg-white flex flex-col items-center justify-start px-4 py-8">
+    <div style={{ minHeight: "100vh", backgroundColor: "#ffffff", color: "#000000", padding: "20px" }}>
       <SEOHead
-        title="Contact Echo Studios | SMS Compliance"
-        description="Contact Echo Studios for podcast recording and video production inquiries in Boca Raton, FL."
+        title="Echo Podcasting FL | Contact & SMS Registration"
+        description="Contact Echo Podcasting FL for podcast recording and video production inquiries in Boca Raton, FL."
         canonicalPath="/sms-compliance"
       />
 
-      <div className="w-full max-w-md mx-auto">
-        <div className="text-center mb-8">
+      <div style={{ maxWidth: "480px", margin: "0 auto" }}>
+        <div style={{ textAlign: "center", marginBottom: "32px" }}>
           <img
             src="/favicon.png"
-            alt="Echo Studios Logo"
-            className="w-20 h-20 mx-auto mb-6 rounded-xl"
+            alt="Echo Podcasting FL Logo"
+            style={{ width: "80px", height: "80px", margin: "0 auto 24px", borderRadius: "12px", display: "block" }}
           />
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900">Echo Podcasting FL: SMS Registration</h1>
+          <h1 style={{ fontSize: "32px", fontWeight: "bold", color: "#000000", lineHeight: 1.2 }}>
+            Echo Podcasting FL Contact Form
+          </h1>
         </div>
 
         {submitted ? (
-          <div className="text-center py-12">
-            <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
-              <Check className="w-8 h-8 text-green-600" />
+          <div style={{ textAlign: "center", padding: "48px 0" }}>
+            <div style={{ width: "64px", height: "64px", borderRadius: "50%", backgroundColor: "#dcfce7", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 16px" }}>
+              <Check style={{ width: "32px", height: "32px", color: "#16a34a" }} />
             </div>
-            <h2 className="text-xl font-bold text-gray-900 mb-2">Message Sent</h2>
-            <p className="text-gray-600">Thank you for reaching out. We'll get back to you shortly.</p>
+            <h2 style={{ fontSize: "20px", fontWeight: "bold", color: "#000000", marginBottom: "8px" }}>Message Sent</h2>
+            <p style={{ color: "#444444", fontSize: "16px" }}>Thank you for reaching out. We'll get back to you shortly.</p>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
+          <form onSubmit={handleSubmit}>
+            <div style={{ marginBottom: "16px" }}>
+              <label htmlFor="name" style={{ display: "block", fontSize: "14px", fontWeight: 600, color: "#000000", marginBottom: "4px" }}>
                 Full Name *
               </label>
               <input
@@ -78,14 +80,14 @@ export default function SMSCompliance() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500"
+                style={{ width: "100%", padding: "12px 16px", border: "1px solid #cccccc", borderRadius: "8px", fontSize: "16px", color: "#000000", backgroundColor: "#ffffff", boxSizing: "border-box" }}
                 placeholder="Your full name"
                 data-testid="input-name"
               />
             </div>
 
-            <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+            <div style={{ marginBottom: "16px" }}>
+              <label htmlFor="email" style={{ display: "block", fontSize: "14px", fontWeight: 600, color: "#000000", marginBottom: "4px" }}>
                 Email Address *
               </label>
               <input
@@ -94,14 +96,14 @@ export default function SMSCompliance() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500"
+                style={{ width: "100%", padding: "12px 16px", border: "1px solid #cccccc", borderRadius: "8px", fontSize: "16px", color: "#000000", backgroundColor: "#ffffff", boxSizing: "border-box" }}
                 placeholder="you@example.com"
                 data-testid="input-email"
               />
             </div>
 
-            <div>
-              <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">
+            <div style={{ marginBottom: "16px" }}>
+              <label htmlFor="phone" style={{ display: "block", fontSize: "14px", fontWeight: 600, color: "#000000", marginBottom: "4px" }}>
                 Phone Number *
               </label>
               <input
@@ -110,14 +112,14 @@ export default function SMSCompliance() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 required
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500"
+                style={{ width: "100%", padding: "12px 16px", border: "1px solid #cccccc", borderRadius: "8px", fontSize: "16px", color: "#000000", backgroundColor: "#ffffff", boxSizing: "border-box" }}
                 placeholder="(555) 123-4567"
                 data-testid="input-phone"
               />
             </div>
 
-            <div>
-              <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">
+            <div style={{ marginBottom: "16px" }}>
+              <label htmlFor="message" style={{ display: "block", fontSize: "14px", fontWeight: 600, color: "#000000", marginBottom: "4px" }}>
                 Message (Optional)
               </label>
               <textarea
@@ -125,71 +127,85 @@ export default function SMSCompliance() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 rows={3}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 resize-none"
+                style={{ width: "100%", padding: "12px 16px", border: "1px solid #cccccc", borderRadius: "8px", fontSize: "16px", color: "#000000", backgroundColor: "#ffffff", resize: "none", boxSizing: "border-box" }}
                 placeholder="Tell us about your project..."
                 data-testid="input-message"
               />
             </div>
 
-            <label className="flex items-start gap-3 cursor-pointer" data-testid="checkbox-sms-consent">
-              <div className="relative flex-shrink-0 mt-0.5">
+            <label style={{ display: "flex", alignItems: "flex-start", gap: "12px", cursor: "pointer", marginBottom: "16px" }} data-testid="checkbox-sms-consent">
+              <div style={{ position: "relative", flexShrink: 0, marginTop: "2px" }}>
                 <input
                   type="checkbox"
                   checked={agreedToSms}
                   onChange={(e) => setAgreedToSms(e.target.checked)}
-                  className="sr-only"
+                  style={{ position: "absolute", opacity: 0, width: 0, height: 0 }}
                 />
-                <div className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-all ${
-                  agreedToSms
-                    ? "bg-green-600 border-green-600"
-                    : "border-gray-400"
-                }`}>
-                  {agreedToSms && <Check className="w-3 h-3 text-white" />}
+                <div style={{
+                  width: "20px",
+                  height: "20px",
+                  borderRadius: "4px",
+                  border: `2px solid ${agreedToSms ? "#16a34a" : "#999999"}`,
+                  backgroundColor: agreedToSms ? "#16a34a" : "transparent",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  transition: "all 0.2s"
+                }}>
+                  {agreedToSms && <Check style={{ width: "14px", height: "14px", color: "#ffffff" }} />}
                 </div>
               </div>
-              <span className="text-xs text-gray-600 leading-relaxed">
-                I agree to receive SMS text messages from Echo Studios. I have read and agree to the{' '}
-                <Link href="/terms-of-service" className="text-green-600 underline">Terms of Service</Link>
+              <span style={{ fontSize: "14px", color: "#333333", lineHeight: 1.5 }}>
+                I agree to receive SMS text messages from Echo Podcasting FL. I have read and agree to the{' '}
+                <Link href="/terms-of-service" style={{ color: "#16a34a", textDecoration: "underline" }}>Terms of Service</Link>
                 {' '}and{' '}
-                <Link href="/privacy-policy" className="text-green-600 underline">Privacy Policy</Link>.
+                <Link href="/privacy-policy" style={{ color: "#16a34a", textDecoration: "underline" }}>Privacy Policy</Link>.
               </span>
             </label>
+
+            <div style={{
+              backgroundColor: "#f0f0f0",
+              borderRadius: "8px",
+              padding: "16px",
+              marginBottom: "16px",
+              border: "1px solid #dddddd"
+            }}>
+              <p style={{ fontSize: "14px", color: "#000000", lineHeight: 1.6, margin: 0 }}>
+                <strong>SMS CONSENT:</strong> By clicking submit, I authorize <strong>Echo Podcasting FL</strong> to send me text messages regarding my <strong>bookings and inquiries</strong>. <strong>Message frequency varies.</strong> <strong>Message & data rates may apply.</strong> Reply <strong>STOP</strong> to opt out or <strong>HELP</strong> for help. View{' '}
+                <Link href="/privacy-policy" style={{ color: "#16a34a", textDecoration: "underline" }}>Privacy Policy</Link>
+                {' '}&{' '}
+                <Link href="/terms-of-service" style={{ color: "#16a34a", textDecoration: "underline" }}>Terms</Link>.
+              </p>
+            </div>
 
             <button
               type="submit"
               disabled={!canSubmit}
-              className={`w-full py-3 rounded-lg font-bold text-white transition-all ${
-                canSubmit
-                  ? "bg-green-600 hover:bg-green-700"
-                  : "bg-gray-300 cursor-not-allowed"
-              }`}
+              style={{
+                width: "100%",
+                padding: "14px",
+                borderRadius: "8px",
+                fontWeight: "bold",
+                fontSize: "16px",
+                color: "#ffffff",
+                backgroundColor: canSubmit ? "#16a34a" : "#cccccc",
+                border: "none",
+                cursor: canSubmit ? "pointer" : "not-allowed",
+                transition: "background-color 0.2s"
+              }}
               data-testid="button-submit"
             >
-              {isSubmitting ? (
-                <span className="flex items-center justify-center gap-2">
-                  <Loader2 className="w-5 h-5 animate-spin" />
-                  Sending...
-                </span>
-              ) : (
-                "Submit"
-              )}
+              {isSubmitting ? "Sending..." : "Submit"}
             </button>
-
-            <p className="text-sm text-gray-600 text-center leading-relaxed">
-              By clicking submit, I authorize <strong>Echo Podcasting FL</strong> to send me text messages regarding my <strong>bookings and studio inquiries</strong>. Message frequency varies. Message & data rates may apply. Reply STOP to unsubscribe at any time. View our{' '}
-              <Link href="/privacy-policy" className="text-green-600 underline">Privacy Policy</Link>
-              {' '}and{' '}
-              <Link href="/terms-of-service" className="text-green-600 underline">Terms of Service</Link>.
-            </p>
           </form>
         )}
 
-        <div className="mt-10 pt-6 border-t border-gray-200 flex items-center justify-center gap-4">
-          <Link href="/privacy-policy" className="text-sm text-gray-500 hover:text-gray-700 transition-colors">
+        <div style={{ marginTop: "40px", paddingTop: "24px", borderTop: "1px solid #dddddd", display: "flex", alignItems: "center", justifyContent: "center", gap: "16px" }}>
+          <Link href="/privacy-policy" style={{ fontSize: "14px", color: "#666666", textDecoration: "none" }}>
             Privacy Policy
           </Link>
-          <span className="text-gray-300">|</span>
-          <Link href="/terms-of-service" className="text-sm text-gray-500 hover:text-gray-700 transition-colors">
+          <span style={{ color: "#cccccc" }}>|</span>
+          <Link href="/terms-of-service" style={{ fontSize: "14px", color: "#666666", textDecoration: "none" }}>
             Terms of Service
           </Link>
         </div>
