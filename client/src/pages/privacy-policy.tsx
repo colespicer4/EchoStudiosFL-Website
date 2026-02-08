@@ -32,6 +32,9 @@ export default function PrivacyPolicy() {
             <p>
               By providing your phone number, you agree to receive text messages from us. Message and data rates may apply. Message frequency varies. Reply STOP to opt out.
             </p>
+            <p>
+              <strong className="text-white">Mobile Information:</strong> No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. All the above categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties.
+            </p>
           </div>
         </div>
       </main>

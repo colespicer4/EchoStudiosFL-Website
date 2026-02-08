@@ -93,6 +93,7 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
   // Booking form
   const [formData, setFormData] = useState({ name: "", email: "", phone: "" });
   const [agreedToTerms, setAgreedToTerms] = useState(false);
+  const [agreedToSms, setAgreedToSms] = useState(false);
   const [clientName, setClientName] = useState("");
   const [clientEmail, setClientEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -825,6 +826,33 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                   </label>
                 )}
 
+                {/* SMS Consent Checkbox */}
+                {!customReelSelected && (
+                  <label className="flex items-start gap-3 cursor-pointer group">
+                    <div className="relative flex-shrink-0 mt-0.5">
+                      <input
+                        type="checkbox"
+                        checked={agreedToSms}
+                        onChange={(e) => setAgreedToSms(e.target.checked)}
+                        className="sr-only"
+                      />
+                      <div className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-all ${
+                        agreedToSms 
+                          ? "bg-emerald-600 border-emerald-600" 
+                          : "border-gray-500 group-hover:border-gray-400"
+                      }`}>
+                        {agreedToSms && <Check className="w-3 h-3 text-white" />}
+                      </div>
+                    </div>
+                    <span className="text-xs text-gray-400 leading-relaxed">
+                      I agree to receive SMS text messages from Echo Studios. I have read and agree to the{' '}
+                      <a href="/terms-of-service" target="_blank" className="text-emerald-500 underline hover:text-emerald-400">Terms of Service</a>
+                      {' '}and{' '}
+                      <a href="/privacy-policy" target="_blank" className="text-emerald-500 underline hover:text-emerald-400">Privacy Policy</a>.
+                    </span>
+                  </label>
+                )}
+
                 <Button
                   onClick={async () => {
                     if (customReelSelected) {
@@ -901,10 +929,10 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                       }
                     }
                   }}
-                  disabled={(!customReelSelected && (!agreedToTerms || !clientName.trim() || !clientEmail.trim())) || isSubmitting}
+                  disabled={(!customReelSelected && (!agreedToTerms || !agreedToSms || !clientName.trim() || !clientEmail.trim())) || isSubmitting}
                   size="lg"
                   className={`px-10 py-6 text-base font-bold tracking-widest uppercase rounded-full transition-all ${
-                    (customReelSelected || (agreedToTerms && clientName.trim() && clientEmail.trim())) && !isSubmitting
+                    (customReelSelected || (agreedToTerms && agreedToSms && clientName.trim() && clientEmail.trim())) && !isSubmitting
                       ? "bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white"
                       : "bg-gray-700 text-gray-400 cursor-not-allowed opacity-60"
                   }`}
@@ -921,6 +949,9 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                     </>
                   )}
                 </Button>
+                <p className="text-[10px] text-gray-500 text-center leading-relaxed mt-3">
+                  By clicking submit, you agree to receive text messages. Message & data rates may apply. Message frequency varies. Reply STOP to unsubscribe.
+                </p>
               </div>
             </div>
           </div>

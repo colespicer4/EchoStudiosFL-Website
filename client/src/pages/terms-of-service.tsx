@@ -29,6 +29,10 @@ export default function TermsOfService() {
             <p>
               <strong className="text-white">SMS Messaging:</strong> By submitting our contact form, you consent to receive SMS communications from Echo Studios regarding your inquiry. You can opt-out at any time by replying STOP.
             </p>
+            <ul className="list-disc list-inside space-y-2">
+              <li>Carrier Liability: Carriers are not liable for delayed or undelivered messages.</li>
+              <li>Age Requirement: By using this service, you represent that you are at least 18 years of age.</li>
+            </ul>
           </div>
         </div>
       </main>
