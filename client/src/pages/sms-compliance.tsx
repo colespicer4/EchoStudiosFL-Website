@@ -55,8 +55,7 @@ export default function SMSCompliance() {
             alt="Echo Studios Logo"
             className="w-20 h-20 mx-auto mb-6 rounded-xl"
           />
-          <h2 className="text-lg font-semibold text-gray-700">Echo Studios</h2>
-          <h1 className="text-2xl font-bold text-gray-900 mt-2">Contact & SMS Registration</h1>
+          <h1 className="text-3xl md:text-4xl font-bold text-gray-900">Echo Studios: SMS Registration</h1>
         </div>
 
         {submitted ? (
@@ -176,11 +175,8 @@ export default function SMSCompliance() {
               )}
             </button>
 
-            <p className="text-[11px] text-gray-500 text-center leading-relaxed">
-              By checking the box and clicking submit, you agree to receive text messages from Echo Studios. Message frequency varies. Message & data rates may apply. Reply STOP to opt out. See our{' '}
-              <Link href="/privacy-policy" className="text-green-600 underline">Privacy Policy</Link>
-              {' '}and{' '}
-              <Link href="/terms-of-service" className="text-green-600 underline">Terms of Service</Link>.
+            <p className="text-sm text-gray-600 text-center leading-relaxed">
+              By clicking submit, I authorize <strong>Echo Studios</strong> to send me text messages regarding my <strong>bookings and studio inquiries</strong>. Message frequency varies. Message & data rates may apply. Reply STOP to unsubscribe at any time.
             </p>
           </form>
         )}
