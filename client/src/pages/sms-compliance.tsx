@@ -155,28 +155,13 @@ export default function SMSCompliance() {
                   {agreedToSms && <Check style={{ width: "14px", height: "14px", color: "#ffffff" }} />}
                 </div>
               </div>
-              <span style={{ fontSize: "14px", color: "#333333", lineHeight: 1.5 }}>
-                I agree to receive SMS text messages from Echo Podcasting FL. I have read and agree to the{' '}
+              <span style={{ fontSize: "14px", color: "#000000", lineHeight: 1.6 }}>
+                I agree to receive SMS texts from Echo Podcasting FL regarding bookings & inquiries. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out. I have read and agree to the{' '}
                 <Link href="/terms-of-service" style={{ color: "#16a34a", textDecoration: "underline" }}>Terms of Service</Link>
                 {' '}and{' '}
                 <Link href="/privacy-policy" style={{ color: "#16a34a", textDecoration: "underline" }}>Privacy Policy</Link>.
               </span>
             </label>
-
-            <div style={{
-              backgroundColor: "#f0f0f0",
-              borderRadius: "8px",
-              padding: "16px",
-              marginBottom: "16px",
-              border: "1px solid #dddddd"
-            }}>
-              <p style={{ fontSize: "14px", color: "#000000", lineHeight: 1.6, margin: 0 }}>
-                <strong>SMS CONSENT:</strong> By clicking submit, I authorize <strong>Echo Podcasting FL</strong> to send me text messages regarding my <strong>bookings and inquiries</strong>. <strong>Message frequency varies.</strong> <strong>Message & data rates may apply.</strong> Reply <strong>STOP</strong> to opt out or <strong>HELP</strong> for help. View{' '}
-                <Link href="/privacy-policy" style={{ color: "#16a34a", textDecoration: "underline" }}>Privacy Policy</Link>
-                {' '}&{' '}
-                <Link href="/terms-of-service" style={{ color: "#16a34a", textDecoration: "underline" }}>Terms</Link>.
-              </p>
-            </div>
 
             <button
               type="submit"
