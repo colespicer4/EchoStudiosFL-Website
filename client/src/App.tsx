@@ -21,6 +21,7 @@ import BlogRealEstate from "@/pages/blog-real-estate";
 import BlogCullenObrien from "@/pages/blog-cullen-obrien";
 import PrivacyPolicy from "@/pages/privacy-policy";
 import TermsOfService from "@/pages/terms-of-service";
+import SMSCompliance from "@/pages/sms-compliance";
 
 function Router() {
   return (
@@ -30,6 +31,7 @@ function Router() {
       <Route path="/blog" component={Blog} />
       <Route path="/privacy-policy" component={PrivacyPolicy} />
       <Route path="/terms-of-service" component={TermsOfService} />
+      <Route path="/sms-compliance" component={SMSCompliance} />
       <Route path="/blog/video-podcasting-tips-south-florida" component={BlogVideoPodcasting} />
       <Route path="/blog/pro-podcast-audio-tips-boca-raton" component={BlogAudioTips} />
       <Route path="/blog/podcast-clips-boca-raton-alzheimers" component={BlogDrJoshHelman} />
