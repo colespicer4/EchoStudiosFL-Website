@@ -1,4 +1,5 @@
 import { Instagram, Linkedin } from "lucide-react";
+import { Link } from "wouter";
 import storefront from "@assets/new-storefront_1769375793174.png";
 
 declare global {
@@ -108,7 +109,16 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 pt-8 border-t border-white/5 text-center">
+        <div className="mt-16 pt-8 border-t border-white/5 text-center space-y-3">
+          <div className="flex items-center justify-center gap-4">
+            <Link href="/privacy-policy" className="text-gray-500 text-sm hover:text-gray-300 transition-colors">
+              Privacy Policy
+            </Link>
+            <span className="text-gray-700">|</span>
+            <Link href="/terms-of-service" className="text-gray-500 text-sm hover:text-gray-300 transition-colors">
+              Terms of Service
+            </Link>
+          </div>
           <p className="text-gray-500 text-sm">
             © 2026 Echo Studios FL. All rights reserved.
           </p>
