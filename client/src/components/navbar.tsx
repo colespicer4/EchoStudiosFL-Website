@@ -28,9 +28,11 @@ export default function Navbar() {
     
     if (isAnchor && href.includes('#')) {
       const [path, anchor] = href.split('#');
-      if (location === path || (path === '/' && location === '/')) {
-        const element = document.getElementById(anchor);
-        element?.scrollIntoView({ behavior: 'smooth' });
+      if (location === path || (path === '/' && location === '/') || (path === '' && location === '/')) {
+        setTimeout(() => {
+          const element = document.getElementById(anchor);
+          element?.scrollIntoView({ behavior: 'smooth' });
+        }, 100);
       } else {
         window.location.href = href;
       }
