@@ -919,7 +919,11 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                       if (proReelCount > 0) reelDetails.push(`${proReelCount} Pro`);
                       if (premiumReelCount > 0) reelDetails.push(`${premiumReelCount} Premium`);
 
-                      const packageDetails = `Session: ${sessionType === 'podcast' ? 'Podcast' : 'Content Batching'}\nHours: ${studioHours}\nEdited Episodes: ${episodeCount}\nReels: ${totalReels > 0 ? reelDetails.join(', ') : 'None'}\n\nAdd-Ons:\n${addOnsList}\nIMPORTANT: Raw Files are delivered unsynced unless Audio Sync service was purchased.`;
+                      let packageDetails = `Session: ${sessionType === 'podcast' ? 'Podcast' : 'Content Batching'}\nHours: ${studioHours}\nEdited Episodes: ${episodeCount}\nReels: ${totalReels > 0 ? reelDetails.join(', ') : 'None'}\n\nAdd-Ons:\n${addOnsList}\nIMPORTANT: Raw Files are delivered unsynced unless Audio Sync service was purchased.`;
+
+                      if (virtualGuest) {
+                        packageDetails += `\n\n--- VIRTUAL GUEST SELECTED ---\nOur team will reach out to you within 24 hours to coordinate the technical setup for your remote guest.\n----------------------------------`;
+                      }
                       
                       const templateParams = {
                         user_name: clientName,
