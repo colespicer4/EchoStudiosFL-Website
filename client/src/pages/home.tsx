@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { motion } from "framer-motion";
 import { Camera, Mic, Users, Monitor, Globe, Car, Layers } from "lucide-react";
 import SEOHead from "@/components/seo-head";
@@ -129,6 +129,20 @@ export default function Home() {
     addOns: string[];
     totalPrice: number;
   } | null>(null);
+  const [reelsPlaying, setReelsPlaying] = useState(false);
+  const [galleryPlaying, setGalleryPlaying] = useState(false);
+  const reelsRef = useRef<HTMLDivElement>(null);
+  const galleryRef = useRef<HTMLDivElement>(null);
+
+  const handleVideoPlay = useCallback((section: 'reels' | 'gallery') => {
+    if (section === 'reels') setReelsPlaying(true);
+    else setGalleryPlaying(true);
+  }, []);
+
+  const handleVideoPause = useCallback((section: 'reels' | 'gallery') => {
+    if (section === 'reels') setReelsPlaying(false);
+    else setGalleryPlaying(false);
+  }, []);
 
   // Handle hash scrolling when navigating from other pages
   useEffect(() => {
@@ -208,8 +222,12 @@ export default function Home() {
           </p>
         </div>
         
-        <div className="overflow-hidden group">
-          <div className="flex gap-6 animate-reels-marquee group-hover:[animation-play-state:paused]">
+        <div
+          className="overflow-hidden group"
+          onMouseEnter={() => !reelsPlaying && reelsRef.current?.classList.add('marquee-paused')}
+          onMouseLeave={() => { if (!reelsPlaying) reelsRef.current?.classList.remove('marquee-paused'); }}
+        >
+          <div ref={reelsRef} className={`flex gap-6 animate-reels-marquee ${reelsPlaying ? 'marquee-paused' : ''}`}>
             {[...reels, ...reels].map((reel, index) => (
               <div 
                 key={`${reel.id}-${index}`} 
@@ -221,6 +239,18 @@ export default function Home() {
                   muted
                   playsInline
                   className="w-full h-full object-cover rounded-xl border border-gray-800"
+                  onPlay={() => handleVideoPlay('reels')}
+                  onPause={() => handleVideoPause('reels')}
+                  onEnded={() => handleVideoPause('reels')}
+                  onClick={(e) => {
+                    const video = e.currentTarget;
+                    if (video.muted) {
+                      video.muted = false;
+                      video.currentTime = 0;
+                    } else {
+                      video.muted = true;
+                    }
+                  }}
                 >
                   <source src={reel.src} type="video/mp4" />
                 </video>
@@ -265,8 +295,13 @@ export default function Home() {
         </div>
 
         {/* Studio Tour Marquee / Gallery */}
-        <div id="gallery" className="overflow-hidden group mt-12">
-          <div className="flex gap-6 animate-studio-marquee group-hover:[animation-play-state:paused]">
+        <div
+          id="gallery"
+          className="overflow-hidden group mt-12"
+          onMouseEnter={() => !galleryPlaying && galleryRef.current?.classList.add('marquee-paused')}
+          onMouseLeave={() => { if (!galleryPlaying) galleryRef.current?.classList.remove('marquee-paused'); }}
+        >
+          <div ref={galleryRef} className={`flex gap-6 animate-studio-marquee ${galleryPlaying ? 'marquee-paused' : ''}`}>
             {[...studioMedia, ...studioMedia].map((media, index) => (
               <div
                 key={`${media.id}-${index}`}
@@ -287,6 +322,18 @@ export default function Home() {
                     playsInline
                     className="w-full h-full object-cover"
                     aria-label={media.alt}
+                    onPlay={() => handleVideoPlay('gallery')}
+                    onPause={() => handleVideoPause('gallery')}
+                    onEnded={() => handleVideoPause('gallery')}
+                    onClick={(e) => {
+                      const video = e.currentTarget;
+                      if (video.muted) {
+                        video.muted = false;
+                        video.currentTime = 0;
+                      } else {
+                        video.muted = true;
+                      }
+                    }}
                   >
                     <source src={media.src} type="video/mp4" />
                   </video>
