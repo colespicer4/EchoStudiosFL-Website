@@ -546,6 +546,20 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                 </div>
                 <span className={teleprompter ? "text-emerald-500 font-bold" : "text-gray-400"}>+$25</span>
               </button>
+
+              {teleprompter && (
+                <div className="mt-3 rounded-lg overflow-hidden border border-white/10">
+                  <img
+                    src="/teleprompter-setup.jpg"
+                    alt="Echo Studios professional teleprompter setup"
+                    className="w-full h-auto object-cover"
+                    style={{ maxHeight: "280px" }}
+                  />
+                  <p className="text-xs text-gray-400 text-center py-2 bg-white/[0.03]">
+                    Our professional teleprompter setup.
+                  </p>
+                </div>
+              )}
             </div>
           </div>
 
