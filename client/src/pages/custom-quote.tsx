@@ -38,12 +38,9 @@ const QuestionIcon = () => (
 export default function CustomQuote() {
   const [studioHours, setStudioHours] = useState(1);
   const [episodeCount, setEpisodeCount] = useState(0);
+  const [trailerCount, setTrailerCount] = useState(0);
   const [clipCount, setClipCount] = useState(0);
-  const [addOns, setAddOns] = useState({
-    cinematicTrailer: false,
-    teleprompter: false,
-  });
-  const [showTrailerInfo, setShowTrailerInfo] = useState(false);
+  const [teleprompter, setTeleprompter] = useState(false);
   const [showTeleprompterInfo, setShowTeleprompterInfo] = useState(false);
   const [activeClipIndex, setActiveClipIndex] = useState<number | null>(null);
   const clipRefs = useRef<(HTMLVideoElement | null)[]>([]);
@@ -58,26 +55,18 @@ export default function CustomQuote() {
 
   const sessionCost = useMemo(() => calculateSessionCost(studioHours), [studioHours]);
   const editingCost = useMemo(() => episodeCount * 50, [episodeCount]);
+  const trailerCost = useMemo(() => trailerCount * 35, [trailerCount]);
   const clipsCost = useMemo(() => calculateClipsCost(clipCount), [clipCount]);
   const clipsPerUnit = clipCount >= 3 ? 12 : 15;
   const clipsSavings = clipCount >= 3 ? clipCount * (15 - 12) : 0;
-  const addOnsCost = useMemo(() => {
-    let cost = 0;
-    if (addOns.cinematicTrailer) cost += 35;
-    if (addOns.teleprompter) cost += 25;
-    return cost;
-  }, [addOns]);
-  const totalPrice = sessionCost + editingCost + clipsCost + addOnsCost;
+  const teleprompterCost = teleprompter ? 25 : 0;
+  const totalPrice = sessionCost + editingCost + trailerCost + clipsCost + teleprompterCost;
 
   const sessionSavings = useMemo(() => {
     if (studioHours < 2) return 0;
     const fullPrice = studioHours * 195;
     return fullPrice - sessionCost;
   }, [studioHours, sessionCost]);
-
-  const toggleAddOn = (key: keyof typeof addOns) => {
-    setAddOns((prev) => ({ ...prev, [key]: !prev[key] }));
-  };
 
   const handleClipClick = (index: number) => {
     const video = clipRefs.current[index];
@@ -106,15 +95,12 @@ export default function CustomQuote() {
     setSubmitting(true);
     setError("");
 
-    const selectedAddOns: string[] = [];
-    if (addOns.cinematicTrailer) selectedAddOns.push("Cinematic Trailer ($35)");
-    if (addOns.teleprompter) selectedAddOns.push("Teleprompter ($25)");
-
     const breakdownLines = [
       `Podcast Session: ${studioHours} hr${studioHours > 1 ? "s" : ""} — $${sessionCost}${sessionSavings > 0 ? ` (saved $${sessionSavings})` : ""}`,
       episodeCount > 0 ? `Podcast Editing: ${episodeCount} episode${episodeCount > 1 ? "s" : ""} x $50 — $${editingCost}` : null,
+      trailerCount > 0 ? `Cinematic Trailers: ${trailerCount} x $35 — $${trailerCost}` : null,
       clipCount > 0 ? `Short-Form Clips: ${clipCount} clip${clipCount > 1 ? "s" : ""} x $${clipsPerUnit} — $${clipsCost}${clipsSavings > 0 ? ` (saved $${clipsSavings})` : ""}` : null,
-      selectedAddOns.length > 0 ? `Add-Ons: ${selectedAddOns.join(", ")} — $${addOnsCost}` : null,
+      teleprompter ? `Teleprompter Setup — $25` : null,
       `\nEstimated Total: $${totalPrice}`,
     ]
       .filter(Boolean)
@@ -185,7 +171,7 @@ export default function CustomQuote() {
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
           {/* Left: Controls */}
           <div className="lg:col-span-3 space-y-6">
-            {/* 1. Podcast Sessions */}
+            {/* 1. Podcast Sessions (Recording Time) */}
             <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6" data-testid="section-studio-hours">
               <div className="flex items-center justify-between mb-1">
                 <h3 className="text-lg font-semibold text-emerald-400">Podcast Sessions (Hours)</h3>
@@ -224,7 +210,7 @@ export default function CustomQuote() {
               )}
             </div>
 
-            {/* 2. Podcast Editing */}
+            {/* 2. Podcast Editing (Flat Rate) */}
             <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6" data-testid="section-editing">
               <h3 className="text-lg font-semibold text-emerald-400 mb-1">Podcast Editing</h3>
               <p className="text-xs text-gray-500 mb-4">$50 per episode — full post-production</p>
@@ -248,111 +234,33 @@ export default function CustomQuote() {
               </div>
             </div>
 
-            {/* 3. Add-Ons */}
-            <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6" data-testid="section-addons">
-              <h3 className="text-lg font-semibold text-emerald-400 mb-4">Add-Ons</h3>
-              <div className="space-y-3">
-                {/* Cinematic Trailer */}
-                <div
-                  className={`p-3 rounded-lg transition-colors border ${
-                    addOns.cinematicTrailer ? "bg-emerald-500/10 border-emerald-500/30" : "bg-zinc-800/50 border-zinc-700/50 hover:border-zinc-600"
-                  }`}
-                  data-testid="addon-cinematicTrailer"
+            {/* 3. Cinematic Trailers (Quantity-Based) */}
+            <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6" data-testid="section-trailers">
+              <h3 className="text-lg font-semibold text-emerald-400 mb-1">Cinematic Trailers</h3>
+              <p className="text-xs text-gray-500 mb-4">
+                $35 per trailer — a high-energy 30-60 second highlight reel edited to music
+              </p>
+              <div className="flex items-center gap-4">
+                <button
+                  onClick={() => setTrailerCount((c) => Math.max(0, c - 1))}
+                  className="w-10 h-10 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white text-xl font-bold flex items-center justify-center transition-colors"
+                  data-testid="button-trailers-minus"
                 >
-                  <label className="flex items-center justify-between cursor-pointer">
-                    <div className="flex items-center gap-3">
-                      <input
-                        type="checkbox"
-                        checked={addOns.cinematicTrailer}
-                        onChange={() => toggleAddOn("cinematicTrailer")}
-                        className="w-4 h-4 rounded border-zinc-600 text-emerald-500 focus:ring-emerald-500 bg-zinc-700 accent-emerald-500"
-                        data-testid="checkbox-cinematicTrailer"
-                      />
-                      <span className="text-white text-sm font-medium">Cinematic Trailer</span>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          setShowTrailerInfo(!showTrailerInfo);
-                        }}
-                        className="inline-flex items-center gap-1 text-emerald-500 text-xs hover:text-emerald-400"
-                        data-testid="button-trailer-info"
-                      >
-                        <QuestionIcon />
-                      </button>
-                    </div>
-                    <span className="text-sm text-gray-400">$35</span>
-                  </label>
-                  <p className="text-xs text-gray-400 mt-2 ml-7">
-                    A high-energy 30-60 second highlight reel edited to music. Perfect for promoting your episode on Instagram & TikTok.
-                  </p>
-                  {showTrailerInfo && (
-                    <div className="mt-3 ml-7 p-3 bg-white/5 border border-white/10 rounded-lg" data-testid="trailer-info-panel">
-                      <p className="text-xs text-gray-300">
-                        We take the best moments from your recording and edit them into a fast-paced trailer with background music and transitions.
-                      </p>
-                    </div>
-                  )}
-                </div>
-
-                {/* Teleprompter */}
-                <div
-                  className={`p-3 rounded-lg transition-colors border ${
-                    addOns.teleprompter ? "bg-emerald-500/10 border-emerald-500/30" : "bg-zinc-800/50 border-zinc-700/50 hover:border-zinc-600"
-                  }`}
-                  data-testid="addon-teleprompter"
+                  −
+                </button>
+                <span className="text-3xl font-bold w-12 text-center" data-testid="text-trailers-value">{trailerCount}</span>
+                <button
+                  onClick={() => setTrailerCount((c) => Math.min(20, c + 1))}
+                  className="w-10 h-10 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white text-xl font-bold flex items-center justify-center transition-colors"
+                  data-testid="button-trailers-plus"
                 >
-                  <label className="flex items-center justify-between cursor-pointer">
-                    <div className="flex items-center gap-3">
-                      <input
-                        type="checkbox"
-                        checked={addOns.teleprompter}
-                        onChange={() => toggleAddOn("teleprompter")}
-                        className="w-4 h-4 rounded border-zinc-600 text-emerald-500 focus:ring-emerald-500 bg-zinc-700 accent-emerald-500"
-                        data-testid="checkbox-teleprompter"
-                      />
-                      <span className="text-white text-sm font-medium">Teleprompter</span>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          setShowTeleprompterInfo(!showTeleprompterInfo);
-                        }}
-                        className="inline-flex items-center gap-1 text-emerald-500 text-xs hover:text-emerald-400"
-                        data-testid="button-teleprompter-info"
-                      >
-                        <QuestionIcon />
-                      </button>
-                    </div>
-                    <span className="text-sm text-gray-400">$25</span>
-                  </label>
-                  {showTeleprompterInfo && (
-                    <div className="mt-3 ml-7 p-3 bg-white/5 border border-white/10 rounded-lg" data-testid="teleprompter-info-panel">
-                      <p className="text-xs text-gray-300">
-                        A professional-grade teleprompter is set up directly in front of the camera so you can read your script while maintaining natural eye contact with the lens.
-                      </p>
-                    </div>
-                  )}
-                  {addOns.teleprompter && (
-                    <div className="mt-3 ml-7 rounded-lg overflow-hidden border border-white/10">
-                      <img
-                        src="/teleprompter-setup.jpg"
-                        alt="Echo Studios professional teleprompter setup"
-                        className="w-full h-auto object-cover"
-                        style={{ maxHeight: "200px" }}
-                      />
-                      <p className="text-xs text-gray-400 text-center py-2 bg-white/[0.03]">
-                        Our professional teleprompter setup.
-                      </p>
-                    </div>
-                  )}
-                </div>
+                  +
+                </button>
+                <span className="text-gray-400 ml-2" data-testid="text-trailers-cost">{trailerCount > 0 ? `$${trailerCost}` : "—"}</span>
               </div>
             </div>
 
-            {/* 4. Podcast Clips (Bottom) */}
+            {/* 4. Short-Form Clips (Quantity-Based, above video examples) */}
             <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6" data-testid="section-clips">
               <div className="flex items-center justify-between mb-1">
                 <h3 className="text-lg font-semibold text-emerald-400">Short-Form Clips</h3>
@@ -441,6 +349,62 @@ export default function CustomQuote() {
               </div>
             </div>
 
+            {/* 5. Studio Setup — Teleprompter (Checkbox) */}
+            <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6" data-testid="section-teleprompter">
+              <h3 className="text-lg font-semibold text-emerald-400 mb-4">Studio Setup</h3>
+              <div
+                className={`p-3 rounded-lg transition-colors border ${
+                  teleprompter ? "bg-emerald-500/10 border-emerald-500/30" : "bg-zinc-800/50 border-zinc-700/50 hover:border-zinc-600"
+                }`}
+                data-testid="addon-teleprompter"
+              >
+                <label className="flex items-center justify-between cursor-pointer">
+                  <div className="flex items-center gap-3">
+                    <input
+                      type="checkbox"
+                      checked={teleprompter}
+                      onChange={() => setTeleprompter(!teleprompter)}
+                      className="w-4 h-4 rounded border-zinc-600 text-emerald-500 focus:ring-emerald-500 bg-zinc-700 accent-emerald-500"
+                      data-testid="checkbox-teleprompter"
+                    />
+                    <span className="text-white text-sm font-medium">Teleprompter Setup</span>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setShowTeleprompterInfo(!showTeleprompterInfo);
+                      }}
+                      className="inline-flex items-center gap-1 text-emerald-500 text-xs hover:text-emerald-400"
+                      data-testid="button-teleprompter-info"
+                    >
+                      <QuestionIcon />
+                    </button>
+                  </div>
+                  <span className="text-sm text-gray-400">$25</span>
+                </label>
+                {showTeleprompterInfo && (
+                  <div className="mt-3 ml-7 p-3 bg-white/5 border border-white/10 rounded-lg" data-testid="teleprompter-info-panel">
+                    <p className="text-xs text-gray-300">
+                      A professional-grade teleprompter is set up directly in front of the camera so you can read your script while maintaining natural eye contact with the lens.
+                    </p>
+                  </div>
+                )}
+                {teleprompter && (
+                  <div className="mt-3 ml-7 rounded-lg overflow-hidden border border-white/10">
+                    <img
+                      src="/teleprompter-setup.jpg"
+                      alt="Echo Studios professional teleprompter setup"
+                      className="w-full h-auto object-cover"
+                      style={{ maxHeight: "200px" }}
+                    />
+                    <p className="text-xs text-gray-400 text-center py-2 bg-white/[0.03]">
+                      Our professional teleprompter setup.
+                    </p>
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
 
           {/* Right: Sticky Order Summary */}
@@ -450,7 +414,7 @@ export default function CustomQuote() {
               <div className="space-y-3 text-sm">
                 {/* Session */}
                 <div className="flex justify-between text-gray-300">
-                  <span>Podcast Session ({studioHours} hr{studioHours > 1 ? "s" : ""})</span>
+                  <span>{studioHours}x Podcast Session</span>
                   <span className="text-white font-medium" data-testid="text-summary-session">${sessionCost}</span>
                 </div>
                 {sessionSavings > 0 && (
@@ -463,8 +427,16 @@ export default function CustomQuote() {
                 {/* Editing */}
                 {episodeCount > 0 && (
                   <div className="flex justify-between text-gray-300">
-                    <span>Editing ({episodeCount} ep{episodeCount > 1 ? "s" : ""} x $50)</span>
+                    <span>{episodeCount}x Episode Editing</span>
                     <span className="text-white font-medium" data-testid="text-summary-editing">${editingCost}</span>
+                  </div>
+                )}
+
+                {/* Trailers */}
+                {trailerCount > 0 && (
+                  <div className="flex justify-between text-gray-300">
+                    <span>{trailerCount}x Cinematic Trailer{trailerCount > 1 ? "s" : ""}</span>
+                    <span className="text-white font-medium" data-testid="text-summary-trailers">${trailerCost}</span>
                   </div>
                 )}
 
@@ -472,7 +444,7 @@ export default function CustomQuote() {
                 {clipCount > 0 && (
                   <>
                     <div className="flex justify-between text-gray-300">
-                      <span>Clips ({clipCount} x ${clipsPerUnit})</span>
+                      <span>{clipCount}x Short-Form Clip{clipCount > 1 ? "s" : ""}</span>
                       <span className="text-white font-medium" data-testid="text-summary-clips">${clipsCost}</span>
                     </div>
                     {clipsSavings > 0 && (
@@ -484,16 +456,10 @@ export default function CustomQuote() {
                   </>
                 )}
 
-                {/* Add-Ons */}
-                {addOns.cinematicTrailer && (
+                {/* Teleprompter */}
+                {teleprompter && (
                   <div className="flex justify-between text-gray-300">
-                    <span>Cinematic Trailer</span>
-                    <span className="text-white font-medium">$35</span>
-                  </div>
-                )}
-                {addOns.teleprompter && (
-                  <div className="flex justify-between text-gray-300">
-                    <span>Teleprompter</span>
+                    <span>Teleprompter Setup</span>
                     <span className="text-white font-medium">$25</span>
                   </div>
                 )}
