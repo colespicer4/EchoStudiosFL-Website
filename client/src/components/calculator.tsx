@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Check, Mic, Film, Plus, Minus, X, Calendar, Phone, Mail, User, Play, Video, Rss, Scissors, HardDrive, Loader2 } from "lucide-react";
@@ -1106,6 +1107,13 @@ export default function Calculator({ onBookNow }: CalculatorProps) {
                 >
                   <span className="text-white font-bold">Book Studio Tour (In-Person)</span>
                 </a>
+                <Link
+                  href="/custom-quote"
+                  className="block w-full p-4 border border-white/20 rounded-lg bg-white/5 text-center hover:bg-white/10 transition-colors"
+                  data-testid="link-podcast-package-builder"
+                >
+                  <span className="text-white font-bold">Podcast Package Builder</span>
+                </Link>
               </div>
             </motion.div>
           </motion.div>
