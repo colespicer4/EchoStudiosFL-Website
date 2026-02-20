@@ -3,7 +3,6 @@ import emailjs from "@emailjs/browser";
 
 import pricingClip1 from "@assets/pricing-clip-1_1769737100496.mp4";
 import pricingClip2 from "@assets/pricing-clip-2_1769737100496.mp4";
-import pricingClip3 from "@assets/pricing-clip-3_1769737100496.mp4";
 
 const EMAIL_SERVICE_ID = "service_g7ilun9";
 const QUOTE_TEMPLATE_ID = "template_bv2shh7";
@@ -24,9 +23,8 @@ function calculateClipsCost(count: number): number {
 }
 
 const clipExamples = [
-  { src: pricingClip1, label: "Basic", description: "Simple cuts & captions" },
-  { src: pricingClip2, label: "Pro", description: "Transitions & effects" },
-  { src: pricingClip3, label: "Premium", description: "Full viral treatment" },
+  { src: pricingClip1, description: "Simple cuts & captions" },
+  { src: pricingClip2, description: "Transitions & effects" },
 ];
 
 const QuestionIcon = () => (
@@ -304,7 +302,7 @@ export default function CustomQuote() {
                 <p className="text-xs text-gray-500 mb-3">
                   Here's a look at the different clip editing styles we offer. Tap any clip to preview.
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {clipExamples.map((clip, i) => (
                     <div
                       key={i}
@@ -326,7 +324,6 @@ export default function CustomQuote() {
                         />
                       </div>
                       <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-3">
-                        <h5 className="text-sm font-bold text-white">{clip.label}</h5>
                         <p className="text-xs text-gray-300">{clip.description}</p>
                       </div>
                       {activeClipIndex === i && (
