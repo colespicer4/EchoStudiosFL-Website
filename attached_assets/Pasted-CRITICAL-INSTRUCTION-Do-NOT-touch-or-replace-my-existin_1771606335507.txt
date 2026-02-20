@@ -1,0 +1,36 @@
+CRITICAL INSTRUCTION: Do NOT touch or replace my existing public pricing page or main booking flow. I need you to create or update a BRAND NEW, completely isolated page at the route: `/custom-quote`. This is a private link.
+
+Please build an interactive "Podcast Package Builder" component (`PodcastQuoteBuilder.jsx`). This calculator should heavily emphasize bulk/quantity discounts.
+
+Here is the exact logic and UI to build:
+
+1. **Podcast Sessions (Rewards Quantity):**
+   - Add a plus/minus counter for "Podcast Sessions (Hours)".
+   - Base inclusion text: "Includes 4K multi-cam setup, audio engineer, raw files, and Virtual Guest integration."
+   - Progressive Pricing Logic: 
+     - 1st hour = $195
+     - 2nd hour = $175
+     - 3rd hour and beyond = $150 each
+   - Show a small badge or text when they hit 2+ hours that says "Bulk Discount Applied!"
+
+2. **Podcast Editing (Flat Rate):**
+   - Add a plus/minus counter for "Full Episodes Edited".
+   - Price: Flat $50 per episode.
+
+3. **Add-Ons (Checkboxes):**
+   - "Cinematic Trailer" ($35)
+   - "Teleprompter" ($25) - Include the conditionally rendered preview image (`/teleprompter-setup.jpg`) and a question mark tooltip explaining the setup.
+   - *Note: Remove "Audio Sync" and "Virtual Guest" from the add-ons list.*
+
+4. **Podcast Clips (Rewards Quantity - Placed at the BOTTOM):**
+   - Add a plus/minus counter for "Short-Form Clips".
+   - Tiered Pricing Logic: 
+     - 1 or 2 clips = $15 per clip.
+     - 3 or more clips = $12 per clip (Applies to all clips).
+   - Underneath this counter, pull in the exact video/clip examples used on my main Pricing page so they can see the styles. **Crucial:** Strip the prices off these examples so they are purely visual references.
+
+5. **UI & Submission Flow:**
+   - Left side: The counters and checkboxes.
+   - Right side: A sticky "Order Summary" showing the itemized list, any discounts applied, and the real-time "Estimated Total".
+   - Bottom: A simple form (Name, Email, Phone, Project Notes) and a "Submit Custom Quote" button.
+   - Wire the submit button to EmailJS (leave a placeholder for `YOUR_TEMPLATE_ID`) to email me their exact package breakdown. Show a success message and clear the form after sending.
