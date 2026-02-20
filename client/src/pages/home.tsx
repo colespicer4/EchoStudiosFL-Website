@@ -75,7 +75,6 @@ import Hero from "@/components/hero";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import Calculator from "@/components/calculator";
-import BookingForm from "@/components/booking-form";
 
 // Importing videos from attached_assets
 import reel1 from "@assets/web_1_1769230874082.mp4";
@@ -122,13 +121,6 @@ const studioMedia = [
 ];
 
 export default function Home() {
-  const [showBookingForm, setShowBookingForm] = useState(false);
-  const [bookingConfig, setBookingConfig] = useState<{
-    packageType: string;
-    sessionCount: number;
-    addOns: string[];
-    totalPrice: number;
-  } | null>(null);
   const [reelsPlaying, setReelsPlaying] = useState(false);
   const [galleryPlaying, setGalleryPlaying] = useState(false);
   const reelsRef = useRef<HTMLDivElement>(null);
@@ -167,16 +159,6 @@ export default function Home() {
     window.addEventListener('hashchange', handleHashScroll);
     return () => window.removeEventListener('hashchange', handleHashScroll);
   }, []);
-
-  const handleBookNow = (config: {
-    packageType: string;
-    sessionCount: number;
-    addOns: string[];
-    totalPrice: number;
-  }) => {
-    setBookingConfig(config);
-    setShowBookingForm(true);
-  };
 
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-emerald-600/30">
@@ -351,24 +333,16 @@ export default function Home() {
         <div className="max-w-5xl w-full">
           <div className="text-center space-y-4 mb-16">
             <h2 className="text-4xl md:text-5xl font-extrabold text-ice-white tracking-tight">
-              {showBookingForm ? "Complete Your Booking" : "Package Calculator"}
+              Package Calculator
             </h2>
             <p className="text-platinum/60 text-lg tracking-wide uppercase">
-              {showBookingForm ? "Just a few details to get started" : "Configure your production workflow"}
+              Configure your production workflow
             </p>
           </div>
 
           <div className="bg-card p-8 md:p-12 border border-white/5 shadow-2xl relative overflow-hidden">
             <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-emerald-600 to-transparent opacity-50" />
-            
-            {showBookingForm && bookingConfig ? (
-              <BookingForm 
-                config={bookingConfig} 
-                onBack={() => setShowBookingForm(false)} 
-              />
-            ) : (
-              <Calculator onBookNow={handleBookNow} />
-            )}
+            <Calculator />
           </div>
         </div>
       </div>

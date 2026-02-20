@@ -22,11 +22,13 @@ import BlogCullenObrien from "@/pages/blog-cullen-obrien";
 import PrivacyPolicy from "@/pages/privacy-policy";
 import TermsOfService from "@/pages/terms-of-service";
 import SMSCompliance from "@/pages/sms-compliance";
+import BookPage from "@/pages/book";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/book" component={BookPage} />
       <Route path="/work" component={Work} />
       <Route path="/blog" component={Blog} />
       <Route path="/privacy-policy" component={PrivacyPolicy} />
