@@ -4,8 +4,6 @@ import emailjs from "@emailjs/browser";
 import pricingClip1 from "@assets/pricing-clip-1_1769737100496.mp4";
 import pricingClip2 from "@assets/pricing-clip-2_1769737100496.mp4";
 import pricingClip3 from "@assets/pricing-clip-3_1769737100496.mp4";
-import pricingClip4 from "@assets/pricing-clip-4_1769970765358.mp4";
-import pricingClip5 from "@assets/pricing-clip-5_1769970765358.mp4";
 
 const EMAIL_SERVICE_ID = "service_g7ilun9";
 const QUOTE_TEMPLATE_ID = "template_bv2shh7";
@@ -20,11 +18,9 @@ function calculateSessionCost(hours: number): number {
 }
 
 const clipExamples = [
-  { src: pricingClip1, label: "Talking Head" },
-  { src: pricingClip2, label: "Dynamic Cut" },
-  { src: pricingClip3, label: "Cinematic Style" },
-  { src: pricingClip4, label: "Highlight Reel" },
-  { src: pricingClip5, label: "Social Hook" },
+  { src: pricingClip1, label: "Basic", description: "Simple cuts & captions" },
+  { src: pricingClip2, label: "Pro", description: "Transitions & effects" },
+  { src: pricingClip3, label: "Premium", description: "Full viral treatment" },
 ];
 
 export default function CustomQuote() {
@@ -391,55 +387,6 @@ export default function CustomQuote() {
               </div>
             </div>
 
-            {/* Podcast Clips — Visual Examples (no prices) */}
-            <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6" data-testid="section-clips">
-              <h3 className="text-lg font-semibold text-emerald-400 mb-1">Podcast Clips</h3>
-              <p className="text-xs text-gray-500 mb-4">
-                Here's a look at the different clip editing styles we offer. Tap any clip to preview.
-              </p>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                {clipExamples.map((clip, i) => (
-                  <div
-                    key={i}
-                    className="relative rounded-lg overflow-hidden border border-zinc-700 cursor-pointer hover:border-emerald-500/50 transition-colors group"
-                    onClick={() => handleClipClick(i)}
-                    data-testid={`clip-example-${i}`}
-                  >
-                    <div className="aspect-[9/16]">
-                      <video
-                        ref={(el) => { clipRefs.current[i] = el; }}
-                        src={clip.src}
-                        muted
-                        loop
-                        playsInline
-                        preload="metadata"
-                        className="w-full h-full object-cover"
-                        onMouseEnter={(e) => { if (activeClipIndex !== i) { (e.target as HTMLVideoElement).play(); } }}
-                        onMouseLeave={(e) => { if (activeClipIndex !== i) { (e.target as HTMLVideoElement).pause(); (e.target as HTMLVideoElement).currentTime = 0; } }}
-                      />
-                    </div>
-                    <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-2">
-                      <span className="text-xs text-white font-medium">{clip.label}</span>
-                    </div>
-                    {activeClipIndex === i && (
-                      <div className="absolute top-2 right-2">
-                        <span className="px-1.5 py-0.5 bg-emerald-600 text-white text-[10px] rounded font-bold uppercase">Playing</span>
-                      </div>
-                    )}
-                    {activeClipIndex !== i && (
-                      <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                        <div className="w-10 h-10 bg-black/60 rounded-full flex items-center justify-center">
-                          <svg className="w-5 h-5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M8 5v14l11-7z" />
-                          </svg>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
-
             {/* Submit Form */}
             <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6" data-testid="section-form">
               <h3 className="text-lg font-semibold text-emerald-400 mb-4">Submit Your Quote</h3>
@@ -487,6 +434,56 @@ export default function CustomQuote() {
                   {submitting ? "Sending..." : `Submit Quote — $${totalPrice}`}
                 </button>
               </form>
+            </div>
+
+            {/* Podcast Clips — Visual Examples (no prices) */}
+            <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6" data-testid="section-clips">
+              <h3 className="text-lg font-semibold text-emerald-400 mb-1">Podcast Clips</h3>
+              <p className="text-xs text-gray-500 mb-4">
+                Here's a look at the different clip editing styles we offer. Tap any clip to preview.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {clipExamples.map((clip, i) => (
+                  <div
+                    key={i}
+                    className="relative rounded-lg overflow-hidden border border-zinc-700 cursor-pointer hover:border-emerald-500/50 transition-colors group"
+                    onClick={() => handleClipClick(i)}
+                    data-testid={`clip-example-${i}`}
+                  >
+                    <div className="aspect-[9/16]">
+                      <video
+                        ref={(el) => { clipRefs.current[i] = el; }}
+                        src={clip.src}
+                        muted
+                        loop
+                        playsInline
+                        preload="metadata"
+                        className="w-full h-full object-cover"
+                        onMouseEnter={(e) => { if (activeClipIndex !== i) { (e.target as HTMLVideoElement).play(); } }}
+                        onMouseLeave={(e) => { if (activeClipIndex !== i) { (e.target as HTMLVideoElement).pause(); (e.target as HTMLVideoElement).currentTime = 0; } }}
+                      />
+                    </div>
+                    <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-3">
+                      <h5 className="text-sm font-bold text-white">{clip.label}</h5>
+                      <p className="text-xs text-gray-300">{clip.description}</p>
+                    </div>
+                    {activeClipIndex === i && (
+                      <div className="absolute top-2 right-2">
+                        <span className="px-1.5 py-0.5 bg-emerald-600 text-white text-[10px] rounded font-bold uppercase">Playing</span>
+                      </div>
+                    )}
+                    {activeClipIndex !== i && (
+                      <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <div className="w-10 h-10 bg-black/60 rounded-full flex items-center justify-center">
+                          <svg className="w-5 h-5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z" />
+                          </svg>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
