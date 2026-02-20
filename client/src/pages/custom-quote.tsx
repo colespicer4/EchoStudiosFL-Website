@@ -5,7 +5,7 @@ import pricingClip1 from "@assets/pricing-clip-1_1769737100496.mp4";
 import pricingClip2 from "@assets/pricing-clip-2_1769737100496.mp4";
 
 const EMAIL_SERVICE_ID = "service_g7ilun9";
-const QUOTE_TEMPLATE_ID = "template_bv2shh7";
+const QUOTE_TEMPLATE_ID = "template_vyiogdj";
 const EMAIL_PUBLIC_KEY = "_6YZqkZ7FfbtMwD4G";
 
 function calculateSessionCost(hours: number): number {
@@ -104,36 +104,37 @@ export default function CustomQuote() {
     setSubmitting(true);
     setError("");
 
-    const breakdownLines = [
-      `Studio Time: ${studioHours} hr${studioHours > 1 ? "s" : ""} — $${sessionCost}${sessionSavings > 0 ? ` (saved $${sessionSavings})` : ""}`,
-      `Episodes Recorded: ${episodeCount}`,
-      fullEdit ? `Full Podcast Edit (x${episodeCount}) — $${editCost}` : null,
-      cinematicTrailer ? `Cinematic Trailer (x${episodeCount}) — $${trailerCost}` : null,
-      uploadDistribution ? `Upload & Distribution (x${episodeCount}) — $${uploadCost}` : null,
-      teleprompter ? `Teleprompter Setup — $25` : null,
-      clipCount > 0 ? `Short-Form Clips: ${clipCount} x $${clipsPerUnit} — $${clipsCost}${clipsSavings > 0 ? ` (saved $${clipsSavings})` : ""}` : null,
-      `\nEstimated Total: $${totalPrice}`,
+    const selectedAddonsList = [
+      fullEdit ? "Full Podcast Edit" : null,
+      cinematicTrailer ? "Cinematic Trailer" : null,
+      uploadDistribution ? "Upload & Distribution" : null,
+      teleprompter ? "Teleprompter Setup" : null,
     ]
       .filter(Boolean)
-      .join("\n");
+      .join(", ");
 
     try {
       await emailjs.send(
         EMAIL_SERVICE_ID,
         QUOTE_TEMPLATE_ID,
         {
-          from_name: name,
-          from_email: email,
-          phone: phone || "N/A",
-          company: "Custom Quote",
-          package_type: "Podcast Package Builder",
-          session_count: studioHours,
-          total_price: totalPrice,
-          message: `${breakdownLines}\n\nClient Notes:\n${notes || "(none)"}`,
+          user_name: name,
+          user_email: email,
+          user_phone: phone || "N/A",
+          project_notes: notes || "(none)",
+          studio_hours: studioHours,
+          episode_count: episodeCount,
+          clip_count: clipCount,
+          selected_addons: selectedAddonsList || "None",
+          estimated_total: `$${totalPrice}`,
         },
         EMAIL_PUBLIC_KEY
       );
       setSubmitted(true);
+      setName("");
+      setEmail("");
+      setPhone("");
+      setNotes("");
     } catch {
       setError("Something went wrong. Please try again or email us directly at info@echostudiosfl.com");
     } finally {
